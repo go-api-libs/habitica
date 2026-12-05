@@ -10,9 +10,9 @@ tool (
 )
 
 require (
-	github.com/MarkRosemaker/cassette v0.0.0-20261204161455-66653c8bc940
-	github.com/MarkRosemaker/jsonutil v0.0.0-20261204161428-cf407c45971b
-	github.com/go-api-libs/api v0.0.0-20261205082544-533957cbdfad
+	github.com/MarkRosemaker/cassette v0.0.0-20261205100213-6a64fa7f6874
+	github.com/MarkRosemaker/jsonutil v0.0.0-20261205095322-562982afae43
+	github.com/go-api-libs/api v0.0.0-20261205100247-247bbc9e5dac
 	github.com/go-api-libs/types v0.0.0-20261204161426-6197b1a356ee
 )
 
