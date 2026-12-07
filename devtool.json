@@ -1,10 +1,14 @@
 {
 	"coverage": 87.3,
-	"devtoolVersion": "v0.0.0-20261204161210-930fec5c4afc",
+	"devtoolVersion": "v0.0.0-20261207074648-087559c172e4",
 	"kind": "apilib",
 	"tools": {
 		"golangci-lint": "v2.15.0",
 		"govulncheck": "v1.10.0",
 		"pkgsite": "v0.7.0"
+	},
+	"apilib": {
+		"debug": true,
+		"agent": "Habitica API Library (github.com/go-api-libs/habitica)"
 	}
 }
