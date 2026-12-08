@@ -2551,11 +2551,11 @@ type UpdateTask struct {
 	// Due date to be shown in task list. Only valid for type "todo."
 	Date *struct{} `json:"date,omitzero"`
 	// Array of integers. Only valid for type "daily"
-	DaysOfMonth []int `json:"daysOfMonth,omitzero"`
+	DaysOfMonth []int `json:"daysOfMonth"`
 	// Only valid for type "habit" If true, enables the "-" under "Directions/Action" for "Bad habits".
 	Down *bool `json:"down,omitzero"`
-	// How many periods of its frequency pass before a daily is due again.
-	EveryX *int `json:"everyX,omitzero"`
+	// Value of frequency must be "daily", the number of days until this daily task is available again.
+	EveryX *float64 `json:"everyX,omitzero"`
 	// Values "weekly" and "monthly" enable use of the "repeat" field. All frequency values enable use of the "everyX" field. Value "monthly" enables use of the "weeksOfMonth" and "daysOfMonth" fields. Frequency is only valid for type "daily".
 	Frequency UpdateTaskFrequency `json:"frequency,omitzero"`
 	// Extra notes
@@ -2577,7 +2577,7 @@ type UpdateTask struct {
 	// Only valid for type "reward." The cost in gold of the reward
 	Value *float64 `json:"value,omitzero"`
 	// Array of integers. Only valid for type "daily"
-	WeeksOfMonth []int `json:"weeksOfMonth,omitzero"`
+	WeeksOfMonth []int `json:"weeksOfMonth"`
 }
 
 // User's attribute to use, options are: "str", "int", "per", "con".

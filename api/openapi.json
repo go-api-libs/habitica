@@ -7763,8 +7763,8 @@
             "type": "boolean"
           },
           "everyX": {
-            "description": "How many periods of its frequency pass before a daily is due again.",
-            "type": "integer"
+            "description": "Value of frequency must be \"daily\", the number of days until this daily task is available again.",
+            "type": "number"
           },
           "frequency": {
             "$ref": "#/components/schemas/UpdateTaskFrequency"
@@ -7814,7 +7814,11 @@
               "type": "integer"
             }
           }
-        }
+        },
+        "required": [
+          "daysOfMonth",
+          "weeksOfMonth"
+        ]
       },
       "UpdateTaskAttribute": {
         "description": "User's attribute to use, options are: \"str\", \"int\", \"per\", \"con\".",
