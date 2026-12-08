@@ -621,7 +621,7 @@ func (c *Client) GetTaskByID(ctx context.Context, taskID uuid.UUID, params GetTa
 // Update a task
 //
 //	PUT /tasks/{taskId}
-func (c *Client) UpdateTask(ctx context.Context, taskID uuid.UUID, params UpdateTaskParams, body UpdateTask) (*DataResponse, error) {
+func (c *Client) UpdateTask(ctx context.Context, taskID uuid.UUID, params UpdateTaskParams, body UpdateTask) (*TaskResponse, error) {
 	u := c.baseURL.JoinPath("tasks", taskID.String())
 	pr, pw := io.Pipe()
 	req := (&http.Request{
@@ -656,7 +656,7 @@ func (c *Client) UpdateTask(ctx context.Context, taskID uuid.UUID, params Update
 		// The updated task
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
-			var out DataResponse
+			var out TaskResponse
 			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
@@ -1262,7 +1262,7 @@ func (c *Client) AddTagToTask(ctx context.Context, taskID uuid.UUID, tagID uuid.
 // Delete a tag from a task
 //
 //	DELETE /tasks/{taskId}/tags/{tagId}
-func (c *Client) RemoveTagFromTask(ctx context.Context, taskID uuid.UUID, tagID uuid.UUID, params RemoveTagFromTaskParams) (*DataResponse, error) {
+func (c *Client) RemoveTagFromTask(ctx context.Context, taskID uuid.UUID, tagID uuid.UUID, params RemoveTagFromTaskParams) (*TaskResponse, error) {
 	u := c.baseURL.JoinPath("tasks", taskID.String(), "tags", tagID.String())
 	req := (&http.Request{
 		Header: http.Header{
@@ -1290,7 +1290,7 @@ func (c *Client) RemoveTagFromTask(ctx context.Context, taskID uuid.UUID, tagID 
 		// The updated task
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
-			var out DataResponse
+			var out TaskResponse
 			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err

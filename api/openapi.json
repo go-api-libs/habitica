@@ -7786,7 +7786,7 @@
           },
           "repeat": {
             "description": "List of objects for days of the week, Days that are true will be repeated upon. Only valid for type \"daily\". Any days not specified will be marked as true. Days are: su, m, t, w, th, f, s. Value of frequency must be \"weekly\". For example, to skip repeats on Mon and Fri: \"repeat\":{\"f\":false,\"m\":false}",
-            "type": "string"
+            "$ref": "#/components/schemas/RepeatWeekly"
           },
           "startDate": {
             "description": "Date when the task will first become available. Only valid for type \"daily\"."
@@ -11958,7 +11958,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/DataResponse"
+              "$ref": "#/components/schemas/TaskResponse"
             }
           }
         }
@@ -12248,7 +12248,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/DataResponse"
+              "$ref": "#/components/schemas/TaskResponse"
             }
           }
         }

@@ -2565,7 +2565,7 @@ type UpdateTask struct {
 	// Array of reminders, each an object that must include: a UUID, startDate and time.
 	Reminders []string `json:"reminders,omitzero"`
 	// List of objects for days of the week, Days that are true will be repeated upon. Only valid for type "daily". Any days not specified will be marked as true. Days are: su, m, t, w, th, f, s. Value of frequency must be "weekly". For example, to skip repeats on Mon and Fri: "repeat":{"f":false,"m":false}
-	Repeat string `json:"repeat,omitzero"`
+	Repeat RepeatWeekly `json:"repeat,omitzero"`
 	// Date when the task will first become available. Only valid for type "daily".
 	StartDate *struct{} `json:"startDate,omitzero"`
 	// Number of days that the task has consecutively been checked off. Only valid for type "daily",
