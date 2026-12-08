@@ -2551,11 +2551,11 @@ type UpdateTask struct {
 	// Due date to be shown in task list. Only valid for type "todo."
 	Date *struct{} `json:"date,omitzero"`
 	// Array of integers. Only valid for type "daily"
-	DaysOfMonth []int `json:"daysOfMonth"`
+	DaysOfMonth []int `json:"daysOfMonth,omitzero"`
 	// Only valid for type "habit" If true, enables the "-" under "Directions/Action" for "Bad habits".
 	Down *bool `json:"down,omitzero"`
-	// Value of frequency must be "daily", the number of days until this daily task is available again.
-	EveryX *float64 `json:"everyX,omitzero"`
+	// How many periods of its frequency pass before a daily is due again.
+	EveryX *int `json:"everyX,omitzero"`
 	// Values "weekly" and "monthly" enable use of the "repeat" field. All frequency values enable use of the "everyX" field. Value "monthly" enables use of the "weeksOfMonth" and "daysOfMonth" fields. Frequency is only valid for type "daily".
 	Frequency UpdateTaskFrequency `json:"frequency,omitzero"`
 	// Extra notes
@@ -2565,7 +2565,7 @@ type UpdateTask struct {
 	// Array of reminders, each an object that must include: a UUID, startDate and time.
 	Reminders []string `json:"reminders,omitzero"`
 	// List of objects for days of the week, Days that are true will be repeated upon. Only valid for type "daily". Any days not specified will be marked as true. Days are: su, m, t, w, th, f, s. Value of frequency must be "weekly". For example, to skip repeats on Mon and Fri: "repeat":{"f":false,"m":false}
-	Repeat string `json:"repeat,omitzero"`
+	Repeat RepeatWeekly `json:"repeat,omitzero"`
 	// Date when the task will first become available. Only valid for type "daily".
 	StartDate *struct{} `json:"startDate,omitzero"`
 	// Number of days that the task has consecutively been checked off. Only valid for type "daily",
@@ -2577,7 +2577,7 @@ type UpdateTask struct {
 	// Only valid for type "reward." The cost in gold of the reward
 	Value *float64 `json:"value,omitzero"`
 	// Array of integers. Only valid for type "daily"
-	WeeksOfMonth []int `json:"weeksOfMonth"`
+	WeeksOfMonth []int `json:"weeksOfMonth,omitzero"`
 }
 
 // User's attribute to use, options are: "str", "int", "per", "con".
