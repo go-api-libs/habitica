@@ -11954,7 +11954,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/DataResponse"
+              "$ref": "#/components/schemas/TaskResponse"
             }
           }
         }
@@ -12244,7 +12244,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/DataResponse"
+              "$ref": "#/components/schemas/TaskResponse"
             }
           }
         }
