@@ -5,6 +5,7 @@
 package habitica
 
 import (
+	"encoding/json/jsontext"
 	"encoding/json/v2"
 	"slices"
 	"time"
@@ -16,7 +17,25 @@ import (
 
 var jsonOpts = json.JoinOptions(
 	json.RejectUnknownMembers(true),
+	json.WithMarshalers(json.JoinMarshalers(
+		json.MarshalToFunc(func(enc *jsontext.Encoder, v TaskActivity) error {
+			type plain TaskActivity
+			others, _ := json.GetOption(enc.Options(), json.WithMarshalers)
+			return json.MarshalEncode(enc, plain(v), json.WithMarshalers(json.JoinMarshalers(
+				json.MarshalToFunc(jsonutil.TimeMarshalIntUnixMilliFor("date")),
+				others,
+			)))
+		}),
+	)),
 	json.WithUnmarshalers(json.JoinUnmarshalers(
+		json.UnmarshalFromFunc(func(dec *jsontext.Decoder, v *TaskActivity) error {
+			type plain TaskActivity
+			others, _ := json.GetOption(dec.Options(), json.WithUnmarshalers)
+			return json.UnmarshalDecode(dec, (*plain)(v), json.WithUnmarshalers(json.JoinUnmarshalers(
+				json.UnmarshalFromFunc(jsonutil.TimeUnmarshalIntUnixMilliFor("date")),
+				others,
+			)))
+		}),
 		json.UnmarshalFromFunc(jsonutil.TimeUnmarshalStringOrIntUnix),
 	)),
 )
@@ -2378,12 +2397,12 @@ func (v *Task) unknownEnum() bool {
 
 // TaskActivity defines a model
 type TaskActivity struct {
-	Date       int64   `json:"date"`
-	Value      float64 `json:"value"`
-	ScoredUp   *int    `json:"scoredUp,omitzero"`
-	ScoredDown *int    `json:"scoredDown,omitzero"`
-	IsDue      *bool   `json:"isDue,omitzero"`
-	Completed  *bool   `json:"completed,omitzero"`
+	Date       time.Time `json:"date"`
+	Value      float64   `json:"value"`
+	ScoredUp   *int      `json:"scoredUp,omitzero"`
+	ScoredDown *int      `json:"scoredDown,omitzero"`
+	IsDue      *bool     `json:"isDue,omitzero"`
+	Completed  *bool     `json:"completed,omitzero"`
 }
 
 // TaskHistory defines a model
