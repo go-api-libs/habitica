@@ -118,7 +118,8 @@ How the specification maps onto Go:
   already or a name is taken. The methods check that only members of the
   alternative the tag names are set, and that those it requires are there, as
   `null` if need be: decoding checks the members the object holds, encoding the
-  fields set, where a member that may be `null` cannot be told from one left out. Encoding with the tag left empty sends the value whose member is
+  fields set, and a member that may be `null`, left unset, is sent as `null`, as
+  Notion's number property is cleared with `{"type": "number", "number": null}`. Encoding with the tag left empty sends the value whose member is
   set, and where an alternative may leave the tag out, decoding infers it so. Alternatives that are unions tagged alike count by their own alternatives,
   and as part of an `allOf` the union's fields join the struct's. A tagged struct
   that is an alternative of another union, there or in an `allOf`, is chosen by
@@ -251,6 +252,9 @@ How the specification maps onto Go:
   scheme's `x-env-name` names the variable instead, and its `x-default` is a key
   the client sends where neither gives one, for a key that is no secret, such as
   LeetCode's CSRF token for a call without a session.
+  A required `X-Api-User` header parameter, the user a key belongs to, as for
+  Habitica, is read from `{TITLE}_USER_ID`, or the variable its `x-env-name`
+  names, or given with `WithAPIUser`, and `NewClient` fails without one.
 - **A User-Agent of the caller's** — every request sends a `User-Agent`, the
   title's or `-agent`'s. A required `User-Agent` header parameter, as for SEC
   EDGAR, which refuses a request whose agent names no contact, is the caller's

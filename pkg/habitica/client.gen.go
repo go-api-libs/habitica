@@ -36,6 +36,8 @@ type Client struct {
 	cli *http.Client
 	// The API key
 	apiKey string
+	// The user the API key belongs to
+	apiUser string
 	// The client parameter
 	client string
 	// The base URL
@@ -77,6 +79,11 @@ func WithAPIKey(apiKey string) ClientOption {
 	return func(c *Client) { c.apiKey = apiKey }
 }
 
+// WithAPIUser returns a [ClientOption] that sets the user the API key belongs to.
+func WithAPIUser(apiUser string) ClientOption {
+	return func(c *Client) { c.apiUser = apiUser }
+}
+
 // WithClient returns a [ClientOption] that sets a custom client parameter.
 func WithClient(client string) ClientOption {
 	return func(c *Client) { c.client = client }
@@ -100,7 +107,7 @@ func WithDebugFile(path string) ClientOption {
 // really sends. As each call reads and rewrites the file, it is for recording, not for everyday use.
 func WithRecording(c *Client) { c.debug, c.record = true, true }
 
-// NewClient creates a new Client.
+// NewClient creates a new Client, reading the user the API key belongs to from [os.Getenv]("HABITICA_USER_ID").
 func NewClient(opts ...ClientOption) (*Client, error) {
 	c := &Client{
 		cli:       http.DefaultClient,
@@ -111,12 +118,18 @@ func NewClient(opts ...ClientOption) (*Client, error) {
 
 	c.apiKey = os.Getenv("HABITICA_API_KEY")
 
+	c.apiUser = os.Getenv("HABITICA_USER_ID")
+
 	for _, opt := range opts {
 		opt(c)
 	}
 
 	if c.apiKey == "" {
 		return nil, errors.New("api key HABITICA_API_KEY not provided")
+	}
+
+	if c.apiUser == "" {
+		return nil, errors.New("api user HABITICA_USER_ID not provided")
 	}
 
 	if c.client == "" {
@@ -129,22 +142,23 @@ func NewClient(opts ...ClientOption) (*Client, error) {
 // The user profile contains data related to the authenticated user including (but not limited to): Achievements; Authentications (including types and timestamps); Challenges memberships (Challenge IDs); Flags (including armoire, tutorial, tour etc...); Guilds memberships (Guild IDs); History (including timestamps and values, only for Experience and summed To Do values); Inbox; Invitations (to parties/guilds); Items (character's full inventory); New Messages (flags for party/guilds that have new messages; also reported in Notifications); Notifications; Party (includes current quest information); Preferences (user selected prefs); Profile (name, photo url, blurb); Purchased (includes subscription data and some gem-purchased items); PushDevices (identifiers for mobile devices authorized); Stats (standard RPG stats, class, buffs, xp, etc..); Tags; TasksOrder (list of all IDs for Dailys, Habits, Rewards and To Do's).
 //
 //	GET /user
-func (c *Client) GetUser(ctx context.Context, params GetUserParams) (*User, error) {
+func (c *Client) GetUser(ctx context.Context, params *GetUserParams) (*User, error) {
 	u := c.baseURL.JoinPath("user")
+	if params != nil {
+		q := make(url.Values, 1)
 
-	q := make(url.Values, 1)
+		if params.UserFields != "" {
+			q["userFields"] = []string{params.UserFields}
+		}
 
-	if params.UserFields != "" {
-		q["userFields"] = []string{params.UserFields}
+		u.RawQuery = q.Encode()
 	}
-
-	u.RawQuery = q.Encode()
 
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -192,13 +206,13 @@ func (c *Client) GetUser(ctx context.Context, params GetUserParams) (*User, erro
 // Some of the user items can be updated, such as preferences, flags and stats. ^
 //
 //	PUT /user
-func (c *Client) UserUpdate(ctx context.Context, params UserUpdateParams) (*DataResponse, error) {
+func (c *Client) UserUpdate(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -268,14 +282,14 @@ func (c *Client) UserUpdate(ctx context.Context, params UserUpdateParams) (*Data
 // Delete an authenticated user's account
 //
 //	DELETE /user
-func (c *Client) UserDelete(ctx context.Context, params UserDeleteParams, body UserDelete) (*DataResponse, error) {
+func (c *Client) UserDelete(ctx context.Context, body UserDelete) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -351,26 +365,27 @@ func (c *Client) UserDelete(ctx context.Context, params UserDeleteParams, body U
 // Returns the user's tasks of every type but completed To Do's, which must be requested on their own.
 //
 //	GET /tasks/user
-func (c *Client) ListTasks(ctx context.Context, params ListTasksParams) (*TasksResponse, error) {
+func (c *Client) ListTasks(ctx context.Context, params *ListTasksParams) (*TasksResponse, error) {
 	u := c.baseURL.JoinPath("tasks", "user")
+	if params != nil {
+		q := make(url.Values, 2)
 
-	q := make(url.Values, 2)
+		if params.Type != "" {
+			q["type"] = []string{string(params.Type)}
+		}
 
-	if params.Type != "" {
-		q["type"] = []string{string(params.Type)}
+		if params.DueDate != "" {
+			q["dueDate"] = []string{params.DueDate}
+		}
+
+		u.RawQuery = q.Encode()
 	}
-
-	if params.DueDate != "" {
-		q["dueDate"] = []string{params.DueDate}
-	}
-
-	u.RawQuery = q.Encode()
 
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -453,23 +468,24 @@ func (c *Client) ListTasks(ctx context.Context, params ListTasksParams) (*TasksR
 // Can be passed an object to create a single task or an array of objects to create multiple tasks.
 //
 //	POST /tasks/user
-func (c *Client) CreateUserTasks(ctx context.Context, params CreateUserTasksParams, body CreateUserTasks) (*DataResponse, error) {
+func (c *Client) CreateUserTasks(ctx context.Context, params *CreateUserTasksParams, body CreateUserTasks) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tasks", "user")
+	if params != nil {
+		q := make(url.Values, 1)
 
-	q := make(url.Values, 1)
+		if params.Type != "" {
+			q["type"] = []string{string(params.Type)}
+		}
 
-	if params.Type != "" {
-		q["type"] = []string{string(params.Type)}
+		u.RawQuery = q.Encode()
 	}
-
-	u.RawQuery = q.Encode()
 
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -545,13 +561,13 @@ func (c *Client) CreateUserTasks(ctx context.Context, params CreateUserTasksPara
 // Get a task
 //
 //	GET /tasks/{taskId}
-func (c *Client) GetTaskByID(ctx context.Context, taskID uuid.UUID, params GetTaskByIDParams) (*TaskResponse, error) {
+func (c *Client) GetTaskByID(ctx context.Context, taskID uuid.UUID) (*TaskResponse, error) {
 	u := c.baseURL.JoinPath("tasks", taskID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -621,14 +637,14 @@ func (c *Client) GetTaskByID(ctx context.Context, taskID uuid.UUID, params GetTa
 // Update a task
 //
 //	PUT /tasks/{taskId}
-func (c *Client) UpdateTask(ctx context.Context, taskID uuid.UUID, params UpdateTaskParams, body UpdateTask) (*TaskResponse, error) {
+func (c *Client) UpdateTask(ctx context.Context, taskID uuid.UUID, body UpdateTask) (*TaskResponse, error) {
 	u := c.baseURL.JoinPath("tasks", taskID.String())
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -704,13 +720,13 @@ func (c *Client) UpdateTask(ctx context.Context, taskID uuid.UUID, params Update
 // Delete a task
 //
 //	DELETE /tasks/{taskId}
-func (c *Client) DeleteTask(ctx context.Context, taskID uuid.UUID, params DeleteTaskParams) (*DataResponse, error) {
+func (c *Client) DeleteTask(ctx context.Context, taskID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tasks", taskID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -780,13 +796,13 @@ func (c *Client) DeleteTask(ctx context.Context, taskID uuid.UUID, params Delete
 // Returns the user's stats after scoring, with the delta of the task's value and any item dropped.
 //
 //	POST /tasks/{taskId}/score/{direction}
-func (c *Client) ScoreTask(ctx context.Context, taskID uuid.UUID, direction Direction, params ScoreTaskParams) (*ScoreTaskResponse, error) {
+func (c *Client) ScoreTask(ctx context.Context, taskID uuid.UUID, direction Direction) (*ScoreTaskResponse, error) {
 	u := c.baseURL.JoinPath("tasks", taskID.String(), "score", escapePathSegment(string(direction)))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -856,22 +872,23 @@ func (c *Client) ScoreTask(ctx context.Context, taskID uuid.UUID, direction Dire
 // Casts a skill of the user's class, or uses a transformation item, on the user, their party, a party member or a task. Returns the targets it changed; of a party member, only the fields needed. The user is always returned.
 //
 //	POST /user/class/cast/{spellId}
-func (c *Client) Cast(ctx context.Context, spellID SpellID, params CastParams) (*CastResponse, error) {
+func (c *Client) Cast(ctx context.Context, spellID SpellID, params *CastParams) (*CastResponse, error) {
 	u := c.baseURL.JoinPath("user", "class", "cast", escapePathSegment(string(spellID)))
+	if params != nil {
+		q := make(url.Values, 1)
 
-	q := make(url.Values, 1)
+		if params.TargetID != uuid.Nil() {
+			q["targetId"] = []string{params.TargetID.String()}
+		}
 
-	if params.TargetID != uuid.Nil() {
-		q["targetId"] = []string{params.TargetID.String()}
+		u.RawQuery = q.Encode()
 	}
-
-	u.RawQuery = q.Encode()
 
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -941,13 +958,13 @@ func (c *Client) Cast(ctx context.Context, spellID SpellID, params CastParams) (
 // Buy a health potion
 //
 //	POST /user/buy-health-potion
-func (c *Client) BuyHealthPotion(ctx context.Context, params BuyHealthPotionParams) (*BuyHealthPotionResponse, error) {
+func (c *Client) BuyHealthPotion(ctx context.Context) (*BuyHealthPotionResponse, error) {
 	u := c.baseURL.JoinPath("user", "buy-health-potion")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -1017,13 +1034,13 @@ func (c *Client) BuyHealthPotion(ctx context.Context, params BuyHealthPotionPara
 // This causes cron to run. It assumes that the user has already been shown the Record Yesterday's Activity ("Check off any Dailies you did yesterday") screen and so it will immediately apply damage for incomplete due Dailies.
 //
 //	POST /cron
-func (c *Client) Cron(ctx context.Context, params CronParams) (*CronResponse, error) {
+func (c *Client) Cron(ctx context.Context) (*CronResponse, error) {
 	u := c.baseURL.JoinPath("cron")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -1071,13 +1088,13 @@ func (c *Client) Cron(ctx context.Context, params CronParams) (*CronResponse, er
 // Get a user's tags
 //
 //	GET /tags
-func (c *Client) ListTags(ctx context.Context, params ListTagsParams) (*TagsResponse, error) {
+func (c *Client) ListTags(ctx context.Context) (*TagsResponse, error) {
 	u := c.baseURL.JoinPath("tags")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -1125,14 +1142,14 @@ func (c *Client) ListTags(ctx context.Context, params ListTagsParams) (*TagsResp
 // Create a new tag
 //
 //	POST /tags
-func (c *Client) CreateTag(ctx context.Context, params CreateTagParams, body UserDataProfile) (*DataResponse, error) {
+func (c *Client) CreateTag(ctx context.Context, body UserDataProfile) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tags")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -1186,13 +1203,13 @@ func (c *Client) CreateTag(ctx context.Context, params CreateTagParams, body Use
 // Returns the updated task.
 //
 //	POST /tasks/{taskId}/tags/{tagId}
-func (c *Client) AddTagToTask(ctx context.Context, taskID uuid.UUID, tagID uuid.UUID, params AddTagToTaskParams) (*TaskResponse, error) {
+func (c *Client) AddTagToTask(ctx context.Context, taskID uuid.UUID, tagID uuid.UUID) (*TaskResponse, error) {
 	u := c.baseURL.JoinPath("tasks", taskID.String(), "tags", tagID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -1262,13 +1279,13 @@ func (c *Client) AddTagToTask(ctx context.Context, taskID uuid.UUID, tagID uuid.
 // Delete a tag from a task
 //
 //	DELETE /tasks/{taskId}/tags/{tagId}
-func (c *Client) RemoveTagFromTask(ctx context.Context, taskID uuid.UUID, tagID uuid.UUID, params RemoveTagFromTaskParams) (*TaskResponse, error) {
+func (c *Client) RemoveTagFromTask(ctx context.Context, taskID uuid.UUID, tagID uuid.UUID) (*TaskResponse, error) {
 	u := c.baseURL.JoinPath("tasks", taskID.String(), "tags", tagID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -1338,14 +1355,14 @@ func (c *Client) RemoveTagFromTask(ctx context.Context, taskID uuid.UUID, tagID 
 // Creates a challenge. Cannot create associated tasks with this route. See CreateChallengeTasks.
 //
 //	POST /challenges
-func (c *Client) CreateChallenge(ctx context.Context, params CreateChallengeParams, body CreateChallenge) (*DataResponse, error) {
+func (c *Client) CreateChallenge(ctx context.Context, body CreateChallenge) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("challenges")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -1421,13 +1438,13 @@ func (c *Client) CreateChallenge(ctx context.Context, params CreateChallengePara
 // Get challenges hosted in the specified group.
 //
 //	GET /challenges/groups/{groupId}
-func (c *Client) GetGroupChallenges(ctx context.Context, groupID uuid.UUID, params GetGroupChallengesParams) (*DataResponse, error) {
+func (c *Client) GetGroupChallenges(ctx context.Context, groupID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("challenges", "groups", groupID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -1525,8 +1542,8 @@ func (c *Client) GetUserChallenges(ctx context.Context, params GetUserChallenges
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -1596,13 +1613,13 @@ func (c *Client) GetUserChallenges(ctx context.Context, params GetUserChallenges
 // Get a challenge
 //
 //	GET /challenges/{challengeId}
-func (c *Client) GetChallenge(ctx context.Context, challengeID uuid.UUID, params GetChallengeParams) (*DataResponse, error) {
+func (c *Client) GetChallenge(ctx context.Context, challengeID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("challenges", challengeID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -1672,14 +1689,14 @@ func (c *Client) GetChallenge(ctx context.Context, challengeID uuid.UUID, params
 // Update a challenge's name, description, or summary
 //
 //	PUT /challenges/{challengeId}
-func (c *Client) UpdateChallenge(ctx context.Context, challengeID uuid.UUID, params UpdateChallengeParams, body UpdateChallenge) (*DataResponse, error) {
+func (c *Client) UpdateChallenge(ctx context.Context, challengeID uuid.UUID, body UpdateChallenge) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("challenges", challengeID.String())
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -1755,13 +1772,13 @@ func (c *Client) UpdateChallenge(ctx context.Context, challengeID uuid.UUID, par
 // Delete a challenge
 //
 //	DELETE /challenges/{challengeId}
-func (c *Client) DeleteChallenge(ctx context.Context, challengeID uuid.UUID, params DeleteChallengeParams) (*DataResponse, error) {
+func (c *Client) DeleteChallenge(ctx context.Context, challengeID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("challenges", challengeID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -1831,13 +1848,13 @@ func (c *Client) DeleteChallenge(ctx context.Context, challengeID uuid.UUID, par
 // Clears flags on a challenge
 //
 //	POST /challenges/{challengeId}/clearflags
-func (c *Client) ClearFlagsChallenge(ctx context.Context, challengeID uuid.UUID, params ClearFlagsChallengeParams) (*DataResponse, error) {
+func (c *Client) ClearFlagsChallenge(ctx context.Context, challengeID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("challenges", challengeID.String(), "clearflags")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -1907,13 +1924,13 @@ func (c *Client) ClearFlagsChallenge(ctx context.Context, challengeID uuid.UUID,
 // Clone a challenge
 //
 //	POST /challenges/{challengeId}/clone
-func (c *Client) CloneChallenge(ctx context.Context, challengeID uuid.UUID, params CloneChallengeParams) (*DataResponse, error) {
+func (c *Client) CloneChallenge(ctx context.Context, challengeID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("challenges", challengeID.String(), "clone")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -1983,13 +2000,13 @@ func (c *Client) CloneChallenge(ctx context.Context, challengeID uuid.UUID, para
 // Export a challenge in CSV
 //
 //	GET /challenges/{challengeId}/export/csv
-func (c *Client) ExportChallengeCsv(ctx context.Context, challengeID uuid.UUID, params ExportChallengeCsvParams) (*DataResponse, error) {
+func (c *Client) ExportChallengeCsv(ctx context.Context, challengeID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("challenges", challengeID.String(), "export", "csv")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -2059,14 +2076,14 @@ func (c *Client) ExportChallengeCsv(ctx context.Context, challengeID uuid.UUID, 
 // Flag a challenge
 //
 //	POST /challenges/{challengeId}/flag
-func (c *Client) FlagChallenge(ctx context.Context, challengeID uuid.UUID, params FlagChallengeParams, body FlagChat) (*DataResponse, error) {
+func (c *Client) FlagChallenge(ctx context.Context, challengeID uuid.UUID, body FlagChat) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("challenges", challengeID.String(), "flag")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -2142,13 +2159,13 @@ func (c *Client) FlagChallenge(ctx context.Context, challengeID uuid.UUID, param
 // Join a challenge
 //
 //	POST /challenges/{challengeId}/join
-func (c *Client) JoinChallenge(ctx context.Context, challengeID uuid.UUID, params JoinChallengeParams) (*DataResponse, error) {
+func (c *Client) JoinChallenge(ctx context.Context, challengeID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("challenges", challengeID.String(), "join")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -2218,14 +2235,14 @@ func (c *Client) JoinChallenge(ctx context.Context, challengeID uuid.UUID, param
 // Leave a challenge
 //
 //	POST /challenges/{challengeId}/leave
-func (c *Client) LeaveChallenge(ctx context.Context, challengeID uuid.UUID, params LeaveChallengeParams, body LeaveChallenge) (*DataResponse, error) {
+func (c *Client) LeaveChallenge(ctx context.Context, challengeID uuid.UUID, body LeaveChallenge) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("challenges", challengeID.String(), "leave")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -2319,8 +2336,8 @@ func (c *Client) GetMembersForChallenge(ctx context.Context, challengeID uuid.UU
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -2390,13 +2407,13 @@ func (c *Client) GetMembersForChallenge(ctx context.Context, challengeID uuid.UU
 // Get a challenge member progress
 //
 //	GET /challenges/{challengeId}/members/{memberId}
-func (c *Client) GetChallengeMemberProgress(ctx context.Context, challengeID uuid.UUID, memberID uuid.UUID, params GetChallengeMemberProgressParams) (*DataResponse, error) {
+func (c *Client) GetChallengeMemberProgress(ctx context.Context, challengeID uuid.UUID, memberID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("challenges", challengeID.String(), "members", memberID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -2466,13 +2483,13 @@ func (c *Client) GetChallengeMemberProgress(ctx context.Context, challengeID uui
 // Select winner for challenge
 //
 //	POST /challenges/{challengeId}/selectWinner/{winnerId}
-func (c *Client) SelectChallengeWinner(ctx context.Context, challengeID uuid.UUID, winnerID uuid.UUID, params SelectChallengeWinnerParams) (*DataResponse, error) {
+func (c *Client) SelectChallengeWinner(ctx context.Context, challengeID uuid.UUID, winnerID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("challenges", challengeID.String(), "selectWinner", winnerID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -2542,22 +2559,23 @@ func (c *Client) SelectChallengeWinner(ctx context.Context, challengeID uuid.UUI
 // Does not require authentication.
 //
 //	GET /content
-func (c *Client) ContentGet(ctx context.Context, params ContentGetParams) (*DataResponse, error) {
+func (c *Client) ContentGet(ctx context.Context, params *ContentGetParams) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("content")
+	if params != nil {
+		q := make(url.Values, 1)
 
-	q := make(url.Values, 1)
+		if params.Language != "" {
+			q["language"] = []string{string(params.Language)}
+		}
 
-	if params.Language != "" {
-		q["language"] = []string{string(params.Language)}
+		u.RawQuery = q.Encode()
 	}
-
-	u.RawQuery = q.Encode()
 
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -2605,13 +2623,13 @@ func (c *Client) ContentGet(ctx context.Context, params ContentGetParams) (*Data
 // Get coupons
 //
 //	GET /coupons
-func (c *Client) GetCoupons(ctx context.Context, params GetCouponsParams) (*DataResponse, error) {
+func (c *Client) GetCoupons(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("coupons")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -2659,13 +2677,13 @@ func (c *Client) GetCoupons(ctx context.Context, params GetCouponsParams) (*Data
 // Redeem a coupon code
 //
 //	POST /coupons/enter/{code}
-func (c *Client) RedeemCouponCode(ctx context.Context, code string, params RedeemCouponCodeParams) (*DataResponse, error) {
+func (c *Client) RedeemCouponCode(ctx context.Context, code string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("coupons", "enter", escapePathSegment(code))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -2725,8 +2743,8 @@ func (c *Client) GenerateCoupons(ctx context.Context, event Event, params Genera
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -2796,13 +2814,13 @@ func (c *Client) GenerateCoupons(ctx context.Context, event Event, params Genera
 // Validate a coupon code
 //
 //	POST /coupons/validate/{code}
-func (c *Client) ValidateCoupon(ctx context.Context, code string, params ValidateCouponParams) (*DataResponse, error) {
+func (c *Client) ValidateCoupon(ctx context.Context, code string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("coupons", "validate", escapePathSegment(code))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -2850,13 +2868,13 @@ func (c *Client) ValidateCoupon(ctx context.Context, code string, params Validat
 // Get group plans for a user
 //
 //	GET /group-plans
-func (c *Client) GetGroupPlans(ctx context.Context, params GetGroupPlansParams) (*DataResponse, error) {
+func (c *Client) GetGroupPlans(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("group-plans")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -2904,13 +2922,13 @@ func (c *Client) GetGroupPlans(ctx context.Context, params GetGroupPlansParams) 
 // Moves a group task to a specified position
 //
 //	POST /group/{groupId}/tasks/{taskId}/move/to/{position}
-func (c *Client) GroupMoveTask(ctx context.Context, groupID string, taskID uuid.UUID, position float64, params GroupMoveTaskParams) (*DataResponse, error) {
+func (c *Client) GroupMoveTask(ctx context.Context, groupID string, taskID uuid.UUID, position float64) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("group", escapePathSegment(groupID), "tasks", taskID.String(), "move", "to", strconv.FormatFloat(position, 'f', -1, 64))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -2978,8 +2996,8 @@ func (c *Client) GetGroups(ctx context.Context, params GetGroupsParams) (*DataRe
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -3049,14 +3067,14 @@ func (c *Client) GetGroups(ctx context.Context, params GetGroupsParams) (*DataRe
 // Create group
 //
 //	POST /groups
-func (c *Client) CreateGroup(ctx context.Context, params CreateGroupParams, body CreateGroup) (*DataResponse, error) {
+func (c *Client) CreateGroup(ctx context.Context, body CreateGroup) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -3132,13 +3150,13 @@ func (c *Client) CreateGroup(ctx context.Context, params CreateGroupParams, body
 // Create a Group and then redirect to the correct payment
 //
 //	POST /groups/create-plan
-func (c *Client) CreateGroupPlan(ctx context.Context, params CreateGroupPlanParams) (*DataResponse, error) {
+func (c *Client) CreateGroupPlan(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", "create-plan")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -3186,13 +3204,13 @@ func (c *Client) CreateGroupPlan(ctx context.Context, params CreateGroupPlanPara
 // Get group
 //
 //	GET /groups/{groupId}
-func (c *Client) GetGroup(ctx context.Context, groupID string, params GetGroupParams) (*DataResponse, error) {
+func (c *Client) GetGroup(ctx context.Context, groupID string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", escapePathSegment(groupID))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -3262,13 +3280,13 @@ func (c *Client) GetGroup(ctx context.Context, groupID string, params GetGroupPa
 // Update group
 //
 //	PUT /groups/{groupId}
-func (c *Client) UpdateGroup(ctx context.Context, groupID string, params UpdateGroupParams) (*DataResponse, error) {
+func (c *Client) UpdateGroup(ctx context.Context, groupID string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", escapePathSegment(groupID))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -3338,14 +3356,14 @@ func (c *Client) UpdateGroup(ctx context.Context, groupID string, params UpdateG
 // Add a manager to a group
 //
 //	POST /groups/{groupId}/add-manager
-func (c *Client) AddGroupManager(ctx context.Context, groupID uuid.UUID, params AddGroupManagerParams, body GroupManager) (*DataResponse, error) {
+func (c *Client) AddGroupManager(ctx context.Context, groupID uuid.UUID, body GroupManager) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", groupID.String(), "add-manager")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -3421,26 +3439,27 @@ func (c *Client) AddGroupManager(ctx context.Context, groupID uuid.UUID, params 
 // Fetches an array of messages from a group
 //
 //	GET /groups/{groupId}/chat
-func (c *Client) GetChat(ctx context.Context, groupID string, params GetChatParams) (*DataResponse, error) {
+func (c *Client) GetChat(ctx context.Context, groupID string, params *GetChatParams) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", escapePathSegment(groupID), "chat")
+	if params != nil {
+		q := make(url.Values, 2)
 
-	q := make(url.Values, 2)
+		if params.Limit != 0 {
+			q["limit"] = []string{strconv.FormatFloat(params.Limit, 'f', -1, 64)}
+		}
 
-	if params.Limit != 0 {
-		q["limit"] = []string{strconv.FormatFloat(params.Limit, 'f', -1, 64)}
+		if params.Before != "" {
+			q["before"] = []string{params.Before}
+		}
+
+		u.RawQuery = q.Encode()
 	}
-
-	if params.Before != "" {
-		q["before"] = []string{params.Before}
-	}
-
-	u.RawQuery = q.Encode()
 
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -3523,8 +3542,8 @@ func (c *Client) PostChat(ctx context.Context, groupID string, params PostChatPa
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -3600,13 +3619,13 @@ func (c *Client) PostChat(ctx context.Context, groupID string, params PostChatPa
 // Mark all messages as read for a group
 //
 //	POST /groups/{groupId}/chat/seen
-func (c *Client) SeenChat(ctx context.Context, groupID uuid.UUID, params SeenChatParams) (*DataResponse, error) {
+func (c *Client) SeenChat(ctx context.Context, groupID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", groupID.String(), "chat", "seen")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -3688,8 +3707,8 @@ func (c *Client) DeleteChat(ctx context.Context, groupID uuid.UUID, chatID uuid.
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -3759,13 +3778,13 @@ func (c *Client) DeleteChat(ctx context.Context, groupID uuid.UUID, chatID uuid.
 // Resets the flag count on a chat message. Retains the id of the user's that have flagged the message. (Only visible to moderators)
 //
 //	POST /groups/{groupId}/chat/{chatId}/clearflags
-func (c *Client) ClearFlags(ctx context.Context, groupID uuid.UUID, chatID uuid.UUID, params ClearFlagsParams) (*DataResponse, error) {
+func (c *Client) ClearFlags(ctx context.Context, groupID uuid.UUID, chatID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", groupID.String(), "chat", chatID.String(), "clearflags")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -3835,14 +3854,14 @@ func (c *Client) ClearFlags(ctx context.Context, groupID uuid.UUID, chatID uuid.
 // A message will be hidden from chat if two or more users flag a message. It will be hidden immediately if a moderator flags the message. An email is sent to the moderators about every flagged message.
 //
 //	POST /groups/{groupId}/chat/{chatId}/flag
-func (c *Client) FlagChat(ctx context.Context, groupID uuid.UUID, chatID uuid.UUID, params FlagChatParams, body FlagChat) (*DataResponse, error) {
+func (c *Client) FlagChat(ctx context.Context, groupID uuid.UUID, chatID uuid.UUID, body FlagChat) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", groupID.String(), "chat", chatID.String(), "flag")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -3918,13 +3937,13 @@ func (c *Client) FlagChat(ctx context.Context, groupID uuid.UUID, chatID uuid.UU
 // Likes a chat message from a group
 //
 //	POST /groups/{groupId}/chat/{chatId}/like
-func (c *Client) LikeChat(ctx context.Context, groupID uuid.UUID, chatID uuid.UUID, params LikeChatParams) (*DataResponse, error) {
+func (c *Client) LikeChat(ctx context.Context, groupID uuid.UUID, chatID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", groupID.String(), "chat", chatID.String(), "like")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -3994,14 +4013,14 @@ func (c *Client) LikeChat(ctx context.Context, groupID uuid.UUID, chatID uuid.UU
 // You can provide both emails and uuids, or just one. You must provide at least one.
 //
 //	POST /groups/{groupId}/invite
-func (c *Client) InviteToGroup(ctx context.Context, groupID string, params InviteToGroupParams, body InviteToGroup) (*DataResponse, error) {
+func (c *Client) InviteToGroup(ctx context.Context, groupID string, body InviteToGroup) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", escapePathSegment(groupID), "invite")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -4093,8 +4112,8 @@ func (c *Client) GetInvitesForGroup(ctx context.Context, groupID uuid.UUID, para
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -4164,13 +4183,13 @@ func (c *Client) GetInvitesForGroup(ctx context.Context, groupID uuid.UUID, para
 // Join a group
 //
 //	POST /groups/{groupId}/join
-func (c *Client) JoinGroup(ctx context.Context, groupID uuid.UUID, params JoinGroupParams) (*DataResponse, error) {
+func (c *Client) JoinGroup(ctx context.Context, groupID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", groupID.String(), "join")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -4253,8 +4272,8 @@ func (c *Client) LeaveGroup(ctx context.Context, groupID string, params LeaveGro
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -4348,8 +4367,8 @@ func (c *Client) GetMembersForGroup(ctx context.Context, groupID uuid.UUID, para
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -4419,13 +4438,13 @@ func (c *Client) GetMembersForGroup(ctx context.Context, groupID uuid.UUID, para
 // Abort the current quest
 //
 //	POST /groups/{groupId}/quests/abort
-func (c *Client) AbortQuest(ctx context.Context, groupID string, params AbortQuestParams) (*DataResponse, error) {
+func (c *Client) AbortQuest(ctx context.Context, groupID string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", escapePathSegment(groupID), "quests", "abort")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -4495,13 +4514,13 @@ func (c *Client) AbortQuest(ctx context.Context, groupID string, params AbortQue
 // Accept a pending quest
 //
 //	POST /groups/{groupId}/quests/accept
-func (c *Client) AcceptQuest(ctx context.Context, groupID string, params AcceptQuestParams) (*DataResponse, error) {
+func (c *Client) AcceptQuest(ctx context.Context, groupID string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", escapePathSegment(groupID), "quests", "accept")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -4571,13 +4590,13 @@ func (c *Client) AcceptQuest(ctx context.Context, groupID string, params AcceptQ
 // Cancel a quest that is not active
 //
 //	POST /groups/{groupId}/quests/cancel
-func (c *Client) CancelQuest(ctx context.Context, groupID string, params CancelQuestParams) (*DataResponse, error) {
+func (c *Client) CancelQuest(ctx context.Context, groupID string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", escapePathSegment(groupID), "quests", "cancel")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -4647,13 +4666,13 @@ func (c *Client) CancelQuest(ctx context.Context, groupID string, params CancelQ
 // Force-start a pending quest
 //
 //	POST /groups/{groupId}/quests/force-start
-func (c *Client) ForceQuestStart(ctx context.Context, groupID string, params ForceQuestStartParams) (*DataResponse, error) {
+func (c *Client) ForceQuestStart(ctx context.Context, groupID string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", escapePathSegment(groupID), "quests", "force-start")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -4723,13 +4742,13 @@ func (c *Client) ForceQuestStart(ctx context.Context, groupID string, params For
 // Invite users to a quest
 //
 //	POST /groups/{groupId}/quests/invite/{questKey}
-func (c *Client) InviteToQuest(ctx context.Context, groupID string, questKey string, params InviteToQuestParams) (*DataResponse, error) {
+func (c *Client) InviteToQuest(ctx context.Context, groupID string, questKey string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", escapePathSegment(groupID), "quests", "invite", escapePathSegment(questKey))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -4799,13 +4818,13 @@ func (c *Client) InviteToQuest(ctx context.Context, groupID string, questKey str
 // Leave the active quest
 //
 //	POST /groups/{groupId}/quests/leave
-func (c *Client) LeaveQuest(ctx context.Context, groupID string, params LeaveQuestParams) (*DataResponse, error) {
+func (c *Client) LeaveQuest(ctx context.Context, groupID string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", escapePathSegment(groupID), "quests", "leave")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -4875,13 +4894,13 @@ func (c *Client) LeaveQuest(ctx context.Context, groupID string, params LeaveQue
 // Reject a quest
 //
 //	POST /groups/{groupId}/quests/reject
-func (c *Client) RejectQuest(ctx context.Context, groupID string, params RejectQuestParams) (*DataResponse, error) {
+func (c *Client) RejectQuest(ctx context.Context, groupID string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", escapePathSegment(groupID), "quests", "reject")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -4951,13 +4970,13 @@ func (c *Client) RejectQuest(ctx context.Context, groupID string, params RejectQ
 // Reject a group invitation
 //
 //	POST /groups/{groupId}/reject-invite
-func (c *Client) RejectGroupInvite(ctx context.Context, groupID uuid.UUID, params RejectGroupInviteParams) (*DataResponse, error) {
+func (c *Client) RejectGroupInvite(ctx context.Context, groupID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", groupID.String(), "reject-invite")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -5027,14 +5046,14 @@ func (c *Client) RejectGroupInvite(ctx context.Context, groupID uuid.UUID, param
 // Remove a manager from a group
 //
 //	POST /groups/{groupId}/remove-manager
-func (c *Client) RemoveGroupManager(ctx context.Context, groupID uuid.UUID, params RemoveGroupManagerParams, body GroupManager) (*DataResponse, error) {
+func (c *Client) RemoveGroupManager(ctx context.Context, groupID uuid.UUID, body GroupManager) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("groups", groupID.String(), "remove-manager")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -5122,8 +5141,8 @@ func (c *Client) RemoveGroupMember(ctx context.Context, groupID string, memberID
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -5193,13 +5212,13 @@ func (c *Client) RemoveGroupMember(ctx context.Context, groupID string, memberID
 // Returns an array of objects containing the heroes who have contributed for Habitica. The array is sorted by the contribution level in descending order.
 //
 //	GET /hall/heroes
-func (c *Client) GetHeroes(ctx context.Context, params GetHeroesParams) (*DataResponse, error) {
+func (c *Client) GetHeroes(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("hall", "heroes")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -5269,13 +5288,13 @@ func (c *Client) GetHeroes(ctx context.Context, params GetHeroesParams) (*DataRe
 // Returns some basic information about a given Party, to assist admins with user support.
 //
 //	GET /hall/heroes/party/{groupId}
-func (c *Client) GetHeroParty(ctx context.Context, groupID uuid.UUID, params GetHeroPartyParams) (*DataResponse, error) {
+func (c *Client) GetHeroParty(ctx context.Context, groupID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("hall", "heroes", "party", groupID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -5345,13 +5364,13 @@ func (c *Client) GetHeroParty(ctx context.Context, groupID uuid.UUID, params Get
 // Returns various data about the user. User does not need to be a contributor.
 //
 //	GET /hall/heroes/{heroId}
-func (c *Client) GetHero(ctx context.Context, heroID uuid.UUID, params GetHeroParams) (*DataResponse, error) {
+func (c *Client) GetHero(ctx context.Context, heroID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("hall", "heroes", heroID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -5421,13 +5440,13 @@ func (c *Client) GetHero(ctx context.Context, heroID uuid.UUID, params GetHeroPa
 // Update various details in the user's User document, including but not limited to privileges, gems, contributions, items.
 //
 //	PUT /hall/heroes/{heroId}
-func (c *Client) UpdateHero(ctx context.Context, heroID uuid.UUID, params UpdateHeroParams) (*DataResponse, error) {
+func (c *Client) UpdateHero(ctx context.Context, heroID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("hall", "heroes", heroID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -5497,22 +5516,23 @@ func (c *Client) UpdateHero(ctx context.Context, heroID uuid.UUID, params Update
 // Returns an array of objects containing the patrons who backed Habitica's original kickstarter. The array is sorted by the backer tier in descending order. By default, only the first 50 patrons are returned. More can be accessed by passing ?page=n
 //
 //	GET /hall/patrons
-func (c *Client) GetPatrons(ctx context.Context, params GetPatronsParams) (*DataResponse, error) {
+func (c *Client) GetPatrons(ctx context.Context, params *GetPatronsParams) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("hall", "patrons")
+	if params != nil {
+		q := make(url.Values, 1)
 
-	q := make(url.Values, 1)
+		if params.Page != 0 {
+			q["page"] = []string{strconv.FormatFloat(params.Page, 'f', -1, 64)}
+		}
 
-	if params.Page != 0 {
-		q["page"] = []string{strconv.FormatFloat(params.Page, 'f', -1, 64)}
+		u.RawQuery = q.Encode()
 	}
-
-	u.RawQuery = q.Encode()
 
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -5596,8 +5616,8 @@ func (c *Client) GetInboxMessages(ctx context.Context, params GetInboxMessagesPa
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -5645,22 +5665,23 @@ func (c *Client) GetInboxMessages(ctx context.Context, params GetInboxMessagesPa
 // Get users in search of parties
 //
 //	GET /looking-for-party
-func (c *Client) GetLookingForParty(ctx context.Context, params GetLookingForPartyParams) (*DataResponse, error) {
+func (c *Client) GetLookingForParty(ctx context.Context, params *GetLookingForPartyParams) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("looking-for-party")
+	if params != nil {
+		q := make(url.Values, 1)
 
-	q := make(url.Values, 1)
+		if params.Page != 0 {
+			q["page"] = []string{strconv.FormatFloat(params.Page, 'f', -1, 64)}
+		}
 
-	if params.Page != 0 {
-		q["page"] = []string{strconv.FormatFloat(params.Page, 'f', -1, 64)}
+		u.RawQuery = q.Encode()
 	}
-
-	u.RawQuery = q.Encode()
 
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -5730,14 +5751,14 @@ func (c *Client) GetLookingForParty(ctx context.Context, params GetLookingForPar
 // Send a private message to a member
 //
 //	POST /members/send-private-message
-func (c *Client) SendPrivateMessage(ctx context.Context, params SendPrivateMessageParams, body SendPrivateMessage) (*DataResponse, error) {
+func (c *Client) SendPrivateMessage(ctx context.Context, body SendPrivateMessage) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("members", "send-private-message")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -5813,14 +5834,14 @@ func (c *Client) SendPrivateMessage(ctx context.Context, params SendPrivateMessa
 // Send a gem gift to a member
 //
 //	POST /members/transfer-gems
-func (c *Client) TransferGems(ctx context.Context, params TransferGemsParams, body TransferGems) (*DataResponse, error) {
+func (c *Client) TransferGems(ctx context.Context, body TransferGems) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("members", "transfer-gems")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -5896,13 +5917,13 @@ func (c *Client) TransferGems(ctx context.Context, params TransferGemsParams, bo
 // Get a member profile
 //
 //	GET /members/{memberId}
-func (c *Client) GetMember(ctx context.Context, memberID uuid.UUID, params GetMemberParams) (*DataResponse, error) {
+func (c *Client) GetMember(ctx context.Context, memberID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("members", memberID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -5972,13 +5993,13 @@ func (c *Client) GetMember(ctx context.Context, memberID uuid.UUID, params GetMe
 // Get a list of achievements of the requested member, grouped by basic / seasonal / special.
 //
 //	GET /members/{memberId}/achievements
-func (c *Client) GetMemberAchievements(ctx context.Context, memberID uuid.UUID, params GetMemberAchievementsParams) (*DataResponse, error) {
+func (c *Client) GetMemberAchievements(ctx context.Context, memberID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("members", memberID.String(), "achievements")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -6048,13 +6069,13 @@ func (c *Client) GetMemberAchievements(ctx context.Context, memberID uuid.UUID, 
 // Removes any abuse reports flagged on a user profile.
 //
 //	POST /members/{memberId}/clear-flags
-func (c *Client) ClearUserFlags(ctx context.Context, memberID uuid.UUID, params ClearUserFlagsParams) (*DataResponse, error) {
+func (c *Client) ClearUserFlags(ctx context.Context, memberID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("members", memberID.String(), "clear-flags")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -6124,14 +6145,14 @@ func (c *Client) ClearUserFlags(ctx context.Context, memberID uuid.UUID, params 
 // Sends an email to staff about another user or their profile
 //
 //	POST /members/{memberId}/flag
-func (c *Client) FlagUser(ctx context.Context, memberID uuid.UUID, params FlagUserParams, body FlagUser) (*DataResponse, error) {
+func (c *Client) FlagUser(ctx context.Context, memberID uuid.UUID, body FlagUser) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("members", memberID.String(), "flag")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -6207,13 +6228,13 @@ func (c *Client) FlagUser(ctx context.Context, memberID uuid.UUID, params FlagUs
 // Get any objections that would occur if the given interaction was attempted - BETA.
 //
 //	GET /members/{toUserId}/objections/{interaction}
-func (c *Client) GetObjectionsToInteraction(ctx context.Context, toUserID uuid.UUID, interaction Interaction, params GetObjectionsToInteractionParams) (*DataResponse, error) {
+func (c *Client) GetObjectionsToInteraction(ctx context.Context, toUserID uuid.UUID, interaction Interaction) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("members", toUserID.String(), "objections", escapePathSegment(string(interaction)))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -6261,13 +6282,13 @@ func (c *Client) GetObjectionsToInteraction(ctx context.Context, toUserID uuid.U
 // Doesn't require authentication
 //
 //	GET /models/{model}/paths
-func (c *Client) GetUserModelPaths(ctx context.Context, model Model, params GetUserModelPathsParams) (*DataResponse, error) {
+func (c *Client) GetUserModelPaths(ctx context.Context, model Model) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("models", escapePathSegment(string(model)), "paths")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -6337,13 +6358,13 @@ func (c *Client) GetUserModelPaths(ctx context.Context, model Model, params GetU
 // Get latest Bailey announcement
 //
 //	GET /news
-func (c *Client) GetNews(ctx context.Context, params GetNewsParams) (*DataResponse, error) {
+func (c *Client) GetNews(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("news")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -6391,13 +6412,13 @@ func (c *Client) GetNews(ctx context.Context, params GetNewsParams) (*DataRespon
 // Add a notification to allow viewing of the latest "New Stuff by Bailey" message. Prevent this specific Bailey message from appearing automatically.
 //
 //	POST /news/tell-me-later
-func (c *Client) TellMeLaterNews(ctx context.Context, params TellMeLaterNewsParams) (*DataResponse, error) {
+func (c *Client) TellMeLaterNews(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("news", "tell-me-later")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -6445,14 +6466,14 @@ func (c *Client) TellMeLaterNews(ctx context.Context, params TellMeLaterNewsPara
 // Marks multiple notifications as read by removing them from the user's notification list. This differs from marking notifications as seen, which retains them but sets the seen field to true.
 //
 //	POST /notifications/read
-func (c *Client) ReadNotifications(ctx context.Context, params ReadNotificationsParams, body SeeNotifications) (*DataResponse, error) {
+func (c *Client) ReadNotifications(ctx context.Context, body SeeNotifications) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("notifications", "read")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -6506,14 +6527,14 @@ func (c *Client) ReadNotifications(ctx context.Context, params ReadNotifications
 // Mark multiple notifications as seen
 //
 //	POST /notifications/see
-func (c *Client) SeeNotifications(ctx context.Context, params SeeNotificationsParams, body SeeNotifications) (*DataResponse, error) {
+func (c *Client) SeeNotifications(ctx context.Context, body SeeNotifications) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("notifications", "see")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -6567,13 +6588,13 @@ func (c *Client) SeeNotifications(ctx context.Context, params SeeNotificationsPa
 // Mark one notification as read
 //
 //	POST /notifications/{notificationId}/read
-func (c *Client) ReadNotification(ctx context.Context, notificationID uuid.UUID, params ReadNotificationParams) (*DataResponse, error) {
+func (c *Client) ReadNotification(ctx context.Context, notificationID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("notifications", notificationID.String(), "read")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -6621,13 +6642,13 @@ func (c *Client) ReadNotification(ctx context.Context, notificationID uuid.UUID,
 // Mark a notification as seen. Different from marking them as read in that the notification isn't removed but the seen field is set to true.
 //
 //	POST /notifications/{notificationId}/see
-func (c *Client) SeeNotification(ctx context.Context, notificationID uuid.UUID, params SeeNotificationParams) (*DataResponse, error) {
+func (c *Client) SeeNotification(ctx context.Context, notificationID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("notifications", notificationID.String(), "see")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -6675,13 +6696,13 @@ func (c *Client) SeeNotification(ctx context.Context, notificationID uuid.UUID, 
 // Get Habitica's Server readiness status
 //
 //	GET /ready
-func (c *Client) GetReady(ctx context.Context, params GetReadyParams) (*DataResponse, error) {
+func (c *Client) GetReady(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("ready")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -6729,14 +6750,14 @@ func (c *Client) GetReady(ctx context.Context, params GetReadyParams) (*DataResp
 // Reorder a tag
 //
 //	POST /reorder-tags
-func (c *Client) ReorderTags(ctx context.Context, params ReorderTagsParams, body ReorderTags) (*DataResponse, error) {
+func (c *Client) ReorderTags(ctx context.Context, body ReorderTags) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("reorder-tags")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -6812,13 +6833,13 @@ func (c *Client) ReorderTags(ctx context.Context, params ReorderTagsParams, body
 // Get Habitica's API status
 //
 //	GET /status
-func (c *Client) GetStatus(ctx context.Context, params GetStatusParams) (*DataResponse, error) {
+func (c *Client) GetStatus(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("status")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -6866,13 +6887,13 @@ func (c *Client) GetStatus(ctx context.Context, params GetStatusParams) (*DataRe
 // Get a tag
 //
 //	GET /tags/{tagId}
-func (c *Client) GetTag(ctx context.Context, tagID uuid.UUID, params GetTagParams) (*DataResponse, error) {
+func (c *Client) GetTag(ctx context.Context, tagID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tags", tagID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -6942,14 +6963,14 @@ func (c *Client) GetTag(ctx context.Context, tagID uuid.UUID, params GetTagParam
 // Update a tag
 //
 //	PUT /tags/{tagId}
-func (c *Client) UpdateTag(ctx context.Context, tagID uuid.UUID, params UpdateTagParams, body UserDataProfile) (*DataResponse, error) {
+func (c *Client) UpdateTag(ctx context.Context, tagID uuid.UUID, body UserDataProfile) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tags", tagID.String())
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -7025,13 +7046,13 @@ func (c *Client) UpdateTag(ctx context.Context, tagID uuid.UUID, params UpdateTa
 // Delete a user tag
 //
 //	DELETE /tags/{tagId}
-func (c *Client) DeleteTag(ctx context.Context, tagID uuid.UUID, params DeleteTagParams) (*DataResponse, error) {
+func (c *Client) DeleteTag(ctx context.Context, tagID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tags", tagID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -7101,22 +7122,23 @@ func (c *Client) DeleteTag(ctx context.Context, tagID uuid.UUID, params DeleteTa
 // Get a challenge's tasks
 //
 //	GET /tasks/challenge/{challengeId}
-func (c *Client) GetChallengeTasks(ctx context.Context, challengeID uuid.UUID, params GetChallengeTasksParams) (*DataResponse, error) {
+func (c *Client) GetChallengeTasks(ctx context.Context, challengeID uuid.UUID, params *GetChallengeTasksParams) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tasks", "challenge", challengeID.String())
+	if params != nil {
+		q := make(url.Values, 1)
 
-	q := make(url.Values, 1)
+		if params.Type != "" {
+			q["type"] = []string{string(params.Type)}
+		}
 
-	if params.Type != "" {
-		q["type"] = []string{string(params.Type)}
+		u.RawQuery = q.Encode()
 	}
-
-	u.RawQuery = q.Encode()
 
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -7186,14 +7208,14 @@ func (c *Client) GetChallengeTasks(ctx context.Context, challengeID uuid.UUID, p
 // Can be passed an object to create a single task or an array of objects to create multiple tasks.
 //
 //	POST /tasks/challenge/{challengeId}
-func (c *Client) CreateChallengeTasks(ctx context.Context, challengeID uuid.UUID, params CreateChallengeTasksParams, body CreateChallengeTasks) (*DataResponse, error) {
+func (c *Client) CreateChallengeTasks(ctx context.Context, challengeID uuid.UUID, body CreateChallengeTasks) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tasks", "challenge", challengeID.String())
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -7269,13 +7291,13 @@ func (c *Client) CreateChallengeTasks(ctx context.Context, challengeID uuid.UUID
 // Deletes all of a user's completed To Do's except those belonging to active Challenges and Group Plans.
 //
 //	POST /tasks/clearCompletedTodos
-func (c *Client) ClearCompletedTodos(ctx context.Context, params ClearCompletedTodosParams) (*DataResponse, error) {
+func (c *Client) ClearCompletedTodos(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tasks", "clearCompletedTodos")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -7323,22 +7345,23 @@ func (c *Client) ClearCompletedTodos(ctx context.Context, params ClearCompletedT
 // Get a group's tasks
 //
 //	GET /tasks/group/{groupId}
-func (c *Client) GetGroupTasks(ctx context.Context, groupID uuid.UUID, params GetGroupTasksParams) (*DataResponse, error) {
+func (c *Client) GetGroupTasks(ctx context.Context, groupID uuid.UUID, params *GetGroupTasksParams) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tasks", "group", groupID.String())
+	if params != nil {
+		q := make(url.Values, 1)
 
-	q := make(url.Values, 1)
+		if params.Type != "" {
+			q["type"] = []string{string(params.Type)}
+		}
 
-	if params.Type != "" {
-		q["type"] = []string{string(params.Type)}
+		u.RawQuery = q.Encode()
 	}
-
-	u.RawQuery = q.Encode()
 
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -7386,13 +7409,13 @@ func (c *Client) GetGroupTasks(ctx context.Context, groupID uuid.UUID, params Ge
 // Can be passed an object to create a single task or an array of objects to create multiple tasks.
 //
 //	POST /tasks/group/{groupId}
-func (c *Client) CreateGroupTasks(ctx context.Context, groupID uuid.UUID, params CreateGroupTasksParams) (*DataResponse, error) {
+func (c *Client) CreateGroupTasks(ctx context.Context, groupID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tasks", "group", groupID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -7452,8 +7475,8 @@ func (c *Client) UnlinkAllTasks(ctx context.Context, challengeID uuid.UUID, para
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -7535,8 +7558,8 @@ func (c *Client) UnlinkOneTask(ctx context.Context, taskID uuid.UUID, params Unl
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -7606,14 +7629,14 @@ func (c *Client) UnlinkOneTask(ctx context.Context, taskID uuid.UUID, params Unl
 // Assign users to a group task
 //
 //	POST /tasks/{taskId}/assign
-func (c *Client) AssignTask(ctx context.Context, taskID uuid.UUID, params AssignTaskParams, body AssignTask) (*DataResponse, error) {
+func (c *Client) AssignTask(ctx context.Context, taskID uuid.UUID, body AssignTask) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tasks", taskID.String(), "assign")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -7667,14 +7690,14 @@ func (c *Client) AssignTask(ctx context.Context, taskID uuid.UUID, params Assign
 // Add an item to the task's checklist
 //
 //	POST /tasks/{taskId}/checklist
-func (c *Client) AddChecklistItem(ctx context.Context, taskID uuid.UUID, params AddChecklistItemParams, body AddChecklistItem) (*DataResponse, error) {
+func (c *Client) AddChecklistItem(ctx context.Context, taskID uuid.UUID, body AddChecklistItem) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tasks", taskID.String(), "checklist")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -7750,14 +7773,14 @@ func (c *Client) AddChecklistItem(ctx context.Context, taskID uuid.UUID, params 
 // Update a checklist item
 //
 //	PUT /tasks/{taskId}/checklist/{itemId}
-func (c *Client) UpdateChecklistItem(ctx context.Context, taskID uuid.UUID, itemID uuid.UUID, params UpdateChecklistItemParams, body AddChecklistItem) (*DataResponse, error) {
+func (c *Client) UpdateChecklistItem(ctx context.Context, taskID uuid.UUID, itemID uuid.UUID, body AddChecklistItem) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tasks", taskID.String(), "checklist", itemID.String())
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -7833,13 +7856,13 @@ func (c *Client) UpdateChecklistItem(ctx context.Context, taskID uuid.UUID, item
 // Delete a checklist item from a task
 //
 //	DELETE /tasks/{taskId}/checklist/{itemId}
-func (c *Client) RemoveChecklistItem(ctx context.Context, taskID uuid.UUID, itemID uuid.UUID, params RemoveChecklistItemParams) (*DataResponse, error) {
+func (c *Client) RemoveChecklistItem(ctx context.Context, taskID uuid.UUID, itemID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tasks", taskID.String(), "checklist", itemID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -7909,13 +7932,13 @@ func (c *Client) RemoveChecklistItem(ctx context.Context, taskID uuid.UUID, item
 // Score a checklist item
 //
 //	POST /tasks/{taskId}/checklist/{itemId}/score
-func (c *Client) ScoreChecklistItem(ctx context.Context, taskID uuid.UUID, itemID uuid.UUID, params ScoreChecklistItemParams) (*DataResponse, error) {
+func (c *Client) ScoreChecklistItem(ctx context.Context, taskID uuid.UUID, itemID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tasks", taskID.String(), "checklist", itemID.String(), "score")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -7985,13 +8008,13 @@ func (c *Client) ScoreChecklistItem(ctx context.Context, taskID uuid.UUID, itemI
 // Note: completed To Do's are not sortable, do not appear in user.tasksOrder.todos, and are ordered by date of completion.
 //
 //	POST /tasks/{taskId}/move/to/{position}
-func (c *Client) MoveTask(ctx context.Context, taskID uuid.UUID, position float64, params MoveTaskParams) (*DataResponse, error) {
+func (c *Client) MoveTask(ctx context.Context, taskID uuid.UUID, position float64) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tasks", taskID.String(), "move", "to", strconv.FormatFloat(position, 'f', -1, 64))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -8061,13 +8084,13 @@ func (c *Client) MoveTask(ctx context.Context, taskID uuid.UUID, position float6
 // Mark an assigned group task as needing more work before it can be approved
 //
 //	POST /tasks/{taskId}/needs-work/{userId}
-func (c *Client) TaskNeedsWork(ctx context.Context, taskID uuid.UUID, userID uuid.UUID, params TaskNeedsWorkParams) (*DataResponse, error) {
+func (c *Client) TaskNeedsWork(ctx context.Context, taskID uuid.UUID, userID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tasks", taskID.String(), "needs-work", userID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -8115,13 +8138,13 @@ func (c *Client) TaskNeedsWork(ctx context.Context, taskID uuid.UUID, userID uui
 // Unassigns a user from a group task
 //
 //	POST /tasks/{taskId}/unassign/{assignedUserId}
-func (c *Client) UnassignTask(ctx context.Context, taskID uuid.UUID, assignedUserID uuid.UUID, params UnassignTaskParams) (*DataResponse, error) {
+func (c *Client) UnassignTask(ctx context.Context, taskID uuid.UUID, assignedUserID uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("tasks", taskID.String(), "unassign", assignedUserID.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -8181,8 +8204,8 @@ func (c *Client) UserAllocate(ctx context.Context, params UserAllocateParams) (*
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -8252,14 +8275,14 @@ func (c *Client) UserAllocate(ctx context.Context, params UserAllocateParams) (*
 // Allocate multiple Stat Points
 //
 //	POST /user/allocate-bulk
-func (c *Client) UserAllocateBulk(ctx context.Context, params UserAllocateBulkParams, body UserAllocateBulk) (*DataResponse, error) {
+func (c *Client) UserAllocateBulk(ctx context.Context, body UserAllocateBulk) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "allocate-bulk")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -8335,13 +8358,13 @@ func (c *Client) UserAllocateBulk(ctx context.Context, params UserAllocateBulkPa
 // Uses the user's chosen automatic allocation method, or if none, assigns all to STR. Note: will return success, even if there are 0 points to allocate.
 //
 //	POST /user/allocate-now
-func (c *Client) UserAllocateNow(ctx context.Context, params UserAllocateNowParams) (*DataResponse, error) {
+func (c *Client) UserAllocateNow(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "allocate-now")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -8389,13 +8412,13 @@ func (c *Client) UserAllocateNow(ctx context.Context, params UserAllocateNowPara
 // Returns the user's data without: Authentication information, NewMessages/Invitations/Inbox, Profile, Purchased information, Contributor information, Special items, Webhooks, Notifications.
 //
 //	GET /user/anonymized
-func (c *Client) UserGetAnonymized(ctx context.Context, params UserGetAnonymizedParams) (*DataResponse, error) {
+func (c *Client) UserGetAnonymized(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "anonymized")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -8443,14 +8466,14 @@ func (c *Client) UserGetAnonymized(ctx context.Context, params UserGetAnonymized
 // Login a user with email / username and password
 //
 //	POST /user/auth/local/login
-func (c *Client) UserLoginLocal(ctx context.Context, params UserLoginLocalParams, body Credentials) (*DataResponse, error) {
+func (c *Client) UserLoginLocal(ctx context.Context, body Credentials) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "auth", "local", "login")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -8504,14 +8527,14 @@ func (c *Client) UserLoginLocal(ctx context.Context, params UserLoginLocalParams
 // Register a new user with email, login name, and password or attach local authentication to a social auth user
 //
 //	POST /user/auth/local/register
-func (c *Client) UserRegisterLocal(ctx context.Context, params UserRegisterLocalParams, body UserRegisterLocal) (*DataResponse, error) {
+func (c *Client) UserRegisterLocal(ctx context.Context, body UserRegisterLocal) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "auth", "local", "register")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -8565,14 +8588,14 @@ func (c *Client) UserRegisterLocal(ctx context.Context, params UserRegisterLocal
 // Set a new password for a user that reset theirs. Not meant for public usage.
 //
 //	POST /user/auth/reset-password-set-new-one
-func (c *Client) ResetPasswordSetNewOne(ctx context.Context, params ResetPasswordSetNewOneParams, body ResetPasswordSetNewOne) (*DataResponse, error) {
+func (c *Client) ResetPasswordSetNewOne(ctx context.Context, body ResetPasswordSetNewOne) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "auth", "reset-password-set-new-one")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -8626,13 +8649,13 @@ func (c *Client) ResetPasswordSetNewOne(ctx context.Context, params ResetPasswor
 // Remove a social authentication method from a user profile. The user must have another authentication method enabled.
 //
 //	DELETE /user/auth/social/{network}
-func (c *Client) UserDeleteSocial(ctx context.Context, network string, params UserDeleteSocialParams) (*DataResponse, error) {
+func (c *Client) UserDeleteSocial(ctx context.Context, network string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "auth", "social", escapePathSegment(network))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -8680,14 +8703,14 @@ func (c *Client) UserDeleteSocial(ctx context.Context, network string, params Us
 // Change the user email address
 //
 //	PUT /user/auth/update-email
-func (c *Client) UpdateEmail(ctx context.Context, params UpdateEmailParams, body UpdateEmail) (*DataResponse, error) {
+func (c *Client) UpdateEmail(ctx context.Context, body UpdateEmail) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "auth", "update-email")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -8741,14 +8764,14 @@ func (c *Client) UpdateEmail(ctx context.Context, params UpdateEmailParams, body
 // Update the password of a local user
 //
 //	PUT /user/auth/update-password
-func (c *Client) UpdatePassword(ctx context.Context, params UpdatePasswordParams, body UpdatePassword) (*DataResponse, error) {
+func (c *Client) UpdatePassword(ctx context.Context, body UpdatePassword) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "auth", "update-password")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -8802,14 +8825,14 @@ func (c *Client) UpdatePassword(ctx context.Context, params UpdatePasswordParams
 // Update and verify the user's username
 //
 //	PUT /user/auth/update-username
-func (c *Client) UpdateUsername(ctx context.Context, params UpdateUsernameParams, body Credentials) (*DataResponse, error) {
+func (c *Client) UpdateUsername(ctx context.Context, body Credentials) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "auth", "update-username")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -8863,13 +8886,13 @@ func (c *Client) UpdateUsername(ctx context.Context, params UpdateUsernameParams
 // Block / unblock a user from sending you a PM
 //
 //	POST /user/block/{uuid}
-func (c *Client) BlockUser(ctx context.Context, uuidParam uuid.UUID, params BlockUserParams) (*DataResponse, error) {
+func (c *Client) BlockUser(ctx context.Context, uuidParam uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "block", uuidParam.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -8939,13 +8962,13 @@ func (c *Client) BlockUser(ctx context.Context, uuidParam uuid.UUID, params Bloc
 // Buy an Enchanted Armoire item
 //
 //	POST /user/buy-armoire
-func (c *Client) UserBuyArmoire(ctx context.Context, params UserBuyArmoireParams) (*DataResponse, error) {
+func (c *Client) UserBuyArmoire(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "buy-armoire")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -9015,13 +9038,13 @@ func (c *Client) UserBuyArmoire(ctx context.Context, params UserBuyArmoireParams
 // Buy a piece of gear
 //
 //	POST /user/buy-gear/{key}
-func (c *Client) UserBuyGear(ctx context.Context, key string, params UserBuyGearParams) (*DataResponse, error) {
+func (c *Client) UserBuyGear(ctx context.Context, key string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "buy-gear", escapePathSegment(key))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -9091,13 +9114,13 @@ func (c *Client) UserBuyGear(ctx context.Context, key string, params UserBuyGear
 // This buys a Mystery Item set using an Hourglass.
 //
 //	POST /user/buy-mystery-set/{key}
-func (c *Client) UserBuyMysterySet(ctx context.Context, key string, params UserBuyMysterySetParams) (*DataResponse, error) {
+func (c *Client) UserBuyMysterySet(ctx context.Context, key string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "buy-mystery-set", escapePathSegment(key))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -9167,13 +9190,13 @@ func (c *Client) UserBuyMysterySet(ctx context.Context, key string, params UserB
 // Buy a quest with gold
 //
 //	POST /user/buy-quest/{key}
-func (c *Client) UserBuyQuest(ctx context.Context, key string, params UserBuyQuestParams) (*DataResponse, error) {
+func (c *Client) UserBuyQuest(ctx context.Context, key string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "buy-quest", escapePathSegment(key))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -9243,13 +9266,13 @@ func (c *Client) UserBuyQuest(ctx context.Context, key string, params UserBuyQue
 // Includes gift cards (e.g., birthday card), and avatar Transformation Items and their antidotes (e.g., Snowball item and Salt reward).
 //
 //	POST /user/buy-special-spell/{key}
-func (c *Client) UserBuySpecialSpell(ctx context.Context, key string, params UserBuySpecialSpellParams) (*DataResponse, error) {
+func (c *Client) UserBuySpecialSpell(ctx context.Context, key string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "buy-special-spell", escapePathSegment(key))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -9319,13 +9342,13 @@ func (c *Client) UserBuySpecialSpell(ctx context.Context, key string, params Use
 // Under the hood uses UserBuyGear, UserBuyPotion and UserBuyArmoire
 //
 //	POST /user/buy/{key}
-func (c *Client) UserBuy(ctx context.Context, key string, params UserBuyParams) (*DataResponse, error) {
+func (c *Client) UserBuy(ctx context.Context, key string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "buy", escapePathSegment(key))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -9407,8 +9430,8 @@ func (c *Client) UserChangeClass(ctx context.Context, params UserChangeClassPara
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -9478,14 +9501,14 @@ func (c *Client) UserChangeClass(ctx context.Context, params UserChangeClassPara
 // Set Custom Day Start time for user.
 //
 //	POST /user/custom-day-start
-func (c *Client) SetCustomDayStart(ctx context.Context, params SetCustomDayStartParams, body SetCustomDayStart) (*DataResponse, error) {
+func (c *Client) SetCustomDayStart(ctx context.Context, body SetCustomDayStart) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "custom-day-start")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -9561,13 +9584,13 @@ func (c *Client) SetCustomDayStart(ctx context.Context, params SetCustomDayStart
 // Disable classes
 //
 //	POST /user/disable-classes
-func (c *Client) UserDisableClasses(ctx context.Context, params UserDisableClassesParams) (*DataResponse, error) {
+func (c *Client) UserDisableClasses(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "disable-classes")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -9615,13 +9638,13 @@ func (c *Client) UserDisableClasses(ctx context.Context, params UserDisableClass
 // Equip or unequip an item
 //
 //	POST /user/equip/{type}/{key}
-func (c *Client) UserEquip(ctx context.Context, typeParam EquipType, key string, params UserEquipParams) (*DataResponse, error) {
+func (c *Client) UserEquip(ctx context.Context, typeParam EquipType, key string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "equip", escapePathSegment(string(typeParam)), escapePathSegment(key))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -9691,22 +9714,23 @@ func (c *Client) UserEquip(ctx context.Context, typeParam EquipType, key string,
 // Feed a pet
 //
 //	POST /user/feed/{pet}/{food}
-func (c *Client) UserFeed(ctx context.Context, pet string, food string, params UserFeedParams) (*DataResponse, error) {
+func (c *Client) UserFeed(ctx context.Context, pet string, food string, params *UserFeedParams) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "feed", escapePathSegment(pet), escapePathSegment(food))
+	if params != nil {
+		q := make(url.Values, 1)
 
-	q := make(url.Values, 1)
+		if params.Amount != 0 {
+			q["amount"] = []string{strconv.FormatFloat(params.Amount, 'f', -1, 64)}
+		}
 
-	if params.Amount != 0 {
-		q["amount"] = []string{strconv.FormatFloat(params.Amount, 'f', -1, 64)}
+		u.RawQuery = q.Encode()
 	}
-
-	u.RawQuery = q.Encode()
 
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -9776,13 +9800,13 @@ func (c *Client) UserFeed(ctx context.Context, pet string, food string, params U
 // Hatch a pet
 //
 //	POST /user/hatch/{egg}/{hatchingPotion}
-func (c *Client) UserHatch(ctx context.Context, egg string, hatchingPotion string, params UserHatchParams) (*DataResponse, error) {
+func (c *Client) UserHatch(ctx context.Context, egg string, hatchingPotion string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "hatch", escapePathSegment(egg), escapePathSegment(hatchingPotion))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -9852,13 +9876,13 @@ func (c *Client) UserHatch(ctx context.Context, egg string, hatchingPotion strin
 // Get the in app items appearing in the user's reward column
 //
 //	GET /user/in-app-rewards
-func (c *Client) UserGetInAppRewards(ctx context.Context, params UserGetInAppRewardsParams) (*DataResponse, error) {
+func (c *Client) UserGetInAppRewards(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "in-app-rewards")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -9906,13 +9930,13 @@ func (c *Client) UserGetInAppRewards(ctx context.Context, params UserGetInAppRew
 // Get equipment/gear items available for purchase for the authenticated user
 //
 //	GET /user/inventory/buy
-func (c *Client) UserGetBuyList(ctx context.Context, params UserGetBuyListParams) (*DataResponse, error) {
+func (c *Client) UserGetBuyList(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "inventory", "buy")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -9960,13 +9984,13 @@ func (c *Client) UserGetBuyList(ctx context.Context, params UserGetBuyListParams
 // Mark Private Messages as read
 //
 //	POST /user/mark-pms-read
-func (c *Client) MarkPmsRead(ctx context.Context, params MarkPmsReadParams) (*DataResponse, error) {
+func (c *Client) MarkPmsRead(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "mark-pms-read")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -10014,13 +10038,13 @@ func (c *Client) MarkPmsRead(ctx context.Context, params MarkPmsReadParams) (*Da
 // Delete all messages
 //
 //	DELETE /user/messages
-func (c *Client) ClearMessages(ctx context.Context, params ClearMessagesParams) (*DataResponse, error) {
+func (c *Client) ClearMessages(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "messages")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -10068,13 +10092,13 @@ func (c *Client) ClearMessages(ctx context.Context, params ClearMessagesParams) 
 // Delete a message
 //
 //	DELETE /user/messages/{id}
-func (c *Client) DeleteMessage(ctx context.Context, id uuid.UUID, params DeleteMessageParams) (*DataResponse, error) {
+func (c *Client) DeleteMessage(ctx context.Context, id uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "messages", id.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -10122,13 +10146,13 @@ func (c *Client) DeleteMessage(ctx context.Context, id uuid.UUID, params DeleteM
 // Move a pinned item in the rewards column to a new position after being sorted
 //
 //	POST /user/move-pinned-item/{type}/{path}/move/to/{position}
-func (c *Client) MovePinnedItem(ctx context.Context, typeParam string, path string, position float64, params MovePinnedItemParams) (*DataResponse, error) {
+func (c *Client) MovePinnedItem(ctx context.Context, typeParam string, path string, position float64) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "move-pinned-item", escapePathSegment(typeParam), escapePathSegment(path), "move", "to", strconv.FormatFloat(position, 'f', -1, 64))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -10198,13 +10222,13 @@ func (c *Client) MovePinnedItem(ctx context.Context, typeParam string, path stri
 // Open the Mystery Item box
 //
 //	POST /user/open-mystery-item
-func (c *Client) UserOpenMysteryItem(ctx context.Context, params UserOpenMysteryItemParams) (*DataResponse, error) {
+func (c *Client) UserOpenMysteryItem(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "open-mystery-item")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -10274,14 +10298,14 @@ func (c *Client) UserOpenMysteryItem(ctx context.Context, params UserOpenMystery
 // Purchases an Hourglass-purchasable item. Does not include Mystery Item sets (use /api/v3/user/buy-mystery-set/:key).
 //
 //	POST /user/purchase-hourglass/{type}/{key}
-func (c *Client) UserPurchaseHourglass(ctx context.Context, typeParam HourglassPurchaseType, key string, params UserPurchaseHourglassParams, body UserPurchase) (*DataResponse, error) {
+func (c *Client) UserPurchaseHourglass(ctx context.Context, typeParam HourglassPurchaseType, key string, body UserPurchase) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "purchase-hourglass", escapePathSegment(string(typeParam)), escapePathSegment(key))
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -10357,14 +10381,14 @@ func (c *Client) UserPurchaseHourglass(ctx context.Context, typeParam HourglassP
 // Purchase Gem or Gem-purchasable item
 //
 //	POST /user/purchase/{type}/{key}
-func (c *Client) UserPurchase(ctx context.Context, typeParam PurchaseType, key string, params UserPurchaseParams, body UserPurchase) (*DataResponse, error) {
+func (c *Client) UserPurchase(ctx context.Context, typeParam PurchaseType, key string, body UserPurchase) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "purchase", escapePathSegment(string(typeParam)), escapePathSegment(key))
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -10440,13 +10464,13 @@ func (c *Client) UserPurchase(ctx context.Context, typeParam PurchaseType, key s
 // Read a card
 //
 //	POST /user/read-card/{cardType}
-func (c *Client) UserReadCard(ctx context.Context, cardType string, params UserReadCardParams) (*DataResponse, error) {
+func (c *Client) UserReadCard(ctx context.Context, cardType string) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "read-card", escapePathSegment(cardType))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -10516,13 +10540,13 @@ func (c *Client) UserReadCard(ctx context.Context, cardType string, params UserR
 // Use Orb of Rebirth on user
 //
 //	POST /user/rebirth
-func (c *Client) UserRebirth(ctx context.Context, params UserRebirthParams) (*DataResponse, error) {
+func (c *Client) UserRebirth(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "rebirth")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -10592,13 +10616,13 @@ func (c *Client) UserRebirth(ctx context.Context, params UserRebirthParams) (*Da
 // Release pets and mounts and grants Triad Bingo
 //
 //	POST /user/release-both
-func (c *Client) UserReleaseBoth(ctx context.Context, params UserReleaseBothParams) (*DataResponse, error) {
+func (c *Client) UserReleaseBoth(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "release-both")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -10668,13 +10692,13 @@ func (c *Client) UserReleaseBoth(ctx context.Context, params UserReleaseBothPara
 // Release mounts
 //
 //	POST /user/release-mounts
-func (c *Client) UserReleaseMounts(ctx context.Context, params UserReleaseMountsParams) (*DataResponse, error) {
+func (c *Client) UserReleaseMounts(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "release-mounts")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -10744,13 +10768,13 @@ func (c *Client) UserReleaseMounts(ctx context.Context, params UserReleaseMounts
 // Reroll a user (reset tasks) using the Fortify Potion
 //
 //	POST /user/reroll
-func (c *Client) UserReroll(ctx context.Context, params UserRerollParams) (*DataResponse, error) {
+func (c *Client) UserReroll(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "reroll")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -10820,13 +10844,13 @@ func (c *Client) UserReroll(ctx context.Context, params UserRerollParams) (*Data
 // Reset user
 //
 //	POST /user/reset
-func (c *Client) UserReset(ctx context.Context, params UserResetParams) (*DataResponse, error) {
+func (c *Client) UserReset(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "reset")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -10874,14 +10898,14 @@ func (c *Client) UserReset(ctx context.Context, params UserResetParams) (*DataRe
 // Send the user an email to let them reset their password
 //
 //	POST /user/reset-password
-func (c *Client) ResetPassword(ctx context.Context, params ResetPasswordParams, body ResetPassword) (*DataResponse, error) {
+func (c *Client) ResetPassword(ctx context.Context, body ResetPassword) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "reset-password")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -10935,13 +10959,13 @@ func (c *Client) ResetPassword(ctx context.Context, params ResetPasswordParams, 
 // Revive user from death
 //
 //	POST /user/revive
-func (c *Client) UserRevive(ctx context.Context, params UserReviveParams) (*DataResponse, error) {
+func (c *Client) UserRevive(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "revive")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -11011,22 +11035,23 @@ func (c *Client) UserRevive(ctx context.Context, params UserReviveParams) (*Data
 // Sell a gold-sellable item owned by the user
 //
 //	POST /user/sell/{type}/{key}
-func (c *Client) UserSell(ctx context.Context, typeParam SellType, key string, params UserSellParams) (*DataResponse, error) {
+func (c *Client) UserSell(ctx context.Context, typeParam SellType, key string, params *UserSellParams) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "sell", escapePathSegment(string(typeParam)), escapePathSegment(key))
+	if params != nil {
+		q := make(url.Values, 1)
 
-	q := make(url.Values, 1)
+		if params.Amount != 0 {
+			q["amount"] = []string{strconv.FormatFloat(params.Amount, 'f', -1, 64)}
+		}
 
-	if params.Amount != 0 {
-		q["amount"] = []string{strconv.FormatFloat(params.Amount, 'f', -1, 64)}
+		u.RawQuery = q.Encode()
 	}
-
-	u.RawQuery = q.Encode()
 
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -11096,13 +11121,13 @@ func (c *Client) UserSell(ctx context.Context, typeParam SellType, key string, p
 // Toggles the sleep key under user preference true and false.
 //
 //	POST /user/sleep
-func (c *Client) UserSleep(ctx context.Context, params UserSleepParams) (*DataResponse, error) {
+func (c *Client) UserSleep(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "sleep")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -11150,13 +11175,13 @@ func (c *Client) UserSleep(ctx context.Context, params UserSleepParams) (*DataRe
 // Request a refresh of user stats, including processing of pending level-ups
 //
 //	POST /user/stat-sync
-func (c *Client) StatSync(ctx context.Context, params StatSyncParams) (*DataResponse, error) {
+func (c *Client) StatSync(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "stat-sync")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -11216,8 +11241,8 @@ func (c *Client) UserUnlock(ctx context.Context, params UserUnlockParams) (*Data
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -11287,13 +11312,13 @@ func (c *Client) UserUnlock(ctx context.Context, params UserUnlockParams) (*Data
 // Get webhooks
 //
 //	GET /user/webhook
-func (c *Client) UserGetWebhook(ctx context.Context, params UserGetWebhookParams) (*DataResponse, error) {
+func (c *Client) UserGetWebhook(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "webhook")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -11341,14 +11366,14 @@ func (c *Client) UserGetWebhook(ctx context.Context, params UserGetWebhookParams
 // Create a new webhook - BETA
 //
 //	POST /user/webhook
-func (c *Client) AddWebhook(ctx context.Context, params AddWebhookParams, body AddWebhook) (*DataResponse, error) {
+func (c *Client) AddWebhook(ctx context.Context, body AddWebhook) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "webhook")
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -11424,14 +11449,14 @@ func (c *Client) AddWebhook(ctx context.Context, params AddWebhookParams, body A
 // Can change url, enabled, type, and options properties. Cannot change id.
 //
 //	PUT /user/webhook/{id}
-func (c *Client) UserUpdateWebhook(ctx context.Context, id uuid.UUID, params UserUpdateWebhookParams, body UserUpdateWebhook) (*DataResponse, error) {
+func (c *Client) UserUpdateWebhook(ctx context.Context, id uuid.UUID, body UserUpdateWebhook) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "webhook", id.String())
 	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":    []string{c.apiKey},
+			"X-Api-User":   []string{c.apiUser},
 			"X-Client":     []string{c.client},
-			"X-Api-User":   []string{params.XAPIUser.String()},
 			"User-Agent":   []string{c.userAgent},
 			"Content-Type": []string{"application/json"},
 		},
@@ -11507,13 +11532,13 @@ func (c *Client) UserUpdateWebhook(ctx context.Context, id uuid.UUID, params Use
 // Delete a webhook - BETA
 //
 //	DELETE /user/webhook/{id}
-func (c *Client) UserDeleteWebhook(ctx context.Context, id uuid.UUID, params UserDeleteWebhookParams) (*DataResponse, error) {
+func (c *Client) UserDeleteWebhook(ctx context.Context, id uuid.UUID) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("user", "webhook", id.String())
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -11583,13 +11608,13 @@ func (c *Client) UserDeleteWebhook(ctx context.Context, id uuid.UUID, params Use
 // Does not require authentication.
 //
 //	GET /world-state
-func (c *Client) WorldStateGet(ctx context.Context, params WorldStateGetParams) (*DataResponse, error) {
+func (c *Client) WorldStateGet(ctx context.Context) (*DataResponse, error) {
 	u := c.baseURL.JoinPath("world-state")
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
+			"X-Api-User": []string{c.apiUser},
 			"X-Client":   []string{c.client},
-			"X-Api-User": []string{params.XAPIUser.String()},
 			"User-Agent": []string{c.userAgent},
 		},
 		Host:       u.Host,

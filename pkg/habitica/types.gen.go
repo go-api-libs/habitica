@@ -48,17 +48,6 @@ var jsonOptsLenient = json.JoinOptions(jsonOpts, json.RejectUnknownMembers(false
 type GetUserParams struct {
 	// A comma-separated list of the user fields to return instead of the whole user. Notifications are always returned.
 	UserFields string
-	XAPIUser   uuid.UUID
-}
-
-// UserUpdateParams holds the query parameters for UserUpdate.
-type UserUpdateParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserDeleteParams holds the query parameters for UserDelete.
-type UserDeleteParams struct {
-	XAPIUser uuid.UUID
 }
 
 // ListTasksParams holds the query parameters for ListTasks.
@@ -66,82 +55,19 @@ type ListTasksParams struct {
 	// Only return tasks of this type. Leave it out for all but completed To Do's.
 	Type TaskListType
 	// A date to compute each task's nextDue from.
-	DueDate  string
-	XAPIUser uuid.UUID
+	DueDate string
 }
 
 // CreateUserTasksParams holds the query parameters for CreateUserTasks.
 type CreateUserTasksParams struct {
 	// Only return tasks of this type. Leave it out for all but completed To Do's.
-	Type     TaskListType
-	XAPIUser uuid.UUID
-}
-
-// GetTaskByIDParams holds the query parameters for GetTaskByID.
-type GetTaskByIDParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UpdateTaskParams holds the query parameters for UpdateTask.
-type UpdateTaskParams struct {
-	XAPIUser uuid.UUID
-}
-
-// DeleteTaskParams holds the query parameters for DeleteTask.
-type DeleteTaskParams struct {
-	XAPIUser uuid.UUID
-}
-
-// ScoreTaskParams holds the query parameters for ScoreTask.
-type ScoreTaskParams struct {
-	XAPIUser uuid.UUID
+	Type TaskListType
 }
 
 // CastParams holds the query parameters for Cast.
 type CastParams struct {
 	// The ID of the party member or task to cast the skill on. Leave it out to cast it on the user or their party.
 	TargetID uuid.UUID
-	XAPIUser uuid.UUID
-}
-
-// BuyHealthPotionParams holds the query parameters for BuyHealthPotion.
-type BuyHealthPotionParams struct {
-	XAPIUser uuid.UUID
-}
-
-// CronParams holds the query parameters for Cron.
-type CronParams struct {
-	XAPIUser uuid.UUID
-}
-
-// ListTagsParams holds the query parameters for ListTags.
-type ListTagsParams struct {
-	XAPIUser uuid.UUID
-}
-
-// CreateTagParams holds the query parameters for CreateTag.
-type CreateTagParams struct {
-	XAPIUser uuid.UUID
-}
-
-// AddTagToTaskParams holds the query parameters for AddTagToTask.
-type AddTagToTaskParams struct {
-	XAPIUser uuid.UUID
-}
-
-// RemoveTagFromTaskParams holds the query parameters for RemoveTagFromTask.
-type RemoveTagFromTaskParams struct {
-	XAPIUser uuid.UUID
-}
-
-// CreateChallengeParams holds the query parameters for CreateChallenge.
-type CreateChallengeParams struct {
-	XAPIUser uuid.UUID
-}
-
-// GetGroupChallengesParams holds the query parameters for GetGroupChallenges.
-type GetGroupChallengesParams struct {
-	XAPIUser uuid.UUID
 }
 
 // GetUserChallengesParams holds the query parameters for GetUserChallenges.
@@ -156,52 +82,6 @@ type GetUserChallengesParams struct {
 	Search string
 	// Optional comma separated list of categories. If set it limits results to challenges that are part of the given categories.
 	Categories string
-	XAPIUser   uuid.UUID
-}
-
-// GetChallengeParams holds the query parameters for GetChallenge.
-type GetChallengeParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UpdateChallengeParams holds the query parameters for UpdateChallenge.
-type UpdateChallengeParams struct {
-	XAPIUser uuid.UUID
-}
-
-// DeleteChallengeParams holds the query parameters for DeleteChallenge.
-type DeleteChallengeParams struct {
-	XAPIUser uuid.UUID
-}
-
-// ClearFlagsChallengeParams holds the query parameters for ClearFlagsChallenge.
-type ClearFlagsChallengeParams struct {
-	XAPIUser uuid.UUID
-}
-
-// CloneChallengeParams holds the query parameters for CloneChallenge.
-type CloneChallengeParams struct {
-	XAPIUser uuid.UUID
-}
-
-// ExportChallengeCsvParams holds the query parameters for ExportChallengeCsv.
-type ExportChallengeCsvParams struct {
-	XAPIUser uuid.UUID
-}
-
-// FlagChallengeParams holds the query parameters for FlagChallenge.
-type FlagChallengeParams struct {
-	XAPIUser uuid.UUID
-}
-
-// JoinChallengeParams holds the query parameters for JoinChallenge.
-type JoinChallengeParams struct {
-	XAPIUser uuid.UUID
-}
-
-// LeaveChallengeParams holds the query parameters for LeaveChallenge.
-type LeaveChallengeParams struct {
-	XAPIUser uuid.UUID
 }
 
 // GetMembersForChallengeParams holds the query parameters for GetMembersForChallenge.
@@ -214,56 +94,18 @@ type GetMembersForChallengeParams struct {
 	IncludeTasks bool
 	// If set to true then all public fields for members will be returned (similar to when making a request for a single member).
 	IncludeAllPublicFields bool
-	XAPIUser               uuid.UUID
-}
-
-// GetChallengeMemberProgressParams holds the query parameters for GetChallengeMemberProgress.
-type GetChallengeMemberProgressParams struct {
-	XAPIUser uuid.UUID
-}
-
-// SelectChallengeWinnerParams holds the query parameters for SelectChallengeWinner.
-type SelectChallengeWinnerParams struct {
-	XAPIUser uuid.UUID
 }
 
 // ContentGetParams holds the query parameters for ContentGet.
 type ContentGetParams struct {
 	// Language code used for the items' strings. If the authenticated user makes the request, the content will return with the user's configured language.
 	Language Language
-	XAPIUser uuid.UUID
-}
-
-// GetCouponsParams holds the query parameters for GetCoupons.
-type GetCouponsParams struct {
-	XAPIUser uuid.UUID
-}
-
-// RedeemCouponCodeParams holds the query parameters for RedeemCouponCode.
-type RedeemCouponCodeParams struct {
-	XAPIUser uuid.UUID
 }
 
 // GenerateCouponsParams holds the query parameters for GenerateCoupons.
 type GenerateCouponsParams struct {
 	// The number of coupon codes to generate
-	Count    float64
-	XAPIUser uuid.UUID
-}
-
-// ValidateCouponParams holds the query parameters for ValidateCoupon.
-type ValidateCouponParams struct {
-	XAPIUser uuid.UUID
-}
-
-// GetGroupPlansParams holds the query parameters for GetGroupPlans.
-type GetGroupPlansParams struct {
-	XAPIUser uuid.UUID
-}
-
-// GroupMoveTaskParams holds the query parameters for GroupMoveTask.
-type GroupMoveTaskParams struct {
-	XAPIUser uuid.UUID
+	Count float64
 }
 
 // GetGroupsParams holds the query parameters for GetGroups.
@@ -273,33 +115,7 @@ type GetGroupsParams struct {
 	// Public guilds support pagination. When true guilds are returned in groups of 30.
 	Paginate Paginate
 	// When pagination is enabled for public guilds this parameter can be used to specify the page number (the initial page is number 0 and not required).
-	Page     float64
-	XAPIUser uuid.UUID
-}
-
-// CreateGroupParams holds the query parameters for CreateGroup.
-type CreateGroupParams struct {
-	XAPIUser uuid.UUID
-}
-
-// CreateGroupPlanParams holds the query parameters for CreateGroupPlan.
-type CreateGroupPlanParams struct {
-	XAPIUser uuid.UUID
-}
-
-// GetGroupParams holds the query parameters for GetGroup.
-type GetGroupParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UpdateGroupParams holds the query parameters for UpdateGroup.
-type UpdateGroupParams struct {
-	XAPIUser uuid.UUID
-}
-
-// AddGroupManagerParams holds the query parameters for AddGroupManager.
-type AddGroupManagerParams struct {
-	XAPIUser uuid.UUID
+	Page float64
 }
 
 // GetChatParams holds the query parameters for GetChat.
@@ -307,47 +123,19 @@ type GetChatParams struct {
 	// The number of messages to fetch (max 400).
 	Limit float64
 	// Fetch messages older than this message ID.
-	Before   string
-	XAPIUser uuid.UUID
+	Before string
 }
 
 // PostChatParams holds the query parameters for PostChat.
 type PostChatParams struct {
 	// The previous chat message's UUID which will force a return of the full group chat.
 	PreviousMsg uuid.UUID
-	XAPIUser    uuid.UUID
-}
-
-// SeenChatParams holds the query parameters for SeenChat.
-type SeenChatParams struct {
-	XAPIUser uuid.UUID
 }
 
 // DeleteChatParams holds the query parameters for DeleteChat.
 type DeleteChatParams struct {
 	// The last message's ID fetched by the client so that the whole chat will be returned only if new messages have been posted in the meantime.
 	PreviousMsg uuid.UUID
-	XAPIUser    uuid.UUID
-}
-
-// ClearFlagsParams holds the query parameters for ClearFlags.
-type ClearFlagsParams struct {
-	XAPIUser uuid.UUID
-}
-
-// FlagChatParams holds the query parameters for FlagChat.
-type FlagChatParams struct {
-	XAPIUser uuid.UUID
-}
-
-// LikeChatParams holds the query parameters for LikeChat.
-type LikeChatParams struct {
-	XAPIUser uuid.UUID
-}
-
-// InviteToGroupParams holds the query parameters for InviteToGroup.
-type InviteToGroupParams struct {
-	XAPIUser uuid.UUID
 }
 
 // GetInvitesForGroupParams holds the query parameters for GetInvitesForGroup.
@@ -358,19 +146,12 @@ type GetInvitesForGroupParams struct {
 	Limit float64
 	// If set to true then all public fields for members will be returned (similar to when making a request for a single member).
 	IncludeAllPublicFields bool
-	XAPIUser               uuid.UUID
-}
-
-// JoinGroupParams holds the query parameters for JoinGroup.
-type JoinGroupParams struct {
-	XAPIUser uuid.UUID
 }
 
 // LeaveGroupParams holds the query parameters for LeaveGroup.
 type LeaveGroupParams struct {
 	// Whether or not to keep challenge tasks belonging to the group being left.
-	Keep     KeepTasks
-	XAPIUser uuid.UUID
+	Keep KeepTasks
 }
 
 // GetMembersForGroupParams holds the query parameters for GetMembersForGroup.
@@ -383,86 +164,18 @@ type GetMembersForGroupParams struct {
 	IncludeAllPublicFields bool
 	// If set to true, then response should include all tasks per user related to the challenge
 	IncludeTasks bool
-	XAPIUser     uuid.UUID
-}
-
-// AbortQuestParams holds the query parameters for AbortQuest.
-type AbortQuestParams struct {
-	XAPIUser uuid.UUID
-}
-
-// AcceptQuestParams holds the query parameters for AcceptQuest.
-type AcceptQuestParams struct {
-	XAPIUser uuid.UUID
-}
-
-// CancelQuestParams holds the query parameters for CancelQuest.
-type CancelQuestParams struct {
-	XAPIUser uuid.UUID
-}
-
-// ForceQuestStartParams holds the query parameters for ForceQuestStart.
-type ForceQuestStartParams struct {
-	XAPIUser uuid.UUID
-}
-
-// InviteToQuestParams holds the query parameters for InviteToQuest.
-type InviteToQuestParams struct {
-	XAPIUser uuid.UUID
-}
-
-// LeaveQuestParams holds the query parameters for LeaveQuest.
-type LeaveQuestParams struct {
-	XAPIUser uuid.UUID
-}
-
-// RejectQuestParams holds the query parameters for RejectQuest.
-type RejectQuestParams struct {
-	XAPIUser uuid.UUID
-}
-
-// RejectGroupInviteParams holds the query parameters for RejectGroupInvite.
-type RejectGroupInviteParams struct {
-	XAPIUser uuid.UUID
-}
-
-// RemoveGroupManagerParams holds the query parameters for RemoveGroupManager.
-type RemoveGroupManagerParams struct {
-	XAPIUser uuid.UUID
 }
 
 // RemoveGroupMemberParams holds the query parameters for RemoveGroupMember.
 type RemoveGroupMemberParams struct {
 	// Query parameter - The message to send to the removed members
-	Message  string
-	XAPIUser uuid.UUID
-}
-
-// GetHeroesParams holds the query parameters for GetHeroes.
-type GetHeroesParams struct {
-	XAPIUser uuid.UUID
-}
-
-// GetHeroPartyParams holds the query parameters for GetHeroParty.
-type GetHeroPartyParams struct {
-	XAPIUser uuid.UUID
-}
-
-// GetHeroParams holds the query parameters for GetHero.
-type GetHeroParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UpdateHeroParams holds the query parameters for UpdateHero.
-type UpdateHeroParams struct {
-	XAPIUser uuid.UUID
+	Message string
 }
 
 // GetPatronsParams holds the query parameters for GetPatrons.
 type GetPatronsParams struct {
 	// The result page.
-	Page     float64
-	XAPIUser uuid.UUID
+	Page float64
 }
 
 // GetInboxMessagesParams holds the query parameters for GetInboxMessages.
@@ -471,457 +184,66 @@ type GetInboxMessagesParams struct {
 	Page float64
 	// Loads only the messages of a conversation
 	Conversation uuid.UUID
-	XAPIUser     uuid.UUID
 }
 
 // GetLookingForPartyParams holds the query parameters for GetLookingForParty.
 type GetLookingForPartyParams struct {
 	// Page number, defaults to 0
-	Page     float64
-	XAPIUser uuid.UUID
-}
-
-// SendPrivateMessageParams holds the query parameters for SendPrivateMessage.
-type SendPrivateMessageParams struct {
-	XAPIUser uuid.UUID
-}
-
-// TransferGemsParams holds the query parameters for TransferGems.
-type TransferGemsParams struct {
-	XAPIUser uuid.UUID
-}
-
-// GetMemberParams holds the query parameters for GetMember.
-type GetMemberParams struct {
-	XAPIUser uuid.UUID
-}
-
-// GetMemberAchievementsParams holds the query parameters for GetMemberAchievements.
-type GetMemberAchievementsParams struct {
-	XAPIUser uuid.UUID
-}
-
-// ClearUserFlagsParams holds the query parameters for ClearUserFlags.
-type ClearUserFlagsParams struct {
-	XAPIUser uuid.UUID
-}
-
-// FlagUserParams holds the query parameters for FlagUser.
-type FlagUserParams struct {
-	XAPIUser uuid.UUID
-}
-
-// GetObjectionsToInteractionParams holds the query parameters for GetObjectionsToInteraction.
-type GetObjectionsToInteractionParams struct {
-	XAPIUser uuid.UUID
-}
-
-// GetUserModelPathsParams holds the query parameters for GetUserModelPaths.
-type GetUserModelPathsParams struct {
-	XAPIUser uuid.UUID
-}
-
-// GetNewsParams holds the query parameters for GetNews.
-type GetNewsParams struct {
-	XAPIUser uuid.UUID
-}
-
-// TellMeLaterNewsParams holds the query parameters for TellMeLaterNews.
-type TellMeLaterNewsParams struct {
-	XAPIUser uuid.UUID
-}
-
-// ReadNotificationsParams holds the query parameters for ReadNotifications.
-type ReadNotificationsParams struct {
-	XAPIUser uuid.UUID
-}
-
-// SeeNotificationsParams holds the query parameters for SeeNotifications.
-type SeeNotificationsParams struct {
-	XAPIUser uuid.UUID
-}
-
-// ReadNotificationParams holds the query parameters for ReadNotification.
-type ReadNotificationParams struct {
-	XAPIUser uuid.UUID
-}
-
-// SeeNotificationParams holds the query parameters for SeeNotification.
-type SeeNotificationParams struct {
-	XAPIUser uuid.UUID
-}
-
-// GetReadyParams holds the query parameters for GetReady.
-type GetReadyParams struct {
-	XAPIUser uuid.UUID
-}
-
-// ReorderTagsParams holds the query parameters for ReorderTags.
-type ReorderTagsParams struct {
-	XAPIUser uuid.UUID
-}
-
-// GetStatusParams holds the query parameters for GetStatus.
-type GetStatusParams struct {
-	XAPIUser uuid.UUID
-}
-
-// GetTagParams holds the query parameters for GetTag.
-type GetTagParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UpdateTagParams holds the query parameters for UpdateTag.
-type UpdateTagParams struct {
-	XAPIUser uuid.UUID
-}
-
-// DeleteTagParams holds the query parameters for DeleteTag.
-type DeleteTagParams struct {
-	XAPIUser uuid.UUID
+	Page float64
 }
 
 // GetChallengeTasksParams holds the query parameters for GetChallengeTasks.
 type GetChallengeTasksParams struct {
 	// Query parameter to return just a type of tasks.
-	Type     SharedTaskListType
-	XAPIUser uuid.UUID
-}
-
-// CreateChallengeTasksParams holds the query parameters for CreateChallengeTasks.
-type CreateChallengeTasksParams struct {
-	XAPIUser uuid.UUID
-}
-
-// ClearCompletedTodosParams holds the query parameters for ClearCompletedTodos.
-type ClearCompletedTodosParams struct {
-	XAPIUser uuid.UUID
+	Type SharedTaskListType
 }
 
 // GetGroupTasksParams holds the query parameters for GetGroupTasks.
 type GetGroupTasksParams struct {
 	// Query parameter to return just a type of tasks
-	Type     SharedTaskListType
-	XAPIUser uuid.UUID
-}
-
-// CreateGroupTasksParams holds the query parameters for CreateGroupTasks.
-type CreateGroupTasksParams struct {
-	XAPIUser uuid.UUID
+	Type SharedTaskListType
 }
 
 // UnlinkAllTasksParams holds the query parameters for UnlinkAllTasks.
 type UnlinkAllTasksParams struct {
 	// Specifies if tasks should be kept(keep-all) or removed(remove-all) after the unlink.
-	Keep     KeepTasks
-	XAPIUser uuid.UUID
+	Keep KeepTasks
 }
 
 // UnlinkOneTaskParams holds the query parameters for UnlinkOneTask.
 type UnlinkOneTaskParams struct {
 	// Specifies if the task should be kept(keep) or removed(remove).
-	Keep     KeepTask
-	XAPIUser uuid.UUID
-}
-
-// AssignTaskParams holds the query parameters for AssignTask.
-type AssignTaskParams struct {
-	XAPIUser uuid.UUID
-}
-
-// AddChecklistItemParams holds the query parameters for AddChecklistItem.
-type AddChecklistItemParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UpdateChecklistItemParams holds the query parameters for UpdateChecklistItem.
-type UpdateChecklistItemParams struct {
-	XAPIUser uuid.UUID
-}
-
-// RemoveChecklistItemParams holds the query parameters for RemoveChecklistItem.
-type RemoveChecklistItemParams struct {
-	XAPIUser uuid.UUID
-}
-
-// ScoreChecklistItemParams holds the query parameters for ScoreChecklistItem.
-type ScoreChecklistItemParams struct {
-	XAPIUser uuid.UUID
-}
-
-// MoveTaskParams holds the query parameters for MoveTask.
-type MoveTaskParams struct {
-	XAPIUser uuid.UUID
-}
-
-// TaskNeedsWorkParams holds the query parameters for TaskNeedsWork.
-type TaskNeedsWorkParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UnassignTaskParams holds the query parameters for UnassignTask.
-type UnassignTaskParams struct {
-	XAPIUser uuid.UUID
+	Keep KeepTask
 }
 
 // UserAllocateParams holds the query parameters for UserAllocate.
 type UserAllocateParams struct {
 	// The Stat to increase. Default is 'str'
-	Stat     Stat
-	XAPIUser uuid.UUID
-}
-
-// UserAllocateBulkParams holds the query parameters for UserAllocateBulk.
-type UserAllocateBulkParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserAllocateNowParams holds the query parameters for UserAllocateNow.
-type UserAllocateNowParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserGetAnonymizedParams holds the query parameters for UserGetAnonymized.
-type UserGetAnonymizedParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserLoginLocalParams holds the query parameters for UserLoginLocal.
-type UserLoginLocalParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserRegisterLocalParams holds the query parameters for UserRegisterLocal.
-type UserRegisterLocalParams struct {
-	XAPIUser uuid.UUID
-}
-
-// ResetPasswordSetNewOneParams holds the query parameters for ResetPasswordSetNewOne.
-type ResetPasswordSetNewOneParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserDeleteSocialParams holds the query parameters for UserDeleteSocial.
-type UserDeleteSocialParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UpdateEmailParams holds the query parameters for UpdateEmail.
-type UpdateEmailParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UpdatePasswordParams holds the query parameters for UpdatePassword.
-type UpdatePasswordParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UpdateUsernameParams holds the query parameters for UpdateUsername.
-type UpdateUsernameParams struct {
-	XAPIUser uuid.UUID
-}
-
-// BlockUserParams holds the query parameters for BlockUser.
-type BlockUserParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserBuyArmoireParams holds the query parameters for UserBuyArmoire.
-type UserBuyArmoireParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserBuyGearParams holds the query parameters for UserBuyGear.
-type UserBuyGearParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserBuyMysterySetParams holds the query parameters for UserBuyMysterySet.
-type UserBuyMysterySetParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserBuyQuestParams holds the query parameters for UserBuyQuest.
-type UserBuyQuestParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserBuySpecialSpellParams holds the query parameters for UserBuySpecialSpell.
-type UserBuySpecialSpellParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserBuyParams holds the query parameters for UserBuy.
-type UserBuyParams struct {
-	XAPIUser uuid.UUID
+	Stat Stat
 }
 
 // UserChangeClassParams holds the query parameters for UserChangeClass.
 type UserChangeClassParams struct {
 	// Query parameter - ?class={warrior|rogue|wizard|healer}
-	Class    string
-	XAPIUser uuid.UUID
-}
-
-// SetCustomDayStartParams holds the query parameters for SetCustomDayStart.
-type SetCustomDayStartParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserDisableClassesParams holds the query parameters for UserDisableClasses.
-type UserDisableClassesParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserEquipParams holds the query parameters for UserEquip.
-type UserEquipParams struct {
-	XAPIUser uuid.UUID
+	Class string
 }
 
 // UserFeedParams holds the query parameters for UserFeed.
 type UserFeedParams struct {
 	// The amount of food to feed. Note: Pet can eat 50 units. Preferred food offers 5 units per food, other food 2 units.
-	Amount   float64
-	XAPIUser uuid.UUID
-}
-
-// UserHatchParams holds the query parameters for UserHatch.
-type UserHatchParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserGetInAppRewardsParams holds the query parameters for UserGetInAppRewards.
-type UserGetInAppRewardsParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserGetBuyListParams holds the query parameters for UserGetBuyList.
-type UserGetBuyListParams struct {
-	XAPIUser uuid.UUID
-}
-
-// MarkPmsReadParams holds the query parameters for MarkPmsRead.
-type MarkPmsReadParams struct {
-	XAPIUser uuid.UUID
-}
-
-// ClearMessagesParams holds the query parameters for ClearMessages.
-type ClearMessagesParams struct {
-	XAPIUser uuid.UUID
-}
-
-// DeleteMessageParams holds the query parameters for DeleteMessage.
-type DeleteMessageParams struct {
-	XAPIUser uuid.UUID
-}
-
-// MovePinnedItemParams holds the query parameters for MovePinnedItem.
-type MovePinnedItemParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserOpenMysteryItemParams holds the query parameters for UserOpenMysteryItem.
-type UserOpenMysteryItemParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserPurchaseHourglassParams holds the query parameters for UserPurchaseHourglass.
-type UserPurchaseHourglassParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserPurchaseParams holds the query parameters for UserPurchase.
-type UserPurchaseParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserReadCardParams holds the query parameters for UserReadCard.
-type UserReadCardParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserRebirthParams holds the query parameters for UserRebirth.
-type UserRebirthParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserReleaseBothParams holds the query parameters for UserReleaseBoth.
-type UserReleaseBothParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserReleaseMountsParams holds the query parameters for UserReleaseMounts.
-type UserReleaseMountsParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserRerollParams holds the query parameters for UserReroll.
-type UserRerollParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserResetParams holds the query parameters for UserReset.
-type UserResetParams struct {
-	XAPIUser uuid.UUID
-}
-
-// ResetPasswordParams holds the query parameters for ResetPassword.
-type ResetPasswordParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserReviveParams holds the query parameters for UserRevive.
-type UserReviveParams struct {
-	XAPIUser uuid.UUID
+	Amount float64
 }
 
 // UserSellParams holds the query parameters for UserSell.
 type UserSellParams struct {
 	// The amount to sell
-	Amount   float64
-	XAPIUser uuid.UUID
-}
-
-// UserSleepParams holds the query parameters for UserSleep.
-type UserSleepParams struct {
-	XAPIUser uuid.UUID
-}
-
-// StatSyncParams holds the query parameters for StatSync.
-type StatSyncParams struct {
-	XAPIUser uuid.UUID
+	Amount float64
 }
 
 // UserUnlockParams holds the query parameters for UserUnlock.
 type UserUnlockParams struct {
 	// Full path to unlock. See "content" API call for list of items.
-	Path     string
-	XAPIUser uuid.UUID
-}
-
-// UserGetWebhookParams holds the query parameters for UserGetWebhook.
-type UserGetWebhookParams struct {
-	XAPIUser uuid.UUID
-}
-
-// AddWebhookParams holds the query parameters for AddWebhook.
-type AddWebhookParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserUpdateWebhookParams holds the query parameters for UserUpdateWebhook.
-type UserUpdateWebhookParams struct {
-	XAPIUser uuid.UUID
-}
-
-// UserDeleteWebhookParams holds the query parameters for UserDeleteWebhook.
-type UserDeleteWebhookParams struct {
-	XAPIUser uuid.UUID
-}
-
-// WorldStateGetParams holds the query parameters for WorldStateGet.
-type WorldStateGetParams struct {
-	XAPIUser uuid.UUID
+	Path string
 }
 
 // Achievements defines a model
