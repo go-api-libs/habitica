@@ -27,7 +27,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetUser", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -186,7 +186,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserUpdate", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -414,7 +414,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserDelete", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -642,7 +642,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ListTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -939,7 +939,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("CreateUserTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -1305,7 +1305,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetTaskByID", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -1533,7 +1533,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UpdateTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -1761,7 +1761,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("DeleteTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -2058,7 +2058,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ScoreTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -2286,7 +2286,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("Cast", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -2652,7 +2652,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("BuyHealthPotion", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -2880,7 +2880,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("Cron", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -3039,7 +3039,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ListTags", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -3198,7 +3198,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("CreateTag", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -3357,7 +3357,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("AddTagToTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -3654,7 +3654,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("RemoveTagFromTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -3882,7 +3882,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("CreateChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -4248,7 +4248,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetGroupChallenges", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -4476,7 +4476,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetUserChallenges", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -4773,7 +4773,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -5001,7 +5001,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UpdateChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -5298,7 +5298,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("DeleteChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -5526,7 +5526,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ClearFlagsChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -5754,7 +5754,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("CloneChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -5982,7 +5982,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ExportChallengeCsv", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -6210,7 +6210,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("FlagChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -6438,7 +6438,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("JoinChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -6666,7 +6666,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("LeaveChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -6894,7 +6894,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetMembersForChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -7122,7 +7122,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetChallengeMemberProgress", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -7350,7 +7350,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("SelectChallengeWinner", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -7578,7 +7578,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ContentGet", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -7737,7 +7737,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetCoupons", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -7896,7 +7896,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("RedeemCouponCode", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -8055,7 +8055,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GenerateCoupons", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -8283,7 +8283,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ValidateCoupon", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -8442,7 +8442,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetGroupPlans", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -8601,7 +8601,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GroupMoveTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -8760,7 +8760,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetGroups", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -8988,7 +8988,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("CreateGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -9216,7 +9216,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("CreateGroupPlan", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -9375,7 +9375,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -9672,7 +9672,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UpdateGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -10038,7 +10038,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("AddGroupManager", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -10335,7 +10335,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetChat", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -10632,7 +10632,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("PostChat", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -10998,7 +10998,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("SeenChat", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -11226,7 +11226,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("DeleteChat", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -11523,7 +11523,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ClearFlags", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -11889,7 +11889,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("FlagChat", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -12186,7 +12186,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("LikeChat", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -12483,7 +12483,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("InviteToGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -12849,7 +12849,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetInvitesForGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -13077,7 +13077,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("JoinGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -13443,7 +13443,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("LeaveGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -13809,7 +13809,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetMembersForGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -14037,7 +14037,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("AbortQuest", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -14265,7 +14265,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("AcceptQuest", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -14493,7 +14493,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("CancelQuest", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -14721,7 +14721,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ForceQuestStart", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -14949,7 +14949,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("InviteToQuest", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -15177,7 +15177,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("LeaveQuest", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -15405,7 +15405,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("RejectQuest", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -15633,7 +15633,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("RejectGroupInvite", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -15930,7 +15930,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("RemoveGroupManager", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -16227,7 +16227,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("RemoveGroupMember", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -16593,7 +16593,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetHeroes", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -16821,7 +16821,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetHeroParty", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -17187,7 +17187,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetHero", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -17484,7 +17484,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UpdateHero", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -17781,7 +17781,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetPatrons", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -18009,7 +18009,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetInboxMessages", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -18168,7 +18168,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetLookingForParty", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -18396,7 +18396,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("SendPrivateMessage", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -18624,7 +18624,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("TransferGems", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -18852,7 +18852,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetMember", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -19080,7 +19080,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetMemberAchievements", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -19377,7 +19377,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ClearUserFlags", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -19674,7 +19674,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("FlagUser", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -19971,7 +19971,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetObjectionsToInteraction", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -20130,7 +20130,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetUserModelPaths", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -20358,7 +20358,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetNews", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -20517,7 +20517,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("TellMeLaterNews", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -20676,7 +20676,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ReadNotifications", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -20835,7 +20835,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("SeeNotifications", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -20994,7 +20994,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ReadNotification", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -21153,7 +21153,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("SeeNotification", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -21312,7 +21312,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetReady", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -21471,7 +21471,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ReorderTags", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -21699,7 +21699,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetStatus", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -21858,7 +21858,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetTag", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -22155,7 +22155,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UpdateTag", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -22452,7 +22452,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("DeleteTag", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -22749,7 +22749,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetChallengeTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -22977,7 +22977,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("CreateChallengeTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -23343,7 +23343,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ClearCompletedTodos", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -23502,7 +23502,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetGroupTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -23661,7 +23661,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("CreateGroupTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -23820,7 +23820,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UnlinkAllTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -24048,7 +24048,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UnlinkOneTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -24345,7 +24345,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("AssignTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -24504,7 +24504,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("AddChecklistItem", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -24732,7 +24732,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UpdateChecklistItem", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -24960,7 +24960,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("RemoveChecklistItem", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -25188,7 +25188,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ScoreChecklistItem", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -25416,7 +25416,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("MoveTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -25644,7 +25644,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("TaskNeedsWork", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -25803,7 +25803,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UnassignTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -25962,7 +25962,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserAllocate", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -26190,7 +26190,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserAllocateBulk", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -26418,7 +26418,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserAllocateNow", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -26577,7 +26577,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserGetAnonymized", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -26736,7 +26736,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserLoginLocal", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -26895,7 +26895,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserRegisterLocal", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -27054,7 +27054,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ResetPasswordSetNewOne", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -27213,7 +27213,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserDeleteSocial", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -27372,7 +27372,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UpdateEmail", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -27531,7 +27531,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UpdatePassword", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -27690,7 +27690,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UpdateUsername", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -27849,7 +27849,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("BlockUser", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -28077,7 +28077,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserBuyArmoire", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -28374,7 +28374,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserBuyGear", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -28740,7 +28740,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserBuyMysterySet", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -29106,7 +29106,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserBuyQuest", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -29472,7 +29472,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserBuySpecialSpell", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -29769,7 +29769,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserBuy", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -30066,7 +30066,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserChangeClass", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -30294,7 +30294,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("SetCustomDayStart", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -30522,7 +30522,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserDisableClasses", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -30681,7 +30681,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserEquip", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -30909,7 +30909,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserFeed", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -31275,7 +31275,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserHatch", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -31572,7 +31572,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserGetInAppRewards", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -31731,7 +31731,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserGetBuyList", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -31890,7 +31890,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("MarkPmsRead", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -32049,7 +32049,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ClearMessages", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -32208,7 +32208,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("DeleteMessage", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -32367,7 +32367,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("MovePinnedItem", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -32595,7 +32595,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserOpenMysteryItem", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -32823,7 +32823,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserPurchaseHourglass", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -33189,7 +33189,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserPurchase", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -33486,7 +33486,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserReadCard", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -33714,7 +33714,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserRebirth", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -33942,7 +33942,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserReleaseBoth", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -34170,7 +34170,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserReleaseMounts", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -34398,7 +34398,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserReroll", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -34626,7 +34626,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserReset", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -34785,7 +34785,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ResetPassword", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -34944,7 +34944,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserRevive", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -35172,7 +35172,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserSell", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -35469,7 +35469,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserSleep", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -35628,7 +35628,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("StatSync", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -35787,7 +35787,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserUnlock", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -36084,7 +36084,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserGetWebhook", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -36243,7 +36243,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("AddWebhook", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -36471,7 +36471,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserUpdateWebhook", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -36768,7 +36768,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserDeleteWebhook", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -36996,7 +36996,7 @@ func TestClient_Error(t *testing.T) {
 	t.Run("WorldStateGet", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -37159,7 +37159,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetUser", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37189,7 +37189,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("ListTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37223,7 +37223,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("CreateUserTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37253,7 +37253,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetUserChallenges", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37299,7 +37299,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetMembersForChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37337,7 +37337,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("ContentGet", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37367,7 +37367,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GenerateCoupons", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37397,7 +37397,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetGroups", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37435,7 +37435,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetChat", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37469,7 +37469,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetInvitesForGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37503,7 +37503,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("LeaveGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37533,7 +37533,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetMembersForGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37571,7 +37571,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("RemoveGroupMember", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37601,7 +37601,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetPatrons", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37631,7 +37631,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetInboxMessages", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37661,7 +37661,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetLookingForParty", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37691,7 +37691,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetChallengeTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37721,7 +37721,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetGroupTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37751,7 +37751,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("UnlinkAllTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37781,7 +37781,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("UnlinkOneTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37811,7 +37811,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("UserAllocate", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37841,7 +37841,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("UserChangeClass", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37871,7 +37871,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("UserFeed", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37901,7 +37901,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("UserSell", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37931,7 +37931,7 @@ func TestClient_Params(t *testing.T) {
 	t.Run("UserUnlock", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+		t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37964,7 +37964,7 @@ func TestClient_Interactions(t *testing.T) {
 	ctx := t.Context()
 	t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
-	t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+	t.Setenv("HABITICA_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 	last := &apitest.LastBody{Next: apitest.Replay(t, "../../api/interactions.json")}
 

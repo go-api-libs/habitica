@@ -107,7 +107,7 @@ func WithDebugFile(path string) ClientOption {
 // really sends. As each call reads and rewrites the file, it is for recording, not for everyday use.
 func WithRecording(c *Client) { c.debug, c.record = true, true }
 
-// NewClient creates a new Client, reading the user the API key belongs to from [os.Getenv]("HABITICA_API_USER_ID").
+// NewClient creates a new Client, reading the user the API key belongs to from [os.Getenv]("HABITICA_USER_ID").
 func NewClient(opts ...ClientOption) (*Client, error) {
 	c := &Client{
 		cli:       http.DefaultClient,
@@ -118,7 +118,7 @@ func NewClient(opts ...ClientOption) (*Client, error) {
 
 	c.apiKey = os.Getenv("HABITICA_API_KEY")
 
-	c.apiUser = os.Getenv("HABITICA_API_USER_ID")
+	c.apiUser = os.Getenv("HABITICA_USER_ID")
 
 	for _, opt := range opts {
 		opt(c)
@@ -129,7 +129,7 @@ func NewClient(opts ...ClientOption) (*Client, error) {
 	}
 
 	if c.apiUser == "" {
-		return nil, errors.New("api user HABITICA_API_USER_ID not provided")
+		return nil, errors.New("api user HABITICA_USER_ID not provided")
 	}
 
 	if c.client == "" {
