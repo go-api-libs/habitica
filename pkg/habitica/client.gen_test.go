@@ -27,6 +27,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetUser", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -35,7 +37,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetUser(t.Context(), GetUserParams{}); err == nil {
+			if _, err := c.GetUser(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -55,7 +57,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetUser(t.Context(), GetUserParams{}); err == nil {
+			if _, err := c.GetUser(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -83,7 +85,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetUser(t.Context(), GetUserParams{}); err == nil {
+			if _, err := c.GetUser(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -108,7 +110,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetUser(t.Context(), GetUserParams{}); err == nil {
+			if _, err := c.GetUser(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -126,7 +128,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetUser(t.Context(), GetUserParams{}); err != nil {
+				if _, err := c.GetUser(t.Context(), nil); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -146,7 +148,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetUser(t.Context(), GetUserParams{}); err == nil {
+			if _, err := c.GetUser(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -171,7 +173,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetUser(t.Context(), GetUserParams{}); err == nil {
+			if _, err := c.GetUser(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -184,6 +186,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserUpdate", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -192,7 +196,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdate(t.Context(), UserUpdateParams{}); err == nil {
+			if _, err := c.UserUpdate(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -212,7 +216,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdate(t.Context(), UserUpdateParams{}); err == nil {
+			if _, err := c.UserUpdate(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -240,7 +244,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdate(t.Context(), UserUpdateParams{}); err == nil {
+			if _, err := c.UserUpdate(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -265,7 +269,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdate(t.Context(), UserUpdateParams{}); err == nil {
+			if _, err := c.UserUpdate(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -283,7 +287,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserUpdate(t.Context(), UserUpdateParams{}); err != nil {
+				if _, err := c.UserUpdate(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -303,7 +307,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdate(t.Context(), UserUpdateParams{}); err == nil {
+			if _, err := c.UserUpdate(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -328,7 +332,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdate(t.Context(), UserUpdateParams{}); err == nil {
+			if _, err := c.UserUpdate(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -348,7 +352,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdate(t.Context(), UserUpdateParams{}); err == nil {
+			if _, err := c.UserUpdate(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -365,7 +369,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdate(t.Context(), UserUpdateParams{}); err == nil {
+			if _, err := c.UserUpdate(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -378,7 +382,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdate(t.Context(), UserUpdateParams{}); err == nil {
+			if _, err := c.UserUpdate(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -393,7 +397,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdate(t.Context(), UserUpdateParams{}); err == nil {
+			if _, err := c.UserUpdate(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -410,6 +414,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserDelete", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -418,7 +424,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDelete(t.Context(), UserDeleteParams{}, UserDelete{}); err == nil {
+			if _, err := c.UserDelete(t.Context(), UserDelete{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -438,7 +444,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDelete(t.Context(), UserDeleteParams{}, UserDelete{}); err == nil {
+			if _, err := c.UserDelete(t.Context(), UserDelete{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -466,7 +472,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDelete(t.Context(), UserDeleteParams{}, UserDelete{}); err == nil {
+			if _, err := c.UserDelete(t.Context(), UserDelete{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -491,7 +497,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDelete(t.Context(), UserDeleteParams{}, UserDelete{}); err == nil {
+			if _, err := c.UserDelete(t.Context(), UserDelete{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -509,7 +515,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserDelete(t.Context(), UserDeleteParams{}, UserDelete{}); err != nil {
+				if _, err := c.UserDelete(t.Context(), UserDelete{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -529,7 +535,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDelete(t.Context(), UserDeleteParams{}, UserDelete{}); err == nil {
+			if _, err := c.UserDelete(t.Context(), UserDelete{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -554,7 +560,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDelete(t.Context(), UserDeleteParams{}, UserDelete{}); err == nil {
+			if _, err := c.UserDelete(t.Context(), UserDelete{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -574,7 +580,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDelete(t.Context(), UserDeleteParams{}, UserDelete{}); err == nil {
+			if _, err := c.UserDelete(t.Context(), UserDelete{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -591,7 +597,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDelete(t.Context(), UserDeleteParams{}, UserDelete{}); err == nil {
+			if _, err := c.UserDelete(t.Context(), UserDelete{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -604,7 +610,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDelete(t.Context(), UserDeleteParams{}, UserDelete{}); err == nil {
+			if _, err := c.UserDelete(t.Context(), UserDelete{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -619,7 +625,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDelete(t.Context(), UserDeleteParams{}, UserDelete{}); err == nil {
+			if _, err := c.UserDelete(t.Context(), UserDelete{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -636,6 +642,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ListTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -644,7 +652,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTasks(t.Context(), ListTasksParams{}); err == nil {
+			if _, err := c.ListTasks(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -664,7 +672,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTasks(t.Context(), ListTasksParams{}); err == nil {
+			if _, err := c.ListTasks(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -692,7 +700,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTasks(t.Context(), ListTasksParams{}); err == nil {
+			if _, err := c.ListTasks(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -717,7 +725,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTasks(t.Context(), ListTasksParams{}); err == nil {
+			if _, err := c.ListTasks(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -735,7 +743,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.ListTasks(t.Context(), ListTasksParams{}); err != nil {
+				if _, err := c.ListTasks(t.Context(), nil); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -755,7 +763,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTasks(t.Context(), ListTasksParams{}); err == nil {
+			if _, err := c.ListTasks(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -780,7 +788,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTasks(t.Context(), ListTasksParams{}); err == nil {
+			if _, err := c.ListTasks(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -800,7 +808,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTasks(t.Context(), ListTasksParams{}); err == nil {
+			if _, err := c.ListTasks(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -817,7 +825,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTasks(t.Context(), ListTasksParams{}); err == nil {
+			if _, err := c.ListTasks(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -830,7 +838,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTasks(t.Context(), ListTasksParams{}); err == nil {
+			if _, err := c.ListTasks(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -845,7 +853,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTasks(t.Context(), ListTasksParams{}); err == nil {
+			if _, err := c.ListTasks(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -869,7 +877,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTasks(t.Context(), ListTasksParams{}); err == nil {
+			if _, err := c.ListTasks(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -886,7 +894,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTasks(t.Context(), ListTasksParams{}); err == nil {
+			if _, err := c.ListTasks(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -899,7 +907,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTasks(t.Context(), ListTasksParams{}); err == nil {
+			if _, err := c.ListTasks(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -914,7 +922,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTasks(t.Context(), ListTasksParams{}); err == nil {
+			if _, err := c.ListTasks(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -931,6 +939,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("CreateUserTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -939,7 +949,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -959,7 +969,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -987,7 +997,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -1012,7 +1022,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1030,7 +1040,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err != nil {
+				if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -1050,7 +1060,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1075,7 +1085,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -1095,7 +1105,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -1112,7 +1122,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1125,7 +1135,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -1140,7 +1150,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -1164,7 +1174,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -1181,7 +1191,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1194,7 +1204,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -1209,7 +1219,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -1233,7 +1243,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -1250,7 +1260,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1263,7 +1273,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -1278,7 +1288,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), CreateUserTasksParams{}, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -1295,6 +1305,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetTaskByID", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -1303,7 +1315,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTaskByID(t.Context(), uuid.Nil(), GetTaskByIDParams{}); err == nil {
+			if _, err := c.GetTaskByID(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -1323,7 +1335,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTaskByID(t.Context(), uuid.Nil(), GetTaskByIDParams{}); err == nil {
+			if _, err := c.GetTaskByID(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -1351,7 +1363,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTaskByID(t.Context(), uuid.Nil(), GetTaskByIDParams{}); err == nil {
+			if _, err := c.GetTaskByID(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -1376,7 +1388,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTaskByID(t.Context(), uuid.Nil(), GetTaskByIDParams{}); err == nil {
+			if _, err := c.GetTaskByID(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1394,7 +1406,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetTaskByID(t.Context(), uuid.Nil(), GetTaskByIDParams{}); err != nil {
+				if _, err := c.GetTaskByID(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -1414,7 +1426,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTaskByID(t.Context(), uuid.Nil(), GetTaskByIDParams{}); err == nil {
+			if _, err := c.GetTaskByID(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1439,7 +1451,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTaskByID(t.Context(), uuid.Nil(), GetTaskByIDParams{}); err == nil {
+			if _, err := c.GetTaskByID(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -1459,7 +1471,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTaskByID(t.Context(), uuid.Nil(), GetTaskByIDParams{}); err == nil {
+			if _, err := c.GetTaskByID(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -1476,7 +1488,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTaskByID(t.Context(), uuid.Nil(), GetTaskByIDParams{}); err == nil {
+			if _, err := c.GetTaskByID(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1489,7 +1501,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTaskByID(t.Context(), uuid.Nil(), GetTaskByIDParams{}); err == nil {
+			if _, err := c.GetTaskByID(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -1504,7 +1516,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTaskByID(t.Context(), uuid.Nil(), GetTaskByIDParams{}); err == nil {
+			if _, err := c.GetTaskByID(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -1521,6 +1533,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UpdateTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -1529,7 +1543,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTaskParams{}, UpdateTask{}); err == nil {
+			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTask{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -1549,7 +1563,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTaskParams{}, UpdateTask{}); err == nil {
+			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTask{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -1577,7 +1591,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTaskParams{}, UpdateTask{}); err == nil {
+			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTask{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -1602,7 +1616,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTaskParams{}, UpdateTask{}); err == nil {
+			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTask{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1620,7 +1634,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTaskParams{}, UpdateTask{}); err != nil {
+				if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTask{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -1640,7 +1654,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTaskParams{}, UpdateTask{}); err == nil {
+			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTask{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1665,7 +1679,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTaskParams{}, UpdateTask{}); err == nil {
+			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTask{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -1685,7 +1699,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTaskParams{}, UpdateTask{}); err == nil {
+			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTask{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -1702,7 +1716,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTaskParams{}, UpdateTask{}); err == nil {
+			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTask{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1715,7 +1729,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTaskParams{}, UpdateTask{}); err == nil {
+			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTask{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -1730,7 +1744,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTaskParams{}, UpdateTask{}); err == nil {
+			if _, err := c.UpdateTask(t.Context(), uuid.Nil(), UpdateTask{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -1747,6 +1761,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("DeleteTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -1755,7 +1771,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTask(t.Context(), uuid.Nil(), DeleteTaskParams{}); err == nil {
+			if _, err := c.DeleteTask(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -1775,7 +1791,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTask(t.Context(), uuid.Nil(), DeleteTaskParams{}); err == nil {
+			if _, err := c.DeleteTask(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -1803,7 +1819,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTask(t.Context(), uuid.Nil(), DeleteTaskParams{}); err == nil {
+			if _, err := c.DeleteTask(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -1828,7 +1844,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTask(t.Context(), uuid.Nil(), DeleteTaskParams{}); err == nil {
+			if _, err := c.DeleteTask(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1846,7 +1862,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.DeleteTask(t.Context(), uuid.Nil(), DeleteTaskParams{}); err != nil {
+				if _, err := c.DeleteTask(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -1866,7 +1882,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTask(t.Context(), uuid.Nil(), DeleteTaskParams{}); err == nil {
+			if _, err := c.DeleteTask(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1891,7 +1907,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTask(t.Context(), uuid.Nil(), DeleteTaskParams{}); err == nil {
+			if _, err := c.DeleteTask(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -1911,7 +1927,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTask(t.Context(), uuid.Nil(), DeleteTaskParams{}); err == nil {
+			if _, err := c.DeleteTask(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -1928,7 +1944,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTask(t.Context(), uuid.Nil(), DeleteTaskParams{}); err == nil {
+			if _, err := c.DeleteTask(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1941,7 +1957,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTask(t.Context(), uuid.Nil(), DeleteTaskParams{}); err == nil {
+			if _, err := c.DeleteTask(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -1956,7 +1972,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTask(t.Context(), uuid.Nil(), DeleteTaskParams{}); err == nil {
+			if _, err := c.DeleteTask(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -1980,7 +1996,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTask(t.Context(), uuid.Nil(), DeleteTaskParams{}); err == nil {
+			if _, err := c.DeleteTask(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -1997,7 +2013,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTask(t.Context(), uuid.Nil(), DeleteTaskParams{}); err == nil {
+			if _, err := c.DeleteTask(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -2010,7 +2026,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTask(t.Context(), uuid.Nil(), DeleteTaskParams{}); err == nil {
+			if _, err := c.DeleteTask(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -2025,7 +2041,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTask(t.Context(), uuid.Nil(), DeleteTaskParams{}); err == nil {
+			if _, err := c.DeleteTask(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -2042,6 +2058,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ScoreTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -2050,7 +2068,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), "", ScoreTaskParams{}); err == nil {
+			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -2070,7 +2088,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), "", ScoreTaskParams{}); err == nil {
+			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -2098,7 +2116,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), "", ScoreTaskParams{}); err == nil {
+			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -2123,7 +2141,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), "", ScoreTaskParams{}); err == nil {
+			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -2141,7 +2159,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.ScoreTask(t.Context(), uuid.Nil(), "", ScoreTaskParams{}); err != nil {
+				if _, err := c.ScoreTask(t.Context(), uuid.Nil(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -2161,7 +2179,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), "", ScoreTaskParams{}); err == nil {
+			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -2186,7 +2204,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), "", ScoreTaskParams{}); err == nil {
+			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -2206,7 +2224,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), "", ScoreTaskParams{}); err == nil {
+			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -2223,7 +2241,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), "", ScoreTaskParams{}); err == nil {
+			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -2236,7 +2254,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), "", ScoreTaskParams{}); err == nil {
+			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -2251,7 +2269,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), "", ScoreTaskParams{}); err == nil {
+			if _, err := c.ScoreTask(t.Context(), uuid.Nil(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -2268,6 +2286,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("Cast", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -2276,7 +2296,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cast(t.Context(), "", CastParams{}); err == nil {
+			if _, err := c.Cast(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -2296,7 +2316,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cast(t.Context(), "", CastParams{}); err == nil {
+			if _, err := c.Cast(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -2324,7 +2344,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cast(t.Context(), "", CastParams{}); err == nil {
+			if _, err := c.Cast(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -2349,7 +2369,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cast(t.Context(), "", CastParams{}); err == nil {
+			if _, err := c.Cast(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -2367,7 +2387,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.Cast(t.Context(), "", CastParams{}); err != nil {
+				if _, err := c.Cast(t.Context(), "", nil); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -2387,7 +2407,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cast(t.Context(), "", CastParams{}); err == nil {
+			if _, err := c.Cast(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -2412,7 +2432,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cast(t.Context(), "", CastParams{}); err == nil {
+			if _, err := c.Cast(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -2432,7 +2452,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cast(t.Context(), "", CastParams{}); err == nil {
+			if _, err := c.Cast(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -2449,7 +2469,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cast(t.Context(), "", CastParams{}); err == nil {
+			if _, err := c.Cast(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -2462,7 +2482,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cast(t.Context(), "", CastParams{}); err == nil {
+			if _, err := c.Cast(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -2477,7 +2497,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cast(t.Context(), "", CastParams{}); err == nil {
+			if _, err := c.Cast(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -2501,7 +2521,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cast(t.Context(), "", CastParams{}); err == nil {
+			if _, err := c.Cast(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -2518,7 +2538,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cast(t.Context(), "", CastParams{}); err == nil {
+			if _, err := c.Cast(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -2531,7 +2551,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cast(t.Context(), "", CastParams{}); err == nil {
+			if _, err := c.Cast(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -2546,7 +2566,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cast(t.Context(), "", CastParams{}); err == nil {
+			if _, err := c.Cast(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -2570,7 +2590,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cast(t.Context(), "", CastParams{}); err == nil {
+			if _, err := c.Cast(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -2587,7 +2607,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cast(t.Context(), "", CastParams{}); err == nil {
+			if _, err := c.Cast(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -2600,7 +2620,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cast(t.Context(), "", CastParams{}); err == nil {
+			if _, err := c.Cast(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -2615,7 +2635,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cast(t.Context(), "", CastParams{}); err == nil {
+			if _, err := c.Cast(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -2632,6 +2652,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("BuyHealthPotion", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -2640,7 +2662,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BuyHealthPotion(t.Context(), BuyHealthPotionParams{}); err == nil {
+			if _, err := c.BuyHealthPotion(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -2660,7 +2682,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BuyHealthPotion(t.Context(), BuyHealthPotionParams{}); err == nil {
+			if _, err := c.BuyHealthPotion(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -2688,7 +2710,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BuyHealthPotion(t.Context(), BuyHealthPotionParams{}); err == nil {
+			if _, err := c.BuyHealthPotion(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -2713,7 +2735,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BuyHealthPotion(t.Context(), BuyHealthPotionParams{}); err == nil {
+			if _, err := c.BuyHealthPotion(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -2731,7 +2753,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.BuyHealthPotion(t.Context(), BuyHealthPotionParams{}); err != nil {
+				if _, err := c.BuyHealthPotion(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -2751,7 +2773,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BuyHealthPotion(t.Context(), BuyHealthPotionParams{}); err == nil {
+			if _, err := c.BuyHealthPotion(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -2776,7 +2798,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BuyHealthPotion(t.Context(), BuyHealthPotionParams{}); err == nil {
+			if _, err := c.BuyHealthPotion(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -2796,7 +2818,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BuyHealthPotion(t.Context(), BuyHealthPotionParams{}); err == nil {
+			if _, err := c.BuyHealthPotion(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -2813,7 +2835,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BuyHealthPotion(t.Context(), BuyHealthPotionParams{}); err == nil {
+			if _, err := c.BuyHealthPotion(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -2826,7 +2848,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BuyHealthPotion(t.Context(), BuyHealthPotionParams{}); err == nil {
+			if _, err := c.BuyHealthPotion(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -2841,7 +2863,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BuyHealthPotion(t.Context(), BuyHealthPotionParams{}); err == nil {
+			if _, err := c.BuyHealthPotion(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -2858,6 +2880,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("Cron", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -2866,7 +2890,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cron(t.Context(), CronParams{}); err == nil {
+			if _, err := c.Cron(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -2886,7 +2910,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cron(t.Context(), CronParams{}); err == nil {
+			if _, err := c.Cron(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -2914,7 +2938,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cron(t.Context(), CronParams{}); err == nil {
+			if _, err := c.Cron(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -2939,7 +2963,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cron(t.Context(), CronParams{}); err == nil {
+			if _, err := c.Cron(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -2957,7 +2981,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.Cron(t.Context(), CronParams{}); err != nil {
+				if _, err := c.Cron(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -2977,7 +3001,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cron(t.Context(), CronParams{}); err == nil {
+			if _, err := c.Cron(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -3002,7 +3026,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.Cron(t.Context(), CronParams{}); err == nil {
+			if _, err := c.Cron(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -3015,6 +3039,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ListTags", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -3023,7 +3049,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTags(t.Context(), ListTagsParams{}); err == nil {
+			if _, err := c.ListTags(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -3043,7 +3069,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTags(t.Context(), ListTagsParams{}); err == nil {
+			if _, err := c.ListTags(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -3071,7 +3097,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTags(t.Context(), ListTagsParams{}); err == nil {
+			if _, err := c.ListTags(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -3096,7 +3122,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTags(t.Context(), ListTagsParams{}); err == nil {
+			if _, err := c.ListTags(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -3114,7 +3140,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.ListTags(t.Context(), ListTagsParams{}); err != nil {
+				if _, err := c.ListTags(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -3134,7 +3160,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTags(t.Context(), ListTagsParams{}); err == nil {
+			if _, err := c.ListTags(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -3159,7 +3185,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ListTags(t.Context(), ListTagsParams{}); err == nil {
+			if _, err := c.ListTags(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -3172,6 +3198,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("CreateTag", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -3180,7 +3208,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateTag(t.Context(), CreateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.CreateTag(t.Context(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -3200,7 +3228,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateTag(t.Context(), CreateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.CreateTag(t.Context(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -3228,7 +3256,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateTag(t.Context(), CreateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.CreateTag(t.Context(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -3253,7 +3281,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateTag(t.Context(), CreateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.CreateTag(t.Context(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -3271,7 +3299,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.CreateTag(t.Context(), CreateTagParams{}, UserDataProfile{}); err != nil {
+				if _, err := c.CreateTag(t.Context(), UserDataProfile{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -3291,7 +3319,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateTag(t.Context(), CreateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.CreateTag(t.Context(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -3316,7 +3344,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateTag(t.Context(), CreateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.CreateTag(t.Context(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -3329,6 +3357,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("AddTagToTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -3337,7 +3367,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil(), AddTagToTaskParams{}); err == nil {
+			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -3357,7 +3387,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil(), AddTagToTaskParams{}); err == nil {
+			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -3385,7 +3415,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil(), AddTagToTaskParams{}); err == nil {
+			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -3410,7 +3440,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil(), AddTagToTaskParams{}); err == nil {
+			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -3428,7 +3458,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil(), AddTagToTaskParams{}); err != nil {
+				if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -3448,7 +3478,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil(), AddTagToTaskParams{}); err == nil {
+			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -3473,7 +3503,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil(), AddTagToTaskParams{}); err == nil {
+			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -3493,7 +3523,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil(), AddTagToTaskParams{}); err == nil {
+			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -3510,7 +3540,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil(), AddTagToTaskParams{}); err == nil {
+			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -3523,7 +3553,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil(), AddTagToTaskParams{}); err == nil {
+			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -3538,7 +3568,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil(), AddTagToTaskParams{}); err == nil {
+			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -3562,7 +3592,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil(), AddTagToTaskParams{}); err == nil {
+			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -3579,7 +3609,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil(), AddTagToTaskParams{}); err == nil {
+			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -3592,7 +3622,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil(), AddTagToTaskParams{}); err == nil {
+			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -3607,7 +3637,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil(), AddTagToTaskParams{}); err == nil {
+			if _, err := c.AddTagToTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -3624,6 +3654,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("RemoveTagFromTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -3632,7 +3664,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil(), RemoveTagFromTaskParams{}); err == nil {
+			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -3652,7 +3684,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil(), RemoveTagFromTaskParams{}); err == nil {
+			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -3680,7 +3712,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil(), RemoveTagFromTaskParams{}); err == nil {
+			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -3705,7 +3737,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil(), RemoveTagFromTaskParams{}); err == nil {
+			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -3723,7 +3755,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil(), RemoveTagFromTaskParams{}); err != nil {
+				if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -3743,7 +3775,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil(), RemoveTagFromTaskParams{}); err == nil {
+			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -3768,7 +3800,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil(), RemoveTagFromTaskParams{}); err == nil {
+			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -3788,7 +3820,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil(), RemoveTagFromTaskParams{}); err == nil {
+			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -3805,7 +3837,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil(), RemoveTagFromTaskParams{}); err == nil {
+			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -3818,7 +3850,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil(), RemoveTagFromTaskParams{}); err == nil {
+			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -3833,7 +3865,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil(), RemoveTagFromTaskParams{}); err == nil {
+			if _, err := c.RemoveTagFromTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -3850,6 +3882,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("CreateChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -3858,7 +3892,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err == nil {
+			if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -3878,7 +3912,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err == nil {
+			if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -3906,7 +3940,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err == nil {
+			if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -3931,7 +3965,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err == nil {
+			if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -3949,7 +3983,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err != nil {
+				if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -3969,7 +4003,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err == nil {
+			if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -3994,7 +4028,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err == nil {
+			if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -4014,7 +4048,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err == nil {
+			if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -4031,7 +4065,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err == nil {
+			if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -4044,7 +4078,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err == nil {
+			if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -4059,7 +4093,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err == nil {
+			if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -4083,7 +4117,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err == nil {
+			if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -4100,7 +4134,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err == nil {
+			if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -4113,7 +4147,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err == nil {
+			if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -4128,7 +4162,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err == nil {
+			if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -4152,7 +4186,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err == nil {
+			if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -4169,7 +4203,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err == nil {
+			if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -4182,7 +4216,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err == nil {
+			if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -4197,7 +4231,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallenge(t.Context(), CreateChallengeParams{}, CreateChallenge{}); err == nil {
+			if _, err := c.CreateChallenge(t.Context(), CreateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -4214,6 +4248,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetGroupChallenges", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -4222,7 +4258,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil(), GetGroupChallengesParams{}); err == nil {
+			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -4242,7 +4278,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil(), GetGroupChallengesParams{}); err == nil {
+			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -4270,7 +4306,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil(), GetGroupChallengesParams{}); err == nil {
+			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -4295,7 +4331,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil(), GetGroupChallengesParams{}); err == nil {
+			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -4313,7 +4349,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil(), GetGroupChallengesParams{}); err != nil {
+				if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -4333,7 +4369,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil(), GetGroupChallengesParams{}); err == nil {
+			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -4358,7 +4394,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil(), GetGroupChallengesParams{}); err == nil {
+			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -4378,7 +4414,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil(), GetGroupChallengesParams{}); err == nil {
+			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -4395,7 +4431,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil(), GetGroupChallengesParams{}); err == nil {
+			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -4408,7 +4444,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil(), GetGroupChallengesParams{}); err == nil {
+			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -4423,7 +4459,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil(), GetGroupChallengesParams{}); err == nil {
+			if _, err := c.GetGroupChallenges(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -4439,6 +4475,8 @@ func TestClient_Error(t *testing.T) {
 
 	t.Run("GetUserChallenges", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -4735,6 +4773,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -4743,7 +4783,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallenge(t.Context(), uuid.Nil(), GetChallengeParams{}); err == nil {
+			if _, err := c.GetChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -4763,7 +4803,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallenge(t.Context(), uuid.Nil(), GetChallengeParams{}); err == nil {
+			if _, err := c.GetChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -4791,7 +4831,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallenge(t.Context(), uuid.Nil(), GetChallengeParams{}); err == nil {
+			if _, err := c.GetChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -4816,7 +4856,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallenge(t.Context(), uuid.Nil(), GetChallengeParams{}); err == nil {
+			if _, err := c.GetChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -4834,7 +4874,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetChallenge(t.Context(), uuid.Nil(), GetChallengeParams{}); err != nil {
+				if _, err := c.GetChallenge(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -4854,7 +4894,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallenge(t.Context(), uuid.Nil(), GetChallengeParams{}); err == nil {
+			if _, err := c.GetChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -4879,7 +4919,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallenge(t.Context(), uuid.Nil(), GetChallengeParams{}); err == nil {
+			if _, err := c.GetChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -4899,7 +4939,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallenge(t.Context(), uuid.Nil(), GetChallengeParams{}); err == nil {
+			if _, err := c.GetChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -4916,7 +4956,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallenge(t.Context(), uuid.Nil(), GetChallengeParams{}); err == nil {
+			if _, err := c.GetChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -4929,7 +4969,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallenge(t.Context(), uuid.Nil(), GetChallengeParams{}); err == nil {
+			if _, err := c.GetChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -4944,7 +4984,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallenge(t.Context(), uuid.Nil(), GetChallengeParams{}); err == nil {
+			if _, err := c.GetChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -4961,6 +5001,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UpdateChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -4969,7 +5011,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallengeParams{}, UpdateChallenge{}); err == nil {
+			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -4989,7 +5031,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallengeParams{}, UpdateChallenge{}); err == nil {
+			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -5017,7 +5059,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallengeParams{}, UpdateChallenge{}); err == nil {
+			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -5042,7 +5084,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallengeParams{}, UpdateChallenge{}); err == nil {
+			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -5060,7 +5102,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallengeParams{}, UpdateChallenge{}); err != nil {
+				if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallenge{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -5080,7 +5122,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallengeParams{}, UpdateChallenge{}); err == nil {
+			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -5105,7 +5147,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallengeParams{}, UpdateChallenge{}); err == nil {
+			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -5125,7 +5167,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallengeParams{}, UpdateChallenge{}); err == nil {
+			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -5142,7 +5184,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallengeParams{}, UpdateChallenge{}); err == nil {
+			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -5155,7 +5197,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallengeParams{}, UpdateChallenge{}); err == nil {
+			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -5170,7 +5212,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallengeParams{}, UpdateChallenge{}); err == nil {
+			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -5194,7 +5236,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallengeParams{}, UpdateChallenge{}); err == nil {
+			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -5211,7 +5253,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallengeParams{}, UpdateChallenge{}); err == nil {
+			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -5224,7 +5266,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallengeParams{}, UpdateChallenge{}); err == nil {
+			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -5239,7 +5281,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallengeParams{}, UpdateChallenge{}); err == nil {
+			if _, err := c.UpdateChallenge(t.Context(), uuid.Nil(), UpdateChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -5256,6 +5298,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("DeleteChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -5264,7 +5308,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil(), DeleteChallengeParams{}); err == nil {
+			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -5284,7 +5328,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil(), DeleteChallengeParams{}); err == nil {
+			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -5312,7 +5356,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil(), DeleteChallengeParams{}); err == nil {
+			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -5337,7 +5381,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil(), DeleteChallengeParams{}); err == nil {
+			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -5355,7 +5399,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.DeleteChallenge(t.Context(), uuid.Nil(), DeleteChallengeParams{}); err != nil {
+				if _, err := c.DeleteChallenge(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -5375,7 +5419,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil(), DeleteChallengeParams{}); err == nil {
+			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -5400,7 +5444,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil(), DeleteChallengeParams{}); err == nil {
+			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -5420,7 +5464,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil(), DeleteChallengeParams{}); err == nil {
+			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -5437,7 +5481,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil(), DeleteChallengeParams{}); err == nil {
+			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -5450,7 +5494,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil(), DeleteChallengeParams{}); err == nil {
+			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -5465,7 +5509,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil(), DeleteChallengeParams{}); err == nil {
+			if _, err := c.DeleteChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -5482,6 +5526,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ClearFlagsChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -5490,7 +5536,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil(), ClearFlagsChallengeParams{}); err == nil {
+			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -5510,7 +5556,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil(), ClearFlagsChallengeParams{}); err == nil {
+			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -5538,7 +5584,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil(), ClearFlagsChallengeParams{}); err == nil {
+			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -5563,7 +5609,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil(), ClearFlagsChallengeParams{}); err == nil {
+			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -5581,7 +5627,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil(), ClearFlagsChallengeParams{}); err != nil {
+				if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -5601,7 +5647,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil(), ClearFlagsChallengeParams{}); err == nil {
+			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -5626,7 +5672,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil(), ClearFlagsChallengeParams{}); err == nil {
+			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -5646,7 +5692,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil(), ClearFlagsChallengeParams{}); err == nil {
+			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -5663,7 +5709,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil(), ClearFlagsChallengeParams{}); err == nil {
+			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -5676,7 +5722,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil(), ClearFlagsChallengeParams{}); err == nil {
+			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -5691,7 +5737,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil(), ClearFlagsChallengeParams{}); err == nil {
+			if _, err := c.ClearFlagsChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -5708,6 +5754,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("CloneChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -5716,7 +5764,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CloneChallenge(t.Context(), uuid.Nil(), CloneChallengeParams{}); err == nil {
+			if _, err := c.CloneChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -5736,7 +5784,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CloneChallenge(t.Context(), uuid.Nil(), CloneChallengeParams{}); err == nil {
+			if _, err := c.CloneChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -5764,7 +5812,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CloneChallenge(t.Context(), uuid.Nil(), CloneChallengeParams{}); err == nil {
+			if _, err := c.CloneChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -5789,7 +5837,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CloneChallenge(t.Context(), uuid.Nil(), CloneChallengeParams{}); err == nil {
+			if _, err := c.CloneChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -5807,7 +5855,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.CloneChallenge(t.Context(), uuid.Nil(), CloneChallengeParams{}); err != nil {
+				if _, err := c.CloneChallenge(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -5827,7 +5875,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CloneChallenge(t.Context(), uuid.Nil(), CloneChallengeParams{}); err == nil {
+			if _, err := c.CloneChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -5852,7 +5900,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CloneChallenge(t.Context(), uuid.Nil(), CloneChallengeParams{}); err == nil {
+			if _, err := c.CloneChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -5872,7 +5920,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CloneChallenge(t.Context(), uuid.Nil(), CloneChallengeParams{}); err == nil {
+			if _, err := c.CloneChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -5889,7 +5937,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CloneChallenge(t.Context(), uuid.Nil(), CloneChallengeParams{}); err == nil {
+			if _, err := c.CloneChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -5902,7 +5950,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CloneChallenge(t.Context(), uuid.Nil(), CloneChallengeParams{}); err == nil {
+			if _, err := c.CloneChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -5917,7 +5965,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CloneChallenge(t.Context(), uuid.Nil(), CloneChallengeParams{}); err == nil {
+			if _, err := c.CloneChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -5934,6 +5982,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ExportChallengeCsv", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -5942,7 +5992,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil(), ExportChallengeCsvParams{}); err == nil {
+			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -5962,7 +6012,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil(), ExportChallengeCsvParams{}); err == nil {
+			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -5990,7 +6040,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil(), ExportChallengeCsvParams{}); err == nil {
+			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -6015,7 +6065,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil(), ExportChallengeCsvParams{}); err == nil {
+			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -6033,7 +6083,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil(), ExportChallengeCsvParams{}); err != nil {
+				if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -6053,7 +6103,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil(), ExportChallengeCsvParams{}); err == nil {
+			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -6078,7 +6128,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil(), ExportChallengeCsvParams{}); err == nil {
+			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -6098,7 +6148,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil(), ExportChallengeCsvParams{}); err == nil {
+			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -6115,7 +6165,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil(), ExportChallengeCsvParams{}); err == nil {
+			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -6128,7 +6178,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil(), ExportChallengeCsvParams{}); err == nil {
+			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -6143,7 +6193,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil(), ExportChallengeCsvParams{}); err == nil {
+			if _, err := c.ExportChallengeCsv(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -6160,6 +6210,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("FlagChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -6168,7 +6220,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChallengeParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -6188,7 +6240,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChallengeParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -6216,7 +6268,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChallengeParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -6241,7 +6293,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChallengeParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -6259,7 +6311,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChallengeParams{}, FlagChat{}); err != nil {
+				if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChat{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -6279,7 +6331,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChallengeParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -6304,7 +6356,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChallengeParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -6324,7 +6376,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChallengeParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -6341,7 +6393,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChallengeParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -6354,7 +6406,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChallengeParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -6369,7 +6421,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChallengeParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChallenge(t.Context(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -6386,6 +6438,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("JoinChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -6394,7 +6448,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinChallenge(t.Context(), uuid.Nil(), JoinChallengeParams{}); err == nil {
+			if _, err := c.JoinChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -6414,7 +6468,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinChallenge(t.Context(), uuid.Nil(), JoinChallengeParams{}); err == nil {
+			if _, err := c.JoinChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -6442,7 +6496,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinChallenge(t.Context(), uuid.Nil(), JoinChallengeParams{}); err == nil {
+			if _, err := c.JoinChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -6467,7 +6521,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinChallenge(t.Context(), uuid.Nil(), JoinChallengeParams{}); err == nil {
+			if _, err := c.JoinChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -6485,7 +6539,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.JoinChallenge(t.Context(), uuid.Nil(), JoinChallengeParams{}); err != nil {
+				if _, err := c.JoinChallenge(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -6505,7 +6559,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinChallenge(t.Context(), uuid.Nil(), JoinChallengeParams{}); err == nil {
+			if _, err := c.JoinChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -6530,7 +6584,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinChallenge(t.Context(), uuid.Nil(), JoinChallengeParams{}); err == nil {
+			if _, err := c.JoinChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -6550,7 +6604,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinChallenge(t.Context(), uuid.Nil(), JoinChallengeParams{}); err == nil {
+			if _, err := c.JoinChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -6567,7 +6621,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinChallenge(t.Context(), uuid.Nil(), JoinChallengeParams{}); err == nil {
+			if _, err := c.JoinChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -6580,7 +6634,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinChallenge(t.Context(), uuid.Nil(), JoinChallengeParams{}); err == nil {
+			if _, err := c.JoinChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -6595,7 +6649,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinChallenge(t.Context(), uuid.Nil(), JoinChallengeParams{}); err == nil {
+			if _, err := c.JoinChallenge(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -6612,6 +6666,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("LeaveChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -6620,7 +6676,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallengeParams{}, LeaveChallenge{}); err == nil {
+			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -6640,7 +6696,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallengeParams{}, LeaveChallenge{}); err == nil {
+			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -6668,7 +6724,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallengeParams{}, LeaveChallenge{}); err == nil {
+			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -6693,7 +6749,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallengeParams{}, LeaveChallenge{}); err == nil {
+			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -6711,7 +6767,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallengeParams{}, LeaveChallenge{}); err != nil {
+				if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallenge{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -6731,7 +6787,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallengeParams{}, LeaveChallenge{}); err == nil {
+			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -6756,7 +6812,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallengeParams{}, LeaveChallenge{}); err == nil {
+			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -6776,7 +6832,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallengeParams{}, LeaveChallenge{}); err == nil {
+			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -6793,7 +6849,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallengeParams{}, LeaveChallenge{}); err == nil {
+			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -6806,7 +6862,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallengeParams{}, LeaveChallenge{}); err == nil {
+			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -6821,7 +6877,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallengeParams{}, LeaveChallenge{}); err == nil {
+			if _, err := c.LeaveChallenge(t.Context(), uuid.Nil(), LeaveChallenge{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -6837,6 +6893,8 @@ func TestClient_Error(t *testing.T) {
 
 	t.Run("GetMembersForChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -7064,6 +7122,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetChallengeMemberProgress", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -7072,7 +7132,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil(), GetChallengeMemberProgressParams{}); err == nil {
+			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -7092,7 +7152,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil(), GetChallengeMemberProgressParams{}); err == nil {
+			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -7120,7 +7180,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil(), GetChallengeMemberProgressParams{}); err == nil {
+			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -7145,7 +7205,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil(), GetChallengeMemberProgressParams{}); err == nil {
+			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -7163,7 +7223,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil(), GetChallengeMemberProgressParams{}); err != nil {
+				if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -7183,7 +7243,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil(), GetChallengeMemberProgressParams{}); err == nil {
+			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -7208,7 +7268,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil(), GetChallengeMemberProgressParams{}); err == nil {
+			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -7228,7 +7288,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil(), GetChallengeMemberProgressParams{}); err == nil {
+			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -7245,7 +7305,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil(), GetChallengeMemberProgressParams{}); err == nil {
+			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -7258,7 +7318,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil(), GetChallengeMemberProgressParams{}); err == nil {
+			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -7273,7 +7333,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil(), GetChallengeMemberProgressParams{}); err == nil {
+			if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -7290,6 +7350,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("SelectChallengeWinner", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -7298,7 +7360,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil(), SelectChallengeWinnerParams{}); err == nil {
+			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -7318,7 +7380,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil(), SelectChallengeWinnerParams{}); err == nil {
+			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -7346,7 +7408,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil(), SelectChallengeWinnerParams{}); err == nil {
+			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -7371,7 +7433,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil(), SelectChallengeWinnerParams{}); err == nil {
+			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -7389,7 +7451,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil(), SelectChallengeWinnerParams{}); err != nil {
+				if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -7409,7 +7471,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil(), SelectChallengeWinnerParams{}); err == nil {
+			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -7434,7 +7496,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil(), SelectChallengeWinnerParams{}); err == nil {
+			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -7454,7 +7516,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil(), SelectChallengeWinnerParams{}); err == nil {
+			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -7471,7 +7533,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil(), SelectChallengeWinnerParams{}); err == nil {
+			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -7484,7 +7546,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil(), SelectChallengeWinnerParams{}); err == nil {
+			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -7499,7 +7561,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil(), SelectChallengeWinnerParams{}); err == nil {
+			if _, err := c.SelectChallengeWinner(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -7516,6 +7578,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ContentGet", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -7524,7 +7588,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ContentGet(t.Context(), ContentGetParams{}); err == nil {
+			if _, err := c.ContentGet(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -7544,7 +7608,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ContentGet(t.Context(), ContentGetParams{}); err == nil {
+			if _, err := c.ContentGet(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -7572,7 +7636,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ContentGet(t.Context(), ContentGetParams{}); err == nil {
+			if _, err := c.ContentGet(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -7597,7 +7661,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ContentGet(t.Context(), ContentGetParams{}); err == nil {
+			if _, err := c.ContentGet(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -7615,7 +7679,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.ContentGet(t.Context(), ContentGetParams{}); err != nil {
+				if _, err := c.ContentGet(t.Context(), nil); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -7635,7 +7699,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ContentGet(t.Context(), ContentGetParams{}); err == nil {
+			if _, err := c.ContentGet(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -7660,7 +7724,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ContentGet(t.Context(), ContentGetParams{}); err == nil {
+			if _, err := c.ContentGet(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -7673,6 +7737,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetCoupons", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -7681,7 +7747,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetCoupons(t.Context(), GetCouponsParams{}); err == nil {
+			if _, err := c.GetCoupons(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -7701,7 +7767,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetCoupons(t.Context(), GetCouponsParams{}); err == nil {
+			if _, err := c.GetCoupons(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -7729,7 +7795,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetCoupons(t.Context(), GetCouponsParams{}); err == nil {
+			if _, err := c.GetCoupons(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -7754,7 +7820,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetCoupons(t.Context(), GetCouponsParams{}); err == nil {
+			if _, err := c.GetCoupons(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -7772,7 +7838,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetCoupons(t.Context(), GetCouponsParams{}); err != nil {
+				if _, err := c.GetCoupons(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -7792,7 +7858,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetCoupons(t.Context(), GetCouponsParams{}); err == nil {
+			if _, err := c.GetCoupons(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -7817,7 +7883,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetCoupons(t.Context(), GetCouponsParams{}); err == nil {
+			if _, err := c.GetCoupons(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -7830,6 +7896,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("RedeemCouponCode", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -7838,7 +7906,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RedeemCouponCode(t.Context(), "", RedeemCouponCodeParams{}); err == nil {
+			if _, err := c.RedeemCouponCode(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -7858,7 +7926,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RedeemCouponCode(t.Context(), "", RedeemCouponCodeParams{}); err == nil {
+			if _, err := c.RedeemCouponCode(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -7886,7 +7954,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RedeemCouponCode(t.Context(), "", RedeemCouponCodeParams{}); err == nil {
+			if _, err := c.RedeemCouponCode(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -7911,7 +7979,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RedeemCouponCode(t.Context(), "", RedeemCouponCodeParams{}); err == nil {
+			if _, err := c.RedeemCouponCode(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -7929,7 +7997,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.RedeemCouponCode(t.Context(), "", RedeemCouponCodeParams{}); err != nil {
+				if _, err := c.RedeemCouponCode(t.Context(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -7949,7 +8017,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RedeemCouponCode(t.Context(), "", RedeemCouponCodeParams{}); err == nil {
+			if _, err := c.RedeemCouponCode(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -7974,7 +8042,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RedeemCouponCode(t.Context(), "", RedeemCouponCodeParams{}); err == nil {
+			if _, err := c.RedeemCouponCode(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -7986,6 +8054,8 @@ func TestClient_Error(t *testing.T) {
 
 	t.Run("GenerateCoupons", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -8213,6 +8283,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ValidateCoupon", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -8221,7 +8293,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ValidateCoupon(t.Context(), "", ValidateCouponParams{}); err == nil {
+			if _, err := c.ValidateCoupon(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -8241,7 +8313,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ValidateCoupon(t.Context(), "", ValidateCouponParams{}); err == nil {
+			if _, err := c.ValidateCoupon(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -8269,7 +8341,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ValidateCoupon(t.Context(), "", ValidateCouponParams{}); err == nil {
+			if _, err := c.ValidateCoupon(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -8294,7 +8366,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ValidateCoupon(t.Context(), "", ValidateCouponParams{}); err == nil {
+			if _, err := c.ValidateCoupon(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -8312,7 +8384,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.ValidateCoupon(t.Context(), "", ValidateCouponParams{}); err != nil {
+				if _, err := c.ValidateCoupon(t.Context(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -8332,7 +8404,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ValidateCoupon(t.Context(), "", ValidateCouponParams{}); err == nil {
+			if _, err := c.ValidateCoupon(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -8357,7 +8429,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ValidateCoupon(t.Context(), "", ValidateCouponParams{}); err == nil {
+			if _, err := c.ValidateCoupon(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -8370,6 +8442,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetGroupPlans", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -8378,7 +8452,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupPlans(t.Context(), GetGroupPlansParams{}); err == nil {
+			if _, err := c.GetGroupPlans(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -8398,7 +8472,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupPlans(t.Context(), GetGroupPlansParams{}); err == nil {
+			if _, err := c.GetGroupPlans(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -8426,7 +8500,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupPlans(t.Context(), GetGroupPlansParams{}); err == nil {
+			if _, err := c.GetGroupPlans(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -8451,7 +8525,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupPlans(t.Context(), GetGroupPlansParams{}); err == nil {
+			if _, err := c.GetGroupPlans(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -8469,7 +8543,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetGroupPlans(t.Context(), GetGroupPlansParams{}); err != nil {
+				if _, err := c.GetGroupPlans(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -8489,7 +8563,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupPlans(t.Context(), GetGroupPlansParams{}); err == nil {
+			if _, err := c.GetGroupPlans(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -8514,7 +8588,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupPlans(t.Context(), GetGroupPlansParams{}); err == nil {
+			if _, err := c.GetGroupPlans(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -8527,6 +8601,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GroupMoveTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -8535,7 +8611,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GroupMoveTask(t.Context(), "", uuid.Nil(), 0, GroupMoveTaskParams{}); err == nil {
+			if _, err := c.GroupMoveTask(t.Context(), "", uuid.Nil(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -8555,7 +8631,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GroupMoveTask(t.Context(), "", uuid.Nil(), 0, GroupMoveTaskParams{}); err == nil {
+			if _, err := c.GroupMoveTask(t.Context(), "", uuid.Nil(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -8583,7 +8659,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GroupMoveTask(t.Context(), "", uuid.Nil(), 0, GroupMoveTaskParams{}); err == nil {
+			if _, err := c.GroupMoveTask(t.Context(), "", uuid.Nil(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -8608,7 +8684,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GroupMoveTask(t.Context(), "", uuid.Nil(), 0, GroupMoveTaskParams{}); err == nil {
+			if _, err := c.GroupMoveTask(t.Context(), "", uuid.Nil(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -8626,7 +8702,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GroupMoveTask(t.Context(), "", uuid.Nil(), 0, GroupMoveTaskParams{}); err != nil {
+				if _, err := c.GroupMoveTask(t.Context(), "", uuid.Nil(), 0); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -8646,7 +8722,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GroupMoveTask(t.Context(), "", uuid.Nil(), 0, GroupMoveTaskParams{}); err == nil {
+			if _, err := c.GroupMoveTask(t.Context(), "", uuid.Nil(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -8671,7 +8747,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GroupMoveTask(t.Context(), "", uuid.Nil(), 0, GroupMoveTaskParams{}); err == nil {
+			if _, err := c.GroupMoveTask(t.Context(), "", uuid.Nil(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -8683,6 +8759,8 @@ func TestClient_Error(t *testing.T) {
 
 	t.Run("GetGroups", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -8910,6 +8988,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("CreateGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -8918,7 +8998,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroupParams{}, CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -8938,7 +9018,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroupParams{}, CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -8966,7 +9046,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroupParams{}, CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -8991,7 +9071,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroupParams{}, CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -9009,7 +9089,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.CreateGroup(t.Context(), CreateGroupParams{}, CreateGroup{}); err != nil {
+				if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -9029,7 +9109,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroupParams{}, CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -9054,7 +9134,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroupParams{}, CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -9074,7 +9154,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroupParams{}, CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -9091,7 +9171,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroupParams{}, CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -9104,7 +9184,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroupParams{}, CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -9119,7 +9199,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroupParams{}, CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -9136,6 +9216,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("CreateGroupPlan", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -9144,7 +9226,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroupPlan(t.Context(), CreateGroupPlanParams{}); err == nil {
+			if _, err := c.CreateGroupPlan(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -9164,7 +9246,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroupPlan(t.Context(), CreateGroupPlanParams{}); err == nil {
+			if _, err := c.CreateGroupPlan(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -9192,7 +9274,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroupPlan(t.Context(), CreateGroupPlanParams{}); err == nil {
+			if _, err := c.CreateGroupPlan(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -9217,7 +9299,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroupPlan(t.Context(), CreateGroupPlanParams{}); err == nil {
+			if _, err := c.CreateGroupPlan(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -9235,7 +9317,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.CreateGroupPlan(t.Context(), CreateGroupPlanParams{}); err != nil {
+				if _, err := c.CreateGroupPlan(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -9255,7 +9337,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroupPlan(t.Context(), CreateGroupPlanParams{}); err == nil {
+			if _, err := c.CreateGroupPlan(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -9280,7 +9362,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroupPlan(t.Context(), CreateGroupPlanParams{}); err == nil {
+			if _, err := c.CreateGroupPlan(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -9293,6 +9375,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -9301,7 +9385,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroup(t.Context(), "", GetGroupParams{}); err == nil {
+			if _, err := c.GetGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -9321,7 +9405,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroup(t.Context(), "", GetGroupParams{}); err == nil {
+			if _, err := c.GetGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -9349,7 +9433,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroup(t.Context(), "", GetGroupParams{}); err == nil {
+			if _, err := c.GetGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -9374,7 +9458,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroup(t.Context(), "", GetGroupParams{}); err == nil {
+			if _, err := c.GetGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -9392,7 +9476,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetGroup(t.Context(), "", GetGroupParams{}); err != nil {
+				if _, err := c.GetGroup(t.Context(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -9412,7 +9496,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroup(t.Context(), "", GetGroupParams{}); err == nil {
+			if _, err := c.GetGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -9437,7 +9521,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroup(t.Context(), "", GetGroupParams{}); err == nil {
+			if _, err := c.GetGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -9457,7 +9541,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroup(t.Context(), "", GetGroupParams{}); err == nil {
+			if _, err := c.GetGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -9474,7 +9558,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroup(t.Context(), "", GetGroupParams{}); err == nil {
+			if _, err := c.GetGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -9487,7 +9571,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroup(t.Context(), "", GetGroupParams{}); err == nil {
+			if _, err := c.GetGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -9502,7 +9586,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroup(t.Context(), "", GetGroupParams{}); err == nil {
+			if _, err := c.GetGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -9526,7 +9610,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroup(t.Context(), "", GetGroupParams{}); err == nil {
+			if _, err := c.GetGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -9543,7 +9627,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroup(t.Context(), "", GetGroupParams{}); err == nil {
+			if _, err := c.GetGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -9556,7 +9640,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroup(t.Context(), "", GetGroupParams{}); err == nil {
+			if _, err := c.GetGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -9571,7 +9655,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroup(t.Context(), "", GetGroupParams{}); err == nil {
+			if _, err := c.GetGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -9588,6 +9672,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UpdateGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -9596,7 +9682,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err == nil {
+			if _, err := c.UpdateGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -9616,7 +9702,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err == nil {
+			if _, err := c.UpdateGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -9644,7 +9730,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err == nil {
+			if _, err := c.UpdateGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -9669,7 +9755,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err == nil {
+			if _, err := c.UpdateGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -9687,7 +9773,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err != nil {
+				if _, err := c.UpdateGroup(t.Context(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -9707,7 +9793,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err == nil {
+			if _, err := c.UpdateGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -9732,7 +9818,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err == nil {
+			if _, err := c.UpdateGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -9752,7 +9838,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err == nil {
+			if _, err := c.UpdateGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -9769,7 +9855,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err == nil {
+			if _, err := c.UpdateGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -9782,7 +9868,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err == nil {
+			if _, err := c.UpdateGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -9797,7 +9883,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err == nil {
+			if _, err := c.UpdateGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -9821,7 +9907,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err == nil {
+			if _, err := c.UpdateGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -9838,7 +9924,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err == nil {
+			if _, err := c.UpdateGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -9851,7 +9937,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err == nil {
+			if _, err := c.UpdateGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -9866,7 +9952,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err == nil {
+			if _, err := c.UpdateGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -9890,7 +9976,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err == nil {
+			if _, err := c.UpdateGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -9907,7 +9993,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err == nil {
+			if _, err := c.UpdateGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -9920,7 +10006,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err == nil {
+			if _, err := c.UpdateGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -9935,7 +10021,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateGroup(t.Context(), "", UpdateGroupParams{}); err == nil {
+			if _, err := c.UpdateGroup(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -9952,6 +10038,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("AddGroupManager", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -9960,7 +10048,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), AddGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -9980,7 +10068,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), AddGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -10008,7 +10096,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), AddGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -10033,7 +10121,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), AddGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -10051,7 +10139,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), AddGroupManagerParams{}, GroupManager{}); err != nil {
+				if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -10071,7 +10159,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), AddGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -10096,7 +10184,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), AddGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -10116,7 +10204,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), AddGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -10133,7 +10221,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), AddGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -10146,7 +10234,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), AddGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -10161,7 +10249,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), AddGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -10185,7 +10273,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), AddGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -10202,7 +10290,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), AddGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -10215,7 +10303,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), AddGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -10230,7 +10318,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), AddGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.AddGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -10247,6 +10335,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetChat", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -10255,7 +10345,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChat(t.Context(), "", GetChatParams{}); err == nil {
+			if _, err := c.GetChat(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -10275,7 +10365,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChat(t.Context(), "", GetChatParams{}); err == nil {
+			if _, err := c.GetChat(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -10303,7 +10393,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChat(t.Context(), "", GetChatParams{}); err == nil {
+			if _, err := c.GetChat(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -10328,7 +10418,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChat(t.Context(), "", GetChatParams{}); err == nil {
+			if _, err := c.GetChat(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -10346,7 +10436,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetChat(t.Context(), "", GetChatParams{}); err != nil {
+				if _, err := c.GetChat(t.Context(), "", nil); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -10366,7 +10456,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChat(t.Context(), "", GetChatParams{}); err == nil {
+			if _, err := c.GetChat(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -10391,7 +10481,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChat(t.Context(), "", GetChatParams{}); err == nil {
+			if _, err := c.GetChat(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -10411,7 +10501,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChat(t.Context(), "", GetChatParams{}); err == nil {
+			if _, err := c.GetChat(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -10428,7 +10518,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChat(t.Context(), "", GetChatParams{}); err == nil {
+			if _, err := c.GetChat(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -10441,7 +10531,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChat(t.Context(), "", GetChatParams{}); err == nil {
+			if _, err := c.GetChat(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -10456,7 +10546,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChat(t.Context(), "", GetChatParams{}); err == nil {
+			if _, err := c.GetChat(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -10480,7 +10570,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChat(t.Context(), "", GetChatParams{}); err == nil {
+			if _, err := c.GetChat(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -10497,7 +10587,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChat(t.Context(), "", GetChatParams{}); err == nil {
+			if _, err := c.GetChat(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -10510,7 +10600,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChat(t.Context(), "", GetChatParams{}); err == nil {
+			if _, err := c.GetChat(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -10525,7 +10615,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChat(t.Context(), "", GetChatParams{}); err == nil {
+			if _, err := c.GetChat(t.Context(), "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -10541,6 +10631,8 @@ func TestClient_Error(t *testing.T) {
 
 	t.Run("PostChat", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -10906,6 +10998,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("SeenChat", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -10914,7 +11008,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeenChat(t.Context(), uuid.Nil(), SeenChatParams{}); err == nil {
+			if _, err := c.SeenChat(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -10934,7 +11028,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeenChat(t.Context(), uuid.Nil(), SeenChatParams{}); err == nil {
+			if _, err := c.SeenChat(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -10962,7 +11056,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeenChat(t.Context(), uuid.Nil(), SeenChatParams{}); err == nil {
+			if _, err := c.SeenChat(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -10987,7 +11081,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeenChat(t.Context(), uuid.Nil(), SeenChatParams{}); err == nil {
+			if _, err := c.SeenChat(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -11005,7 +11099,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.SeenChat(t.Context(), uuid.Nil(), SeenChatParams{}); err != nil {
+				if _, err := c.SeenChat(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -11025,7 +11119,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeenChat(t.Context(), uuid.Nil(), SeenChatParams{}); err == nil {
+			if _, err := c.SeenChat(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -11050,7 +11144,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeenChat(t.Context(), uuid.Nil(), SeenChatParams{}); err == nil {
+			if _, err := c.SeenChat(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -11070,7 +11164,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeenChat(t.Context(), uuid.Nil(), SeenChatParams{}); err == nil {
+			if _, err := c.SeenChat(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -11087,7 +11181,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeenChat(t.Context(), uuid.Nil(), SeenChatParams{}); err == nil {
+			if _, err := c.SeenChat(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -11100,7 +11194,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeenChat(t.Context(), uuid.Nil(), SeenChatParams{}); err == nil {
+			if _, err := c.SeenChat(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -11115,7 +11209,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeenChat(t.Context(), uuid.Nil(), SeenChatParams{}); err == nil {
+			if _, err := c.SeenChat(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -11131,6 +11225,8 @@ func TestClient_Error(t *testing.T) {
 
 	t.Run("DeleteChat", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -11427,6 +11523,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ClearFlags", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -11435,7 +11533,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err == nil {
+			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -11455,7 +11553,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err == nil {
+			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -11483,7 +11581,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err == nil {
+			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -11508,7 +11606,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err == nil {
+			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -11526,7 +11624,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err != nil {
+				if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -11546,7 +11644,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err == nil {
+			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -11571,7 +11669,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err == nil {
+			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -11591,7 +11689,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err == nil {
+			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -11608,7 +11706,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err == nil {
+			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -11621,7 +11719,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err == nil {
+			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -11636,7 +11734,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err == nil {
+			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -11660,7 +11758,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err == nil {
+			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -11677,7 +11775,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err == nil {
+			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -11690,7 +11788,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err == nil {
+			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -11705,7 +11803,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err == nil {
+			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -11729,7 +11827,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err == nil {
+			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -11746,7 +11844,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err == nil {
+			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -11759,7 +11857,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err == nil {
+			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -11774,7 +11872,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil(), ClearFlagsParams{}); err == nil {
+			if _, err := c.ClearFlags(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -11791,6 +11889,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("FlagChat", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -11799,7 +11899,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChatParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -11819,7 +11919,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChatParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -11847,7 +11947,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChatParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -11872,7 +11972,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChatParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -11890,7 +11990,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChatParams{}, FlagChat{}); err != nil {
+				if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChat{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -11910,7 +12010,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChatParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -11935,7 +12035,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChatParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -11955,7 +12055,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChatParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -11972,7 +12072,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChatParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -11985,7 +12085,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChatParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -12000,7 +12100,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChatParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -12024,7 +12124,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChatParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -12041,7 +12141,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChatParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -12054,7 +12154,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChatParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -12069,7 +12169,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChatParams{}, FlagChat{}); err == nil {
+			if _, err := c.FlagChat(t.Context(), uuid.Nil(), uuid.Nil(), FlagChat{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -12086,6 +12186,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("LikeChat", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -12094,7 +12196,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil(), LikeChatParams{}); err == nil {
+			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -12114,7 +12216,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil(), LikeChatParams{}); err == nil {
+			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -12142,7 +12244,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil(), LikeChatParams{}); err == nil {
+			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -12167,7 +12269,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil(), LikeChatParams{}); err == nil {
+			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -12185,7 +12287,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil(), LikeChatParams{}); err != nil {
+				if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -12205,7 +12307,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil(), LikeChatParams{}); err == nil {
+			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -12230,7 +12332,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil(), LikeChatParams{}); err == nil {
+			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -12250,7 +12352,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil(), LikeChatParams{}); err == nil {
+			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -12267,7 +12369,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil(), LikeChatParams{}); err == nil {
+			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -12280,7 +12382,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil(), LikeChatParams{}); err == nil {
+			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -12295,7 +12397,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil(), LikeChatParams{}); err == nil {
+			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -12319,7 +12421,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil(), LikeChatParams{}); err == nil {
+			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -12336,7 +12438,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil(), LikeChatParams{}); err == nil {
+			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -12349,7 +12451,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil(), LikeChatParams{}); err == nil {
+			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -12364,7 +12466,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil(), LikeChatParams{}); err == nil {
+			if _, err := c.LikeChat(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -12381,6 +12483,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("InviteToGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -12389,7 +12493,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err == nil {
+			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -12409,7 +12513,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err == nil {
+			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -12437,7 +12541,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err == nil {
+			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -12462,7 +12566,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err == nil {
+			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -12480,7 +12584,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err != nil {
+				if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -12500,7 +12604,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err == nil {
+			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -12525,7 +12629,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err == nil {
+			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -12545,7 +12649,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err == nil {
+			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -12562,7 +12666,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err == nil {
+			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -12575,7 +12679,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err == nil {
+			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -12590,7 +12694,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err == nil {
+			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -12614,7 +12718,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err == nil {
+			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -12631,7 +12735,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err == nil {
+			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -12644,7 +12748,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err == nil {
+			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -12659,7 +12763,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err == nil {
+			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -12683,7 +12787,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err == nil {
+			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -12700,7 +12804,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err == nil {
+			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -12713,7 +12817,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err == nil {
+			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -12728,7 +12832,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroupParams{}, InviteToGroup{}); err == nil {
+			if _, err := c.InviteToGroup(t.Context(), "", InviteToGroup{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -12744,6 +12848,8 @@ func TestClient_Error(t *testing.T) {
 
 	t.Run("GetInvitesForGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -12971,6 +13077,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("JoinGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -12979,7 +13087,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err == nil {
+			if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -12999,7 +13107,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err == nil {
+			if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -13027,7 +13135,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err == nil {
+			if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -13052,7 +13160,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err == nil {
+			if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -13070,7 +13178,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err != nil {
+				if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -13090,7 +13198,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err == nil {
+			if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -13115,7 +13223,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err == nil {
+			if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -13135,7 +13243,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err == nil {
+			if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -13152,7 +13260,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err == nil {
+			if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -13165,7 +13273,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err == nil {
+			if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -13180,7 +13288,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err == nil {
+			if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -13204,7 +13312,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err == nil {
+			if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -13221,7 +13329,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err == nil {
+			if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -13234,7 +13342,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err == nil {
+			if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -13249,7 +13357,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err == nil {
+			if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -13273,7 +13381,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err == nil {
+			if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -13290,7 +13398,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err == nil {
+			if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -13303,7 +13411,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err == nil {
+			if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -13318,7 +13426,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.JoinGroup(t.Context(), uuid.Nil(), JoinGroupParams{}); err == nil {
+			if _, err := c.JoinGroup(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -13334,6 +13442,8 @@ func TestClient_Error(t *testing.T) {
 
 	t.Run("LeaveGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -13699,6 +13809,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetMembersForGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -13925,6 +14037,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("AbortQuest", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -13933,7 +14047,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AbortQuest(t.Context(), "", AbortQuestParams{}); err == nil {
+			if _, err := c.AbortQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -13953,7 +14067,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AbortQuest(t.Context(), "", AbortQuestParams{}); err == nil {
+			if _, err := c.AbortQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -13981,7 +14095,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AbortQuest(t.Context(), "", AbortQuestParams{}); err == nil {
+			if _, err := c.AbortQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -14006,7 +14120,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AbortQuest(t.Context(), "", AbortQuestParams{}); err == nil {
+			if _, err := c.AbortQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -14024,7 +14138,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.AbortQuest(t.Context(), "", AbortQuestParams{}); err != nil {
+				if _, err := c.AbortQuest(t.Context(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -14044,7 +14158,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AbortQuest(t.Context(), "", AbortQuestParams{}); err == nil {
+			if _, err := c.AbortQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -14069,7 +14183,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AbortQuest(t.Context(), "", AbortQuestParams{}); err == nil {
+			if _, err := c.AbortQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -14089,7 +14203,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AbortQuest(t.Context(), "", AbortQuestParams{}); err == nil {
+			if _, err := c.AbortQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -14106,7 +14220,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AbortQuest(t.Context(), "", AbortQuestParams{}); err == nil {
+			if _, err := c.AbortQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -14119,7 +14233,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AbortQuest(t.Context(), "", AbortQuestParams{}); err == nil {
+			if _, err := c.AbortQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -14134,7 +14248,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AbortQuest(t.Context(), "", AbortQuestParams{}); err == nil {
+			if _, err := c.AbortQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -14151,6 +14265,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("AcceptQuest", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -14159,7 +14275,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AcceptQuest(t.Context(), "", AcceptQuestParams{}); err == nil {
+			if _, err := c.AcceptQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -14179,7 +14295,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AcceptQuest(t.Context(), "", AcceptQuestParams{}); err == nil {
+			if _, err := c.AcceptQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -14207,7 +14323,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AcceptQuest(t.Context(), "", AcceptQuestParams{}); err == nil {
+			if _, err := c.AcceptQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -14232,7 +14348,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AcceptQuest(t.Context(), "", AcceptQuestParams{}); err == nil {
+			if _, err := c.AcceptQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -14250,7 +14366,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.AcceptQuest(t.Context(), "", AcceptQuestParams{}); err != nil {
+				if _, err := c.AcceptQuest(t.Context(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -14270,7 +14386,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AcceptQuest(t.Context(), "", AcceptQuestParams{}); err == nil {
+			if _, err := c.AcceptQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -14295,7 +14411,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AcceptQuest(t.Context(), "", AcceptQuestParams{}); err == nil {
+			if _, err := c.AcceptQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -14315,7 +14431,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AcceptQuest(t.Context(), "", AcceptQuestParams{}); err == nil {
+			if _, err := c.AcceptQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -14332,7 +14448,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AcceptQuest(t.Context(), "", AcceptQuestParams{}); err == nil {
+			if _, err := c.AcceptQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -14345,7 +14461,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AcceptQuest(t.Context(), "", AcceptQuestParams{}); err == nil {
+			if _, err := c.AcceptQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -14360,7 +14476,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AcceptQuest(t.Context(), "", AcceptQuestParams{}); err == nil {
+			if _, err := c.AcceptQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -14377,6 +14493,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("CancelQuest", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -14385,7 +14503,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CancelQuest(t.Context(), "", CancelQuestParams{}); err == nil {
+			if _, err := c.CancelQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -14405,7 +14523,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CancelQuest(t.Context(), "", CancelQuestParams{}); err == nil {
+			if _, err := c.CancelQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -14433,7 +14551,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CancelQuest(t.Context(), "", CancelQuestParams{}); err == nil {
+			if _, err := c.CancelQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -14458,7 +14576,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CancelQuest(t.Context(), "", CancelQuestParams{}); err == nil {
+			if _, err := c.CancelQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -14476,7 +14594,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.CancelQuest(t.Context(), "", CancelQuestParams{}); err != nil {
+				if _, err := c.CancelQuest(t.Context(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -14496,7 +14614,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CancelQuest(t.Context(), "", CancelQuestParams{}); err == nil {
+			if _, err := c.CancelQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -14521,7 +14639,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CancelQuest(t.Context(), "", CancelQuestParams{}); err == nil {
+			if _, err := c.CancelQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -14541,7 +14659,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CancelQuest(t.Context(), "", CancelQuestParams{}); err == nil {
+			if _, err := c.CancelQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -14558,7 +14676,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CancelQuest(t.Context(), "", CancelQuestParams{}); err == nil {
+			if _, err := c.CancelQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -14571,7 +14689,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CancelQuest(t.Context(), "", CancelQuestParams{}); err == nil {
+			if _, err := c.CancelQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -14586,7 +14704,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CancelQuest(t.Context(), "", CancelQuestParams{}); err == nil {
+			if _, err := c.CancelQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -14603,6 +14721,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ForceQuestStart", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -14611,7 +14731,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ForceQuestStart(t.Context(), "", ForceQuestStartParams{}); err == nil {
+			if _, err := c.ForceQuestStart(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -14631,7 +14751,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ForceQuestStart(t.Context(), "", ForceQuestStartParams{}); err == nil {
+			if _, err := c.ForceQuestStart(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -14659,7 +14779,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ForceQuestStart(t.Context(), "", ForceQuestStartParams{}); err == nil {
+			if _, err := c.ForceQuestStart(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -14684,7 +14804,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ForceQuestStart(t.Context(), "", ForceQuestStartParams{}); err == nil {
+			if _, err := c.ForceQuestStart(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -14702,7 +14822,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.ForceQuestStart(t.Context(), "", ForceQuestStartParams{}); err != nil {
+				if _, err := c.ForceQuestStart(t.Context(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -14722,7 +14842,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ForceQuestStart(t.Context(), "", ForceQuestStartParams{}); err == nil {
+			if _, err := c.ForceQuestStart(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -14747,7 +14867,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ForceQuestStart(t.Context(), "", ForceQuestStartParams{}); err == nil {
+			if _, err := c.ForceQuestStart(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -14767,7 +14887,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ForceQuestStart(t.Context(), "", ForceQuestStartParams{}); err == nil {
+			if _, err := c.ForceQuestStart(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -14784,7 +14904,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ForceQuestStart(t.Context(), "", ForceQuestStartParams{}); err == nil {
+			if _, err := c.ForceQuestStart(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -14797,7 +14917,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ForceQuestStart(t.Context(), "", ForceQuestStartParams{}); err == nil {
+			if _, err := c.ForceQuestStart(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -14812,7 +14932,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ForceQuestStart(t.Context(), "", ForceQuestStartParams{}); err == nil {
+			if _, err := c.ForceQuestStart(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -14829,6 +14949,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("InviteToQuest", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -14837,7 +14959,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToQuest(t.Context(), "", "", InviteToQuestParams{}); err == nil {
+			if _, err := c.InviteToQuest(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -14857,7 +14979,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToQuest(t.Context(), "", "", InviteToQuestParams{}); err == nil {
+			if _, err := c.InviteToQuest(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -14885,7 +15007,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToQuest(t.Context(), "", "", InviteToQuestParams{}); err == nil {
+			if _, err := c.InviteToQuest(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -14910,7 +15032,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToQuest(t.Context(), "", "", InviteToQuestParams{}); err == nil {
+			if _, err := c.InviteToQuest(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -14928,7 +15050,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.InviteToQuest(t.Context(), "", "", InviteToQuestParams{}); err != nil {
+				if _, err := c.InviteToQuest(t.Context(), "", ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -14948,7 +15070,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToQuest(t.Context(), "", "", InviteToQuestParams{}); err == nil {
+			if _, err := c.InviteToQuest(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -14973,7 +15095,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToQuest(t.Context(), "", "", InviteToQuestParams{}); err == nil {
+			if _, err := c.InviteToQuest(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -14993,7 +15115,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToQuest(t.Context(), "", "", InviteToQuestParams{}); err == nil {
+			if _, err := c.InviteToQuest(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -15010,7 +15132,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToQuest(t.Context(), "", "", InviteToQuestParams{}); err == nil {
+			if _, err := c.InviteToQuest(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -15023,7 +15145,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToQuest(t.Context(), "", "", InviteToQuestParams{}); err == nil {
+			if _, err := c.InviteToQuest(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -15038,7 +15160,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.InviteToQuest(t.Context(), "", "", InviteToQuestParams{}); err == nil {
+			if _, err := c.InviteToQuest(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -15055,6 +15177,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("LeaveQuest", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -15063,7 +15187,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveQuest(t.Context(), "", LeaveQuestParams{}); err == nil {
+			if _, err := c.LeaveQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -15083,7 +15207,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveQuest(t.Context(), "", LeaveQuestParams{}); err == nil {
+			if _, err := c.LeaveQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -15111,7 +15235,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveQuest(t.Context(), "", LeaveQuestParams{}); err == nil {
+			if _, err := c.LeaveQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -15136,7 +15260,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveQuest(t.Context(), "", LeaveQuestParams{}); err == nil {
+			if _, err := c.LeaveQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -15154,7 +15278,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.LeaveQuest(t.Context(), "", LeaveQuestParams{}); err != nil {
+				if _, err := c.LeaveQuest(t.Context(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -15174,7 +15298,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveQuest(t.Context(), "", LeaveQuestParams{}); err == nil {
+			if _, err := c.LeaveQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -15199,7 +15323,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveQuest(t.Context(), "", LeaveQuestParams{}); err == nil {
+			if _, err := c.LeaveQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -15219,7 +15343,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveQuest(t.Context(), "", LeaveQuestParams{}); err == nil {
+			if _, err := c.LeaveQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -15236,7 +15360,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveQuest(t.Context(), "", LeaveQuestParams{}); err == nil {
+			if _, err := c.LeaveQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -15249,7 +15373,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveQuest(t.Context(), "", LeaveQuestParams{}); err == nil {
+			if _, err := c.LeaveQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -15264,7 +15388,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.LeaveQuest(t.Context(), "", LeaveQuestParams{}); err == nil {
+			if _, err := c.LeaveQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -15281,6 +15405,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("RejectQuest", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -15289,7 +15415,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectQuest(t.Context(), "", RejectQuestParams{}); err == nil {
+			if _, err := c.RejectQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -15309,7 +15435,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectQuest(t.Context(), "", RejectQuestParams{}); err == nil {
+			if _, err := c.RejectQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -15337,7 +15463,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectQuest(t.Context(), "", RejectQuestParams{}); err == nil {
+			if _, err := c.RejectQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -15362,7 +15488,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectQuest(t.Context(), "", RejectQuestParams{}); err == nil {
+			if _, err := c.RejectQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -15380,7 +15506,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.RejectQuest(t.Context(), "", RejectQuestParams{}); err != nil {
+				if _, err := c.RejectQuest(t.Context(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -15400,7 +15526,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectQuest(t.Context(), "", RejectQuestParams{}); err == nil {
+			if _, err := c.RejectQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -15425,7 +15551,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectQuest(t.Context(), "", RejectQuestParams{}); err == nil {
+			if _, err := c.RejectQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -15445,7 +15571,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectQuest(t.Context(), "", RejectQuestParams{}); err == nil {
+			if _, err := c.RejectQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -15462,7 +15588,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectQuest(t.Context(), "", RejectQuestParams{}); err == nil {
+			if _, err := c.RejectQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -15475,7 +15601,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectQuest(t.Context(), "", RejectQuestParams{}); err == nil {
+			if _, err := c.RejectQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -15490,7 +15616,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectQuest(t.Context(), "", RejectQuestParams{}); err == nil {
+			if _, err := c.RejectQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -15507,6 +15633,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("RejectGroupInvite", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -15515,7 +15643,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil(), RejectGroupInviteParams{}); err == nil {
+			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -15535,7 +15663,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil(), RejectGroupInviteParams{}); err == nil {
+			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -15563,7 +15691,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil(), RejectGroupInviteParams{}); err == nil {
+			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -15588,7 +15716,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil(), RejectGroupInviteParams{}); err == nil {
+			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -15606,7 +15734,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil(), RejectGroupInviteParams{}); err != nil {
+				if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -15626,7 +15754,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil(), RejectGroupInviteParams{}); err == nil {
+			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -15651,7 +15779,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil(), RejectGroupInviteParams{}); err == nil {
+			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -15671,7 +15799,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil(), RejectGroupInviteParams{}); err == nil {
+			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -15688,7 +15816,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil(), RejectGroupInviteParams{}); err == nil {
+			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -15701,7 +15829,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil(), RejectGroupInviteParams{}); err == nil {
+			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -15716,7 +15844,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil(), RejectGroupInviteParams{}); err == nil {
+			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -15740,7 +15868,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil(), RejectGroupInviteParams{}); err == nil {
+			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -15757,7 +15885,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil(), RejectGroupInviteParams{}); err == nil {
+			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -15770,7 +15898,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil(), RejectGroupInviteParams{}); err == nil {
+			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -15785,7 +15913,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil(), RejectGroupInviteParams{}); err == nil {
+			if _, err := c.RejectGroupInvite(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -15802,6 +15930,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("RemoveGroupManager", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -15810,7 +15940,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), RemoveGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -15830,7 +15960,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), RemoveGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -15858,7 +15988,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), RemoveGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -15883,7 +16013,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), RemoveGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -15901,7 +16031,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), RemoveGroupManagerParams{}, GroupManager{}); err != nil {
+				if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -15921,7 +16051,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), RemoveGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -15946,7 +16076,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), RemoveGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -15966,7 +16096,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), RemoveGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -15983,7 +16113,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), RemoveGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -15996,7 +16126,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), RemoveGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -16011,7 +16141,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), RemoveGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -16035,7 +16165,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), RemoveGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -16052,7 +16182,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), RemoveGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -16065,7 +16195,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), RemoveGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -16080,7 +16210,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), RemoveGroupManagerParams{}, GroupManager{}); err == nil {
+			if _, err := c.RemoveGroupManager(t.Context(), uuid.Nil(), GroupManager{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -16096,6 +16226,8 @@ func TestClient_Error(t *testing.T) {
 
 	t.Run("RemoveGroupMember", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -16461,6 +16593,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetHeroes", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -16469,7 +16603,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroes(t.Context(), GetHeroesParams{}); err == nil {
+			if _, err := c.GetHeroes(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -16489,7 +16623,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroes(t.Context(), GetHeroesParams{}); err == nil {
+			if _, err := c.GetHeroes(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -16517,7 +16651,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroes(t.Context(), GetHeroesParams{}); err == nil {
+			if _, err := c.GetHeroes(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -16542,7 +16676,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroes(t.Context(), GetHeroesParams{}); err == nil {
+			if _, err := c.GetHeroes(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -16560,7 +16694,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetHeroes(t.Context(), GetHeroesParams{}); err != nil {
+				if _, err := c.GetHeroes(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -16580,7 +16714,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroes(t.Context(), GetHeroesParams{}); err == nil {
+			if _, err := c.GetHeroes(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -16605,7 +16739,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroes(t.Context(), GetHeroesParams{}); err == nil {
+			if _, err := c.GetHeroes(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -16625,7 +16759,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroes(t.Context(), GetHeroesParams{}); err == nil {
+			if _, err := c.GetHeroes(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -16642,7 +16776,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroes(t.Context(), GetHeroesParams{}); err == nil {
+			if _, err := c.GetHeroes(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -16655,7 +16789,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroes(t.Context(), GetHeroesParams{}); err == nil {
+			if _, err := c.GetHeroes(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -16670,7 +16804,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroes(t.Context(), GetHeroesParams{}); err == nil {
+			if _, err := c.GetHeroes(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -16687,6 +16821,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetHeroParty", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -16695,7 +16831,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err == nil {
+			if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -16715,7 +16851,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err == nil {
+			if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -16743,7 +16879,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err == nil {
+			if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -16768,7 +16904,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err == nil {
+			if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -16786,7 +16922,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err != nil {
+				if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -16806,7 +16942,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err == nil {
+			if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -16831,7 +16967,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err == nil {
+			if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -16851,7 +16987,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err == nil {
+			if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -16868,7 +17004,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err == nil {
+			if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -16881,7 +17017,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err == nil {
+			if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -16896,7 +17032,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err == nil {
+			if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -16920,7 +17056,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err == nil {
+			if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -16937,7 +17073,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err == nil {
+			if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -16950,7 +17086,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err == nil {
+			if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -16965,7 +17101,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err == nil {
+			if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -16989,7 +17125,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err == nil {
+			if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -17006,7 +17142,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err == nil {
+			if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -17019,7 +17155,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err == nil {
+			if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -17034,7 +17170,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHeroParty(t.Context(), uuid.Nil(), GetHeroPartyParams{}); err == nil {
+			if _, err := c.GetHeroParty(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -17051,6 +17187,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetHero", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -17059,7 +17197,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHero(t.Context(), uuid.Nil(), GetHeroParams{}); err == nil {
+			if _, err := c.GetHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -17079,7 +17217,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHero(t.Context(), uuid.Nil(), GetHeroParams{}); err == nil {
+			if _, err := c.GetHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -17107,7 +17245,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHero(t.Context(), uuid.Nil(), GetHeroParams{}); err == nil {
+			if _, err := c.GetHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -17132,7 +17270,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHero(t.Context(), uuid.Nil(), GetHeroParams{}); err == nil {
+			if _, err := c.GetHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -17150,7 +17288,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetHero(t.Context(), uuid.Nil(), GetHeroParams{}); err != nil {
+				if _, err := c.GetHero(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -17170,7 +17308,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHero(t.Context(), uuid.Nil(), GetHeroParams{}); err == nil {
+			if _, err := c.GetHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -17195,7 +17333,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHero(t.Context(), uuid.Nil(), GetHeroParams{}); err == nil {
+			if _, err := c.GetHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -17215,7 +17353,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHero(t.Context(), uuid.Nil(), GetHeroParams{}); err == nil {
+			if _, err := c.GetHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -17232,7 +17370,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHero(t.Context(), uuid.Nil(), GetHeroParams{}); err == nil {
+			if _, err := c.GetHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -17245,7 +17383,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHero(t.Context(), uuid.Nil(), GetHeroParams{}); err == nil {
+			if _, err := c.GetHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -17260,7 +17398,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHero(t.Context(), uuid.Nil(), GetHeroParams{}); err == nil {
+			if _, err := c.GetHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -17284,7 +17422,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHero(t.Context(), uuid.Nil(), GetHeroParams{}); err == nil {
+			if _, err := c.GetHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -17301,7 +17439,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHero(t.Context(), uuid.Nil(), GetHeroParams{}); err == nil {
+			if _, err := c.GetHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -17314,7 +17452,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHero(t.Context(), uuid.Nil(), GetHeroParams{}); err == nil {
+			if _, err := c.GetHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -17329,7 +17467,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetHero(t.Context(), uuid.Nil(), GetHeroParams{}); err == nil {
+			if _, err := c.GetHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -17346,6 +17484,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UpdateHero", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -17354,7 +17494,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateHero(t.Context(), uuid.Nil(), UpdateHeroParams{}); err == nil {
+			if _, err := c.UpdateHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -17374,7 +17514,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateHero(t.Context(), uuid.Nil(), UpdateHeroParams{}); err == nil {
+			if _, err := c.UpdateHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -17402,7 +17542,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateHero(t.Context(), uuid.Nil(), UpdateHeroParams{}); err == nil {
+			if _, err := c.UpdateHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -17427,7 +17567,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateHero(t.Context(), uuid.Nil(), UpdateHeroParams{}); err == nil {
+			if _, err := c.UpdateHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -17445,7 +17585,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UpdateHero(t.Context(), uuid.Nil(), UpdateHeroParams{}); err != nil {
+				if _, err := c.UpdateHero(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -17465,7 +17605,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateHero(t.Context(), uuid.Nil(), UpdateHeroParams{}); err == nil {
+			if _, err := c.UpdateHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -17490,7 +17630,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateHero(t.Context(), uuid.Nil(), UpdateHeroParams{}); err == nil {
+			if _, err := c.UpdateHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -17510,7 +17650,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateHero(t.Context(), uuid.Nil(), UpdateHeroParams{}); err == nil {
+			if _, err := c.UpdateHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -17527,7 +17667,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateHero(t.Context(), uuid.Nil(), UpdateHeroParams{}); err == nil {
+			if _, err := c.UpdateHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -17540,7 +17680,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateHero(t.Context(), uuid.Nil(), UpdateHeroParams{}); err == nil {
+			if _, err := c.UpdateHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -17555,7 +17695,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateHero(t.Context(), uuid.Nil(), UpdateHeroParams{}); err == nil {
+			if _, err := c.UpdateHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -17579,7 +17719,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateHero(t.Context(), uuid.Nil(), UpdateHeroParams{}); err == nil {
+			if _, err := c.UpdateHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -17596,7 +17736,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateHero(t.Context(), uuid.Nil(), UpdateHeroParams{}); err == nil {
+			if _, err := c.UpdateHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -17609,7 +17749,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateHero(t.Context(), uuid.Nil(), UpdateHeroParams{}); err == nil {
+			if _, err := c.UpdateHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -17624,7 +17764,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateHero(t.Context(), uuid.Nil(), UpdateHeroParams{}); err == nil {
+			if _, err := c.UpdateHero(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -17641,6 +17781,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetPatrons", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -17649,7 +17791,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetPatrons(t.Context(), GetPatronsParams{}); err == nil {
+			if _, err := c.GetPatrons(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -17669,7 +17811,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetPatrons(t.Context(), GetPatronsParams{}); err == nil {
+			if _, err := c.GetPatrons(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -17697,7 +17839,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetPatrons(t.Context(), GetPatronsParams{}); err == nil {
+			if _, err := c.GetPatrons(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -17722,7 +17864,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetPatrons(t.Context(), GetPatronsParams{}); err == nil {
+			if _, err := c.GetPatrons(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -17740,7 +17882,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetPatrons(t.Context(), GetPatronsParams{}); err != nil {
+				if _, err := c.GetPatrons(t.Context(), nil); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -17760,7 +17902,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetPatrons(t.Context(), GetPatronsParams{}); err == nil {
+			if _, err := c.GetPatrons(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -17785,7 +17927,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetPatrons(t.Context(), GetPatronsParams{}); err == nil {
+			if _, err := c.GetPatrons(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -17805,7 +17947,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetPatrons(t.Context(), GetPatronsParams{}); err == nil {
+			if _, err := c.GetPatrons(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -17822,7 +17964,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetPatrons(t.Context(), GetPatronsParams{}); err == nil {
+			if _, err := c.GetPatrons(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -17835,7 +17977,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetPatrons(t.Context(), GetPatronsParams{}); err == nil {
+			if _, err := c.GetPatrons(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -17850,7 +17992,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetPatrons(t.Context(), GetPatronsParams{}); err == nil {
+			if _, err := c.GetPatrons(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -17866,6 +18008,8 @@ func TestClient_Error(t *testing.T) {
 
 	t.Run("GetInboxMessages", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -18024,6 +18168,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetLookingForParty", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -18032,7 +18178,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetLookingForParty(t.Context(), GetLookingForPartyParams{}); err == nil {
+			if _, err := c.GetLookingForParty(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -18052,7 +18198,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetLookingForParty(t.Context(), GetLookingForPartyParams{}); err == nil {
+			if _, err := c.GetLookingForParty(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -18080,7 +18226,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetLookingForParty(t.Context(), GetLookingForPartyParams{}); err == nil {
+			if _, err := c.GetLookingForParty(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -18105,7 +18251,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetLookingForParty(t.Context(), GetLookingForPartyParams{}); err == nil {
+			if _, err := c.GetLookingForParty(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -18123,7 +18269,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetLookingForParty(t.Context(), GetLookingForPartyParams{}); err != nil {
+				if _, err := c.GetLookingForParty(t.Context(), nil); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -18143,7 +18289,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetLookingForParty(t.Context(), GetLookingForPartyParams{}); err == nil {
+			if _, err := c.GetLookingForParty(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -18168,7 +18314,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetLookingForParty(t.Context(), GetLookingForPartyParams{}); err == nil {
+			if _, err := c.GetLookingForParty(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -18188,7 +18334,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetLookingForParty(t.Context(), GetLookingForPartyParams{}); err == nil {
+			if _, err := c.GetLookingForParty(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -18205,7 +18351,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetLookingForParty(t.Context(), GetLookingForPartyParams{}); err == nil {
+			if _, err := c.GetLookingForParty(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -18218,7 +18364,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetLookingForParty(t.Context(), GetLookingForPartyParams{}); err == nil {
+			if _, err := c.GetLookingForParty(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -18233,7 +18379,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetLookingForParty(t.Context(), GetLookingForPartyParams{}); err == nil {
+			if _, err := c.GetLookingForParty(t.Context(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -18250,6 +18396,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("SendPrivateMessage", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -18258,7 +18406,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessageParams{}, SendPrivateMessage{}); err == nil {
+			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessage{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -18278,7 +18426,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessageParams{}, SendPrivateMessage{}); err == nil {
+			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessage{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -18306,7 +18454,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessageParams{}, SendPrivateMessage{}); err == nil {
+			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessage{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -18331,7 +18479,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessageParams{}, SendPrivateMessage{}); err == nil {
+			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessage{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -18349,7 +18497,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessageParams{}, SendPrivateMessage{}); err != nil {
+				if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessage{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -18369,7 +18517,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessageParams{}, SendPrivateMessage{}); err == nil {
+			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessage{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -18394,7 +18542,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessageParams{}, SendPrivateMessage{}); err == nil {
+			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessage{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -18414,7 +18562,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessageParams{}, SendPrivateMessage{}); err == nil {
+			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessage{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -18431,7 +18579,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessageParams{}, SendPrivateMessage{}); err == nil {
+			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessage{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -18444,7 +18592,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessageParams{}, SendPrivateMessage{}); err == nil {
+			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessage{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -18459,7 +18607,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessageParams{}, SendPrivateMessage{}); err == nil {
+			if _, err := c.SendPrivateMessage(t.Context(), SendPrivateMessage{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -18476,6 +18624,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("TransferGems", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -18484,7 +18634,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TransferGems(t.Context(), TransferGemsParams{}, TransferGems{}); err == nil {
+			if _, err := c.TransferGems(t.Context(), TransferGems{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -18504,7 +18654,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TransferGems(t.Context(), TransferGemsParams{}, TransferGems{}); err == nil {
+			if _, err := c.TransferGems(t.Context(), TransferGems{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -18532,7 +18682,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TransferGems(t.Context(), TransferGemsParams{}, TransferGems{}); err == nil {
+			if _, err := c.TransferGems(t.Context(), TransferGems{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -18557,7 +18707,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TransferGems(t.Context(), TransferGemsParams{}, TransferGems{}); err == nil {
+			if _, err := c.TransferGems(t.Context(), TransferGems{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -18575,7 +18725,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.TransferGems(t.Context(), TransferGemsParams{}, TransferGems{}); err != nil {
+				if _, err := c.TransferGems(t.Context(), TransferGems{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -18595,7 +18745,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TransferGems(t.Context(), TransferGemsParams{}, TransferGems{}); err == nil {
+			if _, err := c.TransferGems(t.Context(), TransferGems{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -18620,7 +18770,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TransferGems(t.Context(), TransferGemsParams{}, TransferGems{}); err == nil {
+			if _, err := c.TransferGems(t.Context(), TransferGems{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -18640,7 +18790,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TransferGems(t.Context(), TransferGemsParams{}, TransferGems{}); err == nil {
+			if _, err := c.TransferGems(t.Context(), TransferGems{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -18657,7 +18807,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TransferGems(t.Context(), TransferGemsParams{}, TransferGems{}); err == nil {
+			if _, err := c.TransferGems(t.Context(), TransferGems{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -18670,7 +18820,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TransferGems(t.Context(), TransferGemsParams{}, TransferGems{}); err == nil {
+			if _, err := c.TransferGems(t.Context(), TransferGems{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -18685,7 +18835,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TransferGems(t.Context(), TransferGemsParams{}, TransferGems{}); err == nil {
+			if _, err := c.TransferGems(t.Context(), TransferGems{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -18702,6 +18852,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetMember", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -18710,7 +18862,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMember(t.Context(), uuid.Nil(), GetMemberParams{}); err == nil {
+			if _, err := c.GetMember(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -18730,7 +18882,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMember(t.Context(), uuid.Nil(), GetMemberParams{}); err == nil {
+			if _, err := c.GetMember(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -18758,7 +18910,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMember(t.Context(), uuid.Nil(), GetMemberParams{}); err == nil {
+			if _, err := c.GetMember(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -18783,7 +18935,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMember(t.Context(), uuid.Nil(), GetMemberParams{}); err == nil {
+			if _, err := c.GetMember(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -18801,7 +18953,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetMember(t.Context(), uuid.Nil(), GetMemberParams{}); err != nil {
+				if _, err := c.GetMember(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -18821,7 +18973,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMember(t.Context(), uuid.Nil(), GetMemberParams{}); err == nil {
+			if _, err := c.GetMember(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -18846,7 +18998,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMember(t.Context(), uuid.Nil(), GetMemberParams{}); err == nil {
+			if _, err := c.GetMember(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -18866,7 +19018,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMember(t.Context(), uuid.Nil(), GetMemberParams{}); err == nil {
+			if _, err := c.GetMember(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -18883,7 +19035,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMember(t.Context(), uuid.Nil(), GetMemberParams{}); err == nil {
+			if _, err := c.GetMember(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -18896,7 +19048,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMember(t.Context(), uuid.Nil(), GetMemberParams{}); err == nil {
+			if _, err := c.GetMember(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -18911,7 +19063,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMember(t.Context(), uuid.Nil(), GetMemberParams{}); err == nil {
+			if _, err := c.GetMember(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -18928,6 +19080,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetMemberAchievements", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -18936,7 +19090,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil(), GetMemberAchievementsParams{}); err == nil {
+			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -18956,7 +19110,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil(), GetMemberAchievementsParams{}); err == nil {
+			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -18984,7 +19138,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil(), GetMemberAchievementsParams{}); err == nil {
+			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -19009,7 +19163,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil(), GetMemberAchievementsParams{}); err == nil {
+			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -19027,7 +19181,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil(), GetMemberAchievementsParams{}); err != nil {
+				if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -19047,7 +19201,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil(), GetMemberAchievementsParams{}); err == nil {
+			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -19072,7 +19226,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil(), GetMemberAchievementsParams{}); err == nil {
+			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -19092,7 +19246,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil(), GetMemberAchievementsParams{}); err == nil {
+			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -19109,7 +19263,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil(), GetMemberAchievementsParams{}); err == nil {
+			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -19122,7 +19276,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil(), GetMemberAchievementsParams{}); err == nil {
+			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -19137,7 +19291,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil(), GetMemberAchievementsParams{}); err == nil {
+			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -19161,7 +19315,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil(), GetMemberAchievementsParams{}); err == nil {
+			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -19178,7 +19332,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil(), GetMemberAchievementsParams{}); err == nil {
+			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -19191,7 +19345,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil(), GetMemberAchievementsParams{}); err == nil {
+			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -19206,7 +19360,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil(), GetMemberAchievementsParams{}); err == nil {
+			if _, err := c.GetMemberAchievements(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -19223,6 +19377,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ClearUserFlags", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -19231,7 +19387,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil(), ClearUserFlagsParams{}); err == nil {
+			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -19251,7 +19407,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil(), ClearUserFlagsParams{}); err == nil {
+			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -19279,7 +19435,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil(), ClearUserFlagsParams{}); err == nil {
+			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -19304,7 +19460,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil(), ClearUserFlagsParams{}); err == nil {
+			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -19322,7 +19478,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.ClearUserFlags(t.Context(), uuid.Nil(), ClearUserFlagsParams{}); err != nil {
+				if _, err := c.ClearUserFlags(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -19342,7 +19498,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil(), ClearUserFlagsParams{}); err == nil {
+			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -19367,7 +19523,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil(), ClearUserFlagsParams{}); err == nil {
+			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -19387,7 +19543,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil(), ClearUserFlagsParams{}); err == nil {
+			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -19404,7 +19560,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil(), ClearUserFlagsParams{}); err == nil {
+			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -19417,7 +19573,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil(), ClearUserFlagsParams{}); err == nil {
+			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -19432,7 +19588,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil(), ClearUserFlagsParams{}); err == nil {
+			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -19456,7 +19612,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil(), ClearUserFlagsParams{}); err == nil {
+			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -19473,7 +19629,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil(), ClearUserFlagsParams{}); err == nil {
+			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -19486,7 +19642,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil(), ClearUserFlagsParams{}); err == nil {
+			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -19501,7 +19657,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil(), ClearUserFlagsParams{}); err == nil {
+			if _, err := c.ClearUserFlags(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -19518,6 +19674,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("FlagUser", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -19526,7 +19684,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUserParams{}, FlagUser{}); err == nil {
+			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUser{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -19546,7 +19704,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUserParams{}, FlagUser{}); err == nil {
+			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUser{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -19574,7 +19732,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUserParams{}, FlagUser{}); err == nil {
+			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUser{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -19599,7 +19757,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUserParams{}, FlagUser{}); err == nil {
+			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUser{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -19617,7 +19775,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUserParams{}, FlagUser{}); err != nil {
+				if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUser{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -19637,7 +19795,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUserParams{}, FlagUser{}); err == nil {
+			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUser{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -19662,7 +19820,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUserParams{}, FlagUser{}); err == nil {
+			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUser{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -19682,7 +19840,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUserParams{}, FlagUser{}); err == nil {
+			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUser{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -19699,7 +19857,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUserParams{}, FlagUser{}); err == nil {
+			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUser{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -19712,7 +19870,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUserParams{}, FlagUser{}); err == nil {
+			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUser{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -19727,7 +19885,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUserParams{}, FlagUser{}); err == nil {
+			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUser{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -19751,7 +19909,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUserParams{}, FlagUser{}); err == nil {
+			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUser{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -19768,7 +19926,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUserParams{}, FlagUser{}); err == nil {
+			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUser{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -19781,7 +19939,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUserParams{}, FlagUser{}); err == nil {
+			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUser{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -19796,7 +19954,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUserParams{}, FlagUser{}); err == nil {
+			if _, err := c.FlagUser(t.Context(), uuid.Nil(), FlagUser{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -19813,6 +19971,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetObjectionsToInteraction", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -19821,7 +19981,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetObjectionsToInteraction(t.Context(), uuid.Nil(), "", GetObjectionsToInteractionParams{}); err == nil {
+			if _, err := c.GetObjectionsToInteraction(t.Context(), uuid.Nil(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -19841,7 +20001,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetObjectionsToInteraction(t.Context(), uuid.Nil(), "", GetObjectionsToInteractionParams{}); err == nil {
+			if _, err := c.GetObjectionsToInteraction(t.Context(), uuid.Nil(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -19869,7 +20029,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetObjectionsToInteraction(t.Context(), uuid.Nil(), "", GetObjectionsToInteractionParams{}); err == nil {
+			if _, err := c.GetObjectionsToInteraction(t.Context(), uuid.Nil(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -19894,7 +20054,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetObjectionsToInteraction(t.Context(), uuid.Nil(), "", GetObjectionsToInteractionParams{}); err == nil {
+			if _, err := c.GetObjectionsToInteraction(t.Context(), uuid.Nil(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -19912,7 +20072,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetObjectionsToInteraction(t.Context(), uuid.Nil(), "", GetObjectionsToInteractionParams{}); err != nil {
+				if _, err := c.GetObjectionsToInteraction(t.Context(), uuid.Nil(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -19932,7 +20092,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetObjectionsToInteraction(t.Context(), uuid.Nil(), "", GetObjectionsToInteractionParams{}); err == nil {
+			if _, err := c.GetObjectionsToInteraction(t.Context(), uuid.Nil(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -19957,7 +20117,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetObjectionsToInteraction(t.Context(), uuid.Nil(), "", GetObjectionsToInteractionParams{}); err == nil {
+			if _, err := c.GetObjectionsToInteraction(t.Context(), uuid.Nil(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -19970,6 +20130,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetUserModelPaths", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -19978,7 +20140,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetUserModelPaths(t.Context(), "", GetUserModelPathsParams{}); err == nil {
+			if _, err := c.GetUserModelPaths(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -19998,7 +20160,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetUserModelPaths(t.Context(), "", GetUserModelPathsParams{}); err == nil {
+			if _, err := c.GetUserModelPaths(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -20026,7 +20188,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetUserModelPaths(t.Context(), "", GetUserModelPathsParams{}); err == nil {
+			if _, err := c.GetUserModelPaths(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -20051,7 +20213,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetUserModelPaths(t.Context(), "", GetUserModelPathsParams{}); err == nil {
+			if _, err := c.GetUserModelPaths(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -20069,7 +20231,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetUserModelPaths(t.Context(), "", GetUserModelPathsParams{}); err != nil {
+				if _, err := c.GetUserModelPaths(t.Context(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -20089,7 +20251,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetUserModelPaths(t.Context(), "", GetUserModelPathsParams{}); err == nil {
+			if _, err := c.GetUserModelPaths(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -20114,7 +20276,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetUserModelPaths(t.Context(), "", GetUserModelPathsParams{}); err == nil {
+			if _, err := c.GetUserModelPaths(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -20134,7 +20296,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetUserModelPaths(t.Context(), "", GetUserModelPathsParams{}); err == nil {
+			if _, err := c.GetUserModelPaths(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -20151,7 +20313,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetUserModelPaths(t.Context(), "", GetUserModelPathsParams{}); err == nil {
+			if _, err := c.GetUserModelPaths(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -20164,7 +20326,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetUserModelPaths(t.Context(), "", GetUserModelPathsParams{}); err == nil {
+			if _, err := c.GetUserModelPaths(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -20179,7 +20341,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetUserModelPaths(t.Context(), "", GetUserModelPathsParams{}); err == nil {
+			if _, err := c.GetUserModelPaths(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -20196,6 +20358,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetNews", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -20204,7 +20368,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetNews(t.Context(), GetNewsParams{}); err == nil {
+			if _, err := c.GetNews(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -20224,7 +20388,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetNews(t.Context(), GetNewsParams{}); err == nil {
+			if _, err := c.GetNews(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -20252,7 +20416,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetNews(t.Context(), GetNewsParams{}); err == nil {
+			if _, err := c.GetNews(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -20277,7 +20441,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetNews(t.Context(), GetNewsParams{}); err == nil {
+			if _, err := c.GetNews(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -20295,7 +20459,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetNews(t.Context(), GetNewsParams{}); err != nil {
+				if _, err := c.GetNews(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -20315,7 +20479,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetNews(t.Context(), GetNewsParams{}); err == nil {
+			if _, err := c.GetNews(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -20340,7 +20504,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetNews(t.Context(), GetNewsParams{}); err == nil {
+			if _, err := c.GetNews(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -20353,6 +20517,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("TellMeLaterNews", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -20361,7 +20527,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TellMeLaterNews(t.Context(), TellMeLaterNewsParams{}); err == nil {
+			if _, err := c.TellMeLaterNews(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -20381,7 +20547,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TellMeLaterNews(t.Context(), TellMeLaterNewsParams{}); err == nil {
+			if _, err := c.TellMeLaterNews(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -20409,7 +20575,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TellMeLaterNews(t.Context(), TellMeLaterNewsParams{}); err == nil {
+			if _, err := c.TellMeLaterNews(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -20434,7 +20600,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TellMeLaterNews(t.Context(), TellMeLaterNewsParams{}); err == nil {
+			if _, err := c.TellMeLaterNews(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -20452,7 +20618,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.TellMeLaterNews(t.Context(), TellMeLaterNewsParams{}); err != nil {
+				if _, err := c.TellMeLaterNews(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -20472,7 +20638,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TellMeLaterNews(t.Context(), TellMeLaterNewsParams{}); err == nil {
+			if _, err := c.TellMeLaterNews(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -20497,7 +20663,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TellMeLaterNews(t.Context(), TellMeLaterNewsParams{}); err == nil {
+			if _, err := c.TellMeLaterNews(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -20510,6 +20676,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ReadNotifications", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -20518,7 +20686,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReadNotifications(t.Context(), ReadNotificationsParams{}, SeeNotifications{}); err == nil {
+			if _, err := c.ReadNotifications(t.Context(), SeeNotifications{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -20538,7 +20706,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReadNotifications(t.Context(), ReadNotificationsParams{}, SeeNotifications{}); err == nil {
+			if _, err := c.ReadNotifications(t.Context(), SeeNotifications{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -20566,7 +20734,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReadNotifications(t.Context(), ReadNotificationsParams{}, SeeNotifications{}); err == nil {
+			if _, err := c.ReadNotifications(t.Context(), SeeNotifications{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -20591,7 +20759,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReadNotifications(t.Context(), ReadNotificationsParams{}, SeeNotifications{}); err == nil {
+			if _, err := c.ReadNotifications(t.Context(), SeeNotifications{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -20609,7 +20777,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.ReadNotifications(t.Context(), ReadNotificationsParams{}, SeeNotifications{}); err != nil {
+				if _, err := c.ReadNotifications(t.Context(), SeeNotifications{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -20629,7 +20797,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReadNotifications(t.Context(), ReadNotificationsParams{}, SeeNotifications{}); err == nil {
+			if _, err := c.ReadNotifications(t.Context(), SeeNotifications{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -20654,7 +20822,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReadNotifications(t.Context(), ReadNotificationsParams{}, SeeNotifications{}); err == nil {
+			if _, err := c.ReadNotifications(t.Context(), SeeNotifications{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -20667,6 +20835,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("SeeNotifications", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -20675,7 +20845,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeeNotifications(t.Context(), SeeNotificationsParams{}, SeeNotifications{}); err == nil {
+			if _, err := c.SeeNotifications(t.Context(), SeeNotifications{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -20695,7 +20865,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeeNotifications(t.Context(), SeeNotificationsParams{}, SeeNotifications{}); err == nil {
+			if _, err := c.SeeNotifications(t.Context(), SeeNotifications{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -20723,7 +20893,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeeNotifications(t.Context(), SeeNotificationsParams{}, SeeNotifications{}); err == nil {
+			if _, err := c.SeeNotifications(t.Context(), SeeNotifications{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -20748,7 +20918,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeeNotifications(t.Context(), SeeNotificationsParams{}, SeeNotifications{}); err == nil {
+			if _, err := c.SeeNotifications(t.Context(), SeeNotifications{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -20766,7 +20936,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.SeeNotifications(t.Context(), SeeNotificationsParams{}, SeeNotifications{}); err != nil {
+				if _, err := c.SeeNotifications(t.Context(), SeeNotifications{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -20786,7 +20956,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeeNotifications(t.Context(), SeeNotificationsParams{}, SeeNotifications{}); err == nil {
+			if _, err := c.SeeNotifications(t.Context(), SeeNotifications{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -20811,7 +20981,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeeNotifications(t.Context(), SeeNotificationsParams{}, SeeNotifications{}); err == nil {
+			if _, err := c.SeeNotifications(t.Context(), SeeNotifications{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -20824,6 +20994,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ReadNotification", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -20832,7 +21004,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReadNotification(t.Context(), uuid.Nil(), ReadNotificationParams{}); err == nil {
+			if _, err := c.ReadNotification(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -20852,7 +21024,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReadNotification(t.Context(), uuid.Nil(), ReadNotificationParams{}); err == nil {
+			if _, err := c.ReadNotification(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -20880,7 +21052,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReadNotification(t.Context(), uuid.Nil(), ReadNotificationParams{}); err == nil {
+			if _, err := c.ReadNotification(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -20905,7 +21077,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReadNotification(t.Context(), uuid.Nil(), ReadNotificationParams{}); err == nil {
+			if _, err := c.ReadNotification(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -20923,7 +21095,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.ReadNotification(t.Context(), uuid.Nil(), ReadNotificationParams{}); err != nil {
+				if _, err := c.ReadNotification(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -20943,7 +21115,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReadNotification(t.Context(), uuid.Nil(), ReadNotificationParams{}); err == nil {
+			if _, err := c.ReadNotification(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -20968,7 +21140,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReadNotification(t.Context(), uuid.Nil(), ReadNotificationParams{}); err == nil {
+			if _, err := c.ReadNotification(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -20981,6 +21153,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("SeeNotification", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -20989,7 +21163,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeeNotification(t.Context(), uuid.Nil(), SeeNotificationParams{}); err == nil {
+			if _, err := c.SeeNotification(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -21009,7 +21183,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeeNotification(t.Context(), uuid.Nil(), SeeNotificationParams{}); err == nil {
+			if _, err := c.SeeNotification(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -21037,7 +21211,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeeNotification(t.Context(), uuid.Nil(), SeeNotificationParams{}); err == nil {
+			if _, err := c.SeeNotification(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -21062,7 +21236,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeeNotification(t.Context(), uuid.Nil(), SeeNotificationParams{}); err == nil {
+			if _, err := c.SeeNotification(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -21080,7 +21254,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.SeeNotification(t.Context(), uuid.Nil(), SeeNotificationParams{}); err != nil {
+				if _, err := c.SeeNotification(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -21100,7 +21274,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeeNotification(t.Context(), uuid.Nil(), SeeNotificationParams{}); err == nil {
+			if _, err := c.SeeNotification(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -21125,7 +21299,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SeeNotification(t.Context(), uuid.Nil(), SeeNotificationParams{}); err == nil {
+			if _, err := c.SeeNotification(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -21138,6 +21312,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetReady", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -21146,7 +21322,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetReady(t.Context(), GetReadyParams{}); err == nil {
+			if _, err := c.GetReady(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -21166,7 +21342,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetReady(t.Context(), GetReadyParams{}); err == nil {
+			if _, err := c.GetReady(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -21194,7 +21370,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetReady(t.Context(), GetReadyParams{}); err == nil {
+			if _, err := c.GetReady(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -21219,7 +21395,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetReady(t.Context(), GetReadyParams{}); err == nil {
+			if _, err := c.GetReady(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -21237,7 +21413,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetReady(t.Context(), GetReadyParams{}); err != nil {
+				if _, err := c.GetReady(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -21257,7 +21433,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetReady(t.Context(), GetReadyParams{}); err == nil {
+			if _, err := c.GetReady(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -21282,7 +21458,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetReady(t.Context(), GetReadyParams{}); err == nil {
+			if _, err := c.GetReady(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -21295,6 +21471,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ReorderTags", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -21303,7 +21481,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReorderTags(t.Context(), ReorderTagsParams{}, ReorderTags{}); err == nil {
+			if _, err := c.ReorderTags(t.Context(), ReorderTags{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -21323,7 +21501,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReorderTags(t.Context(), ReorderTagsParams{}, ReorderTags{}); err == nil {
+			if _, err := c.ReorderTags(t.Context(), ReorderTags{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -21351,7 +21529,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReorderTags(t.Context(), ReorderTagsParams{}, ReorderTags{}); err == nil {
+			if _, err := c.ReorderTags(t.Context(), ReorderTags{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -21376,7 +21554,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReorderTags(t.Context(), ReorderTagsParams{}, ReorderTags{}); err == nil {
+			if _, err := c.ReorderTags(t.Context(), ReorderTags{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -21394,7 +21572,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.ReorderTags(t.Context(), ReorderTagsParams{}, ReorderTags{}); err != nil {
+				if _, err := c.ReorderTags(t.Context(), ReorderTags{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -21414,7 +21592,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReorderTags(t.Context(), ReorderTagsParams{}, ReorderTags{}); err == nil {
+			if _, err := c.ReorderTags(t.Context(), ReorderTags{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -21439,7 +21617,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReorderTags(t.Context(), ReorderTagsParams{}, ReorderTags{}); err == nil {
+			if _, err := c.ReorderTags(t.Context(), ReorderTags{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -21459,7 +21637,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReorderTags(t.Context(), ReorderTagsParams{}, ReorderTags{}); err == nil {
+			if _, err := c.ReorderTags(t.Context(), ReorderTags{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -21476,7 +21654,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReorderTags(t.Context(), ReorderTagsParams{}, ReorderTags{}); err == nil {
+			if _, err := c.ReorderTags(t.Context(), ReorderTags{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -21489,7 +21667,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReorderTags(t.Context(), ReorderTagsParams{}, ReorderTags{}); err == nil {
+			if _, err := c.ReorderTags(t.Context(), ReorderTags{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -21504,7 +21682,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ReorderTags(t.Context(), ReorderTagsParams{}, ReorderTags{}); err == nil {
+			if _, err := c.ReorderTags(t.Context(), ReorderTags{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -21521,6 +21699,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetStatus", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -21529,7 +21709,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetStatus(t.Context(), GetStatusParams{}); err == nil {
+			if _, err := c.GetStatus(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -21549,7 +21729,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetStatus(t.Context(), GetStatusParams{}); err == nil {
+			if _, err := c.GetStatus(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -21577,7 +21757,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetStatus(t.Context(), GetStatusParams{}); err == nil {
+			if _, err := c.GetStatus(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -21602,7 +21782,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetStatus(t.Context(), GetStatusParams{}); err == nil {
+			if _, err := c.GetStatus(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -21620,7 +21800,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetStatus(t.Context(), GetStatusParams{}); err != nil {
+				if _, err := c.GetStatus(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -21640,7 +21820,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetStatus(t.Context(), GetStatusParams{}); err == nil {
+			if _, err := c.GetStatus(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -21665,7 +21845,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetStatus(t.Context(), GetStatusParams{}); err == nil {
+			if _, err := c.GetStatus(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -21678,6 +21858,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetTag", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -21686,7 +21868,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTag(t.Context(), uuid.Nil(), GetTagParams{}); err == nil {
+			if _, err := c.GetTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -21706,7 +21888,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTag(t.Context(), uuid.Nil(), GetTagParams{}); err == nil {
+			if _, err := c.GetTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -21734,7 +21916,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTag(t.Context(), uuid.Nil(), GetTagParams{}); err == nil {
+			if _, err := c.GetTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -21759,7 +21941,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTag(t.Context(), uuid.Nil(), GetTagParams{}); err == nil {
+			if _, err := c.GetTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -21777,7 +21959,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetTag(t.Context(), uuid.Nil(), GetTagParams{}); err != nil {
+				if _, err := c.GetTag(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -21797,7 +21979,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTag(t.Context(), uuid.Nil(), GetTagParams{}); err == nil {
+			if _, err := c.GetTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -21822,7 +22004,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTag(t.Context(), uuid.Nil(), GetTagParams{}); err == nil {
+			if _, err := c.GetTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -21842,7 +22024,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTag(t.Context(), uuid.Nil(), GetTagParams{}); err == nil {
+			if _, err := c.GetTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -21859,7 +22041,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTag(t.Context(), uuid.Nil(), GetTagParams{}); err == nil {
+			if _, err := c.GetTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -21872,7 +22054,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTag(t.Context(), uuid.Nil(), GetTagParams{}); err == nil {
+			if _, err := c.GetTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -21887,7 +22069,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTag(t.Context(), uuid.Nil(), GetTagParams{}); err == nil {
+			if _, err := c.GetTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -21911,7 +22093,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTag(t.Context(), uuid.Nil(), GetTagParams{}); err == nil {
+			if _, err := c.GetTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -21928,7 +22110,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTag(t.Context(), uuid.Nil(), GetTagParams{}); err == nil {
+			if _, err := c.GetTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -21941,7 +22123,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTag(t.Context(), uuid.Nil(), GetTagParams{}); err == nil {
+			if _, err := c.GetTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -21956,7 +22138,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetTag(t.Context(), uuid.Nil(), GetTagParams{}); err == nil {
+			if _, err := c.GetTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -21973,6 +22155,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UpdateTag", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -21981,7 +22165,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UpdateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -22001,7 +22185,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UpdateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -22029,7 +22213,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UpdateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -22054,7 +22238,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UpdateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -22072,7 +22256,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UpdateTagParams{}, UserDataProfile{}); err != nil {
+				if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UserDataProfile{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -22092,7 +22276,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UpdateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -22117,7 +22301,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UpdateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -22137,7 +22321,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UpdateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -22154,7 +22338,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UpdateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -22167,7 +22351,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UpdateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -22182,7 +22366,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UpdateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -22206,7 +22390,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UpdateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -22223,7 +22407,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UpdateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -22236,7 +22420,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UpdateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -22251,7 +22435,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UpdateTagParams{}, UserDataProfile{}); err == nil {
+			if _, err := c.UpdateTag(t.Context(), uuid.Nil(), UserDataProfile{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -22268,6 +22452,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("DeleteTag", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -22276,7 +22462,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTag(t.Context(), uuid.Nil(), DeleteTagParams{}); err == nil {
+			if _, err := c.DeleteTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -22296,7 +22482,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTag(t.Context(), uuid.Nil(), DeleteTagParams{}); err == nil {
+			if _, err := c.DeleteTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -22324,7 +22510,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTag(t.Context(), uuid.Nil(), DeleteTagParams{}); err == nil {
+			if _, err := c.DeleteTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -22349,7 +22535,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTag(t.Context(), uuid.Nil(), DeleteTagParams{}); err == nil {
+			if _, err := c.DeleteTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -22367,7 +22553,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.DeleteTag(t.Context(), uuid.Nil(), DeleteTagParams{}); err != nil {
+				if _, err := c.DeleteTag(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -22387,7 +22573,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTag(t.Context(), uuid.Nil(), DeleteTagParams{}); err == nil {
+			if _, err := c.DeleteTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -22412,7 +22598,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTag(t.Context(), uuid.Nil(), DeleteTagParams{}); err == nil {
+			if _, err := c.DeleteTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -22432,7 +22618,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTag(t.Context(), uuid.Nil(), DeleteTagParams{}); err == nil {
+			if _, err := c.DeleteTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -22449,7 +22635,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTag(t.Context(), uuid.Nil(), DeleteTagParams{}); err == nil {
+			if _, err := c.DeleteTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -22462,7 +22648,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTag(t.Context(), uuid.Nil(), DeleteTagParams{}); err == nil {
+			if _, err := c.DeleteTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -22477,7 +22663,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTag(t.Context(), uuid.Nil(), DeleteTagParams{}); err == nil {
+			if _, err := c.DeleteTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -22501,7 +22687,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTag(t.Context(), uuid.Nil(), DeleteTagParams{}); err == nil {
+			if _, err := c.DeleteTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -22518,7 +22704,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTag(t.Context(), uuid.Nil(), DeleteTagParams{}); err == nil {
+			if _, err := c.DeleteTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -22531,7 +22717,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTag(t.Context(), uuid.Nil(), DeleteTagParams{}); err == nil {
+			if _, err := c.DeleteTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -22546,7 +22732,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteTag(t.Context(), uuid.Nil(), DeleteTagParams{}); err == nil {
+			if _, err := c.DeleteTag(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -22563,6 +22749,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetChallengeTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -22571,7 +22759,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), GetChallengeTasksParams{}); err == nil {
+			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -22591,7 +22779,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), GetChallengeTasksParams{}); err == nil {
+			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -22619,7 +22807,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), GetChallengeTasksParams{}); err == nil {
+			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -22644,7 +22832,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), GetChallengeTasksParams{}); err == nil {
+			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -22662,7 +22850,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), GetChallengeTasksParams{}); err != nil {
+				if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), nil); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -22682,7 +22870,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), GetChallengeTasksParams{}); err == nil {
+			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -22707,7 +22895,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), GetChallengeTasksParams{}); err == nil {
+			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -22727,7 +22915,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), GetChallengeTasksParams{}); err == nil {
+			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -22744,7 +22932,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), GetChallengeTasksParams{}); err == nil {
+			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -22757,7 +22945,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), GetChallengeTasksParams{}); err == nil {
+			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -22772,7 +22960,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), GetChallengeTasksParams{}); err == nil {
+			if _, err := c.GetChallengeTasks(t.Context(), uuid.Nil(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -22789,6 +22977,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("CreateChallengeTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -22797,7 +22987,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -22817,7 +23007,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -22845,7 +23035,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -22870,7 +23060,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -22888,7 +23078,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err != nil {
+				if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -22908,7 +23098,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -22933,7 +23123,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -22953,7 +23143,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -22970,7 +23160,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -22983,7 +23173,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -22998,7 +23188,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -23022,7 +23212,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -23039,7 +23229,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -23052,7 +23242,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -23067,7 +23257,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -23091,7 +23281,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -23108,7 +23298,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -23121,7 +23311,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -23136,7 +23326,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasksParams{}, CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -23153,6 +23343,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ClearCompletedTodos", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -23161,7 +23353,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearCompletedTodos(t.Context(), ClearCompletedTodosParams{}); err == nil {
+			if _, err := c.ClearCompletedTodos(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -23181,7 +23373,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearCompletedTodos(t.Context(), ClearCompletedTodosParams{}); err == nil {
+			if _, err := c.ClearCompletedTodos(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -23209,7 +23401,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearCompletedTodos(t.Context(), ClearCompletedTodosParams{}); err == nil {
+			if _, err := c.ClearCompletedTodos(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -23234,7 +23426,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearCompletedTodos(t.Context(), ClearCompletedTodosParams{}); err == nil {
+			if _, err := c.ClearCompletedTodos(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -23252,7 +23444,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.ClearCompletedTodos(t.Context(), ClearCompletedTodosParams{}); err != nil {
+				if _, err := c.ClearCompletedTodos(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -23272,7 +23464,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearCompletedTodos(t.Context(), ClearCompletedTodosParams{}); err == nil {
+			if _, err := c.ClearCompletedTodos(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -23297,7 +23489,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearCompletedTodos(t.Context(), ClearCompletedTodosParams{}); err == nil {
+			if _, err := c.ClearCompletedTodos(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -23310,6 +23502,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("GetGroupTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -23318,7 +23512,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupTasks(t.Context(), uuid.Nil(), GetGroupTasksParams{}); err == nil {
+			if _, err := c.GetGroupTasks(t.Context(), uuid.Nil(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -23338,7 +23532,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupTasks(t.Context(), uuid.Nil(), GetGroupTasksParams{}); err == nil {
+			if _, err := c.GetGroupTasks(t.Context(), uuid.Nil(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -23366,7 +23560,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupTasks(t.Context(), uuid.Nil(), GetGroupTasksParams{}); err == nil {
+			if _, err := c.GetGroupTasks(t.Context(), uuid.Nil(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -23391,7 +23585,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupTasks(t.Context(), uuid.Nil(), GetGroupTasksParams{}); err == nil {
+			if _, err := c.GetGroupTasks(t.Context(), uuid.Nil(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -23409,7 +23603,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.GetGroupTasks(t.Context(), uuid.Nil(), GetGroupTasksParams{}); err != nil {
+				if _, err := c.GetGroupTasks(t.Context(), uuid.Nil(), nil); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -23429,7 +23623,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupTasks(t.Context(), uuid.Nil(), GetGroupTasksParams{}); err == nil {
+			if _, err := c.GetGroupTasks(t.Context(), uuid.Nil(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -23454,7 +23648,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.GetGroupTasks(t.Context(), uuid.Nil(), GetGroupTasksParams{}); err == nil {
+			if _, err := c.GetGroupTasks(t.Context(), uuid.Nil(), nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -23467,6 +23661,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("CreateGroupTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -23475,7 +23671,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroupTasks(t.Context(), uuid.Nil(), CreateGroupTasksParams{}); err == nil {
+			if _, err := c.CreateGroupTasks(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -23495,7 +23691,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroupTasks(t.Context(), uuid.Nil(), CreateGroupTasksParams{}); err == nil {
+			if _, err := c.CreateGroupTasks(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -23523,7 +23719,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroupTasks(t.Context(), uuid.Nil(), CreateGroupTasksParams{}); err == nil {
+			if _, err := c.CreateGroupTasks(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -23548,7 +23744,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroupTasks(t.Context(), uuid.Nil(), CreateGroupTasksParams{}); err == nil {
+			if _, err := c.CreateGroupTasks(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -23566,7 +23762,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.CreateGroupTasks(t.Context(), uuid.Nil(), CreateGroupTasksParams{}); err != nil {
+				if _, err := c.CreateGroupTasks(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -23586,7 +23782,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroupTasks(t.Context(), uuid.Nil(), CreateGroupTasksParams{}); err == nil {
+			if _, err := c.CreateGroupTasks(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -23611,7 +23807,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroupTasks(t.Context(), uuid.Nil(), CreateGroupTasksParams{}); err == nil {
+			if _, err := c.CreateGroupTasks(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -23623,6 +23819,8 @@ func TestClient_Error(t *testing.T) {
 
 	t.Run("UnlinkAllTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -23849,6 +24047,8 @@ func TestClient_Error(t *testing.T) {
 
 	t.Run("UnlinkOneTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -24145,6 +24345,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("AssignTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -24153,7 +24355,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AssignTask(t.Context(), uuid.Nil(), AssignTaskParams{}, AssignTask{}); err == nil {
+			if _, err := c.AssignTask(t.Context(), uuid.Nil(), AssignTask{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -24173,7 +24375,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AssignTask(t.Context(), uuid.Nil(), AssignTaskParams{}, AssignTask{}); err == nil {
+			if _, err := c.AssignTask(t.Context(), uuid.Nil(), AssignTask{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -24201,7 +24403,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AssignTask(t.Context(), uuid.Nil(), AssignTaskParams{}, AssignTask{}); err == nil {
+			if _, err := c.AssignTask(t.Context(), uuid.Nil(), AssignTask{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -24226,7 +24428,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AssignTask(t.Context(), uuid.Nil(), AssignTaskParams{}, AssignTask{}); err == nil {
+			if _, err := c.AssignTask(t.Context(), uuid.Nil(), AssignTask{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -24244,7 +24446,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.AssignTask(t.Context(), uuid.Nil(), AssignTaskParams{}, AssignTask{}); err != nil {
+				if _, err := c.AssignTask(t.Context(), uuid.Nil(), AssignTask{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -24264,7 +24466,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AssignTask(t.Context(), uuid.Nil(), AssignTaskParams{}, AssignTask{}); err == nil {
+			if _, err := c.AssignTask(t.Context(), uuid.Nil(), AssignTask{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -24289,7 +24491,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AssignTask(t.Context(), uuid.Nil(), AssignTaskParams{}, AssignTask{}); err == nil {
+			if _, err := c.AssignTask(t.Context(), uuid.Nil(), AssignTask{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -24302,6 +24504,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("AddChecklistItem", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -24310,7 +24514,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -24330,7 +24534,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -24358,7 +24562,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -24383,7 +24587,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -24401,7 +24605,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItemParams{}, AddChecklistItem{}); err != nil {
+				if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItem{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -24421,7 +24625,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -24446,7 +24650,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -24466,7 +24670,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -24483,7 +24687,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -24496,7 +24700,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -24511,7 +24715,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.AddChecklistItem(t.Context(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -24528,6 +24732,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UpdateChecklistItem", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -24536,7 +24742,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), UpdateChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -24556,7 +24762,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), UpdateChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -24584,7 +24790,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), UpdateChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -24609,7 +24815,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), UpdateChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -24627,7 +24833,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), UpdateChecklistItemParams{}, AddChecklistItem{}); err != nil {
+				if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), AddChecklistItem{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -24647,7 +24853,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), UpdateChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -24672,7 +24878,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), UpdateChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -24692,7 +24898,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), UpdateChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -24709,7 +24915,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), UpdateChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -24722,7 +24928,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), UpdateChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -24737,7 +24943,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), UpdateChecklistItemParams{}, AddChecklistItem{}); err == nil {
+			if _, err := c.UpdateChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), AddChecklistItem{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -24754,6 +24960,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("RemoveChecklistItem", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -24762,7 +24970,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), RemoveChecklistItemParams{}); err == nil {
+			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -24782,7 +24990,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), RemoveChecklistItemParams{}); err == nil {
+			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -24810,7 +25018,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), RemoveChecklistItemParams{}); err == nil {
+			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -24835,7 +25043,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), RemoveChecklistItemParams{}); err == nil {
+			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -24853,7 +25061,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), RemoveChecklistItemParams{}); err != nil {
+				if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -24873,7 +25081,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), RemoveChecklistItemParams{}); err == nil {
+			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -24898,7 +25106,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), RemoveChecklistItemParams{}); err == nil {
+			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -24918,7 +25126,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), RemoveChecklistItemParams{}); err == nil {
+			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -24935,7 +25143,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), RemoveChecklistItemParams{}); err == nil {
+			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -24948,7 +25156,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), RemoveChecklistItemParams{}); err == nil {
+			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -24963,7 +25171,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), RemoveChecklistItemParams{}); err == nil {
+			if _, err := c.RemoveChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -24980,6 +25188,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ScoreChecklistItem", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -24988,7 +25198,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), ScoreChecklistItemParams{}); err == nil {
+			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -25008,7 +25218,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), ScoreChecklistItemParams{}); err == nil {
+			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -25036,7 +25246,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), ScoreChecklistItemParams{}); err == nil {
+			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -25061,7 +25271,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), ScoreChecklistItemParams{}); err == nil {
+			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -25079,7 +25289,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), ScoreChecklistItemParams{}); err != nil {
+				if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -25099,7 +25309,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), ScoreChecklistItemParams{}); err == nil {
+			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -25124,7 +25334,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), ScoreChecklistItemParams{}); err == nil {
+			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -25144,7 +25354,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), ScoreChecklistItemParams{}); err == nil {
+			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -25161,7 +25371,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), ScoreChecklistItemParams{}); err == nil {
+			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -25174,7 +25384,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), ScoreChecklistItemParams{}); err == nil {
+			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -25189,7 +25399,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil(), ScoreChecklistItemParams{}); err == nil {
+			if _, err := c.ScoreChecklistItem(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -25206,6 +25416,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("MoveTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -25214,7 +25426,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0, MoveTaskParams{}); err == nil {
+			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -25234,7 +25446,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0, MoveTaskParams{}); err == nil {
+			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -25262,7 +25474,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0, MoveTaskParams{}); err == nil {
+			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -25287,7 +25499,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0, MoveTaskParams{}); err == nil {
+			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -25305,7 +25517,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0, MoveTaskParams{}); err != nil {
+				if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -25325,7 +25537,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0, MoveTaskParams{}); err == nil {
+			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -25350,7 +25562,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0, MoveTaskParams{}); err == nil {
+			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -25370,7 +25582,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0, MoveTaskParams{}); err == nil {
+			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -25387,7 +25599,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0, MoveTaskParams{}); err == nil {
+			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -25400,7 +25612,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0, MoveTaskParams{}); err == nil {
+			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -25415,7 +25627,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0, MoveTaskParams{}); err == nil {
+			if _, err := c.MoveTask(t.Context(), uuid.Nil(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -25432,6 +25644,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("TaskNeedsWork", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -25440,7 +25654,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TaskNeedsWork(t.Context(), uuid.Nil(), uuid.Nil(), TaskNeedsWorkParams{}); err == nil {
+			if _, err := c.TaskNeedsWork(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -25460,7 +25674,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TaskNeedsWork(t.Context(), uuid.Nil(), uuid.Nil(), TaskNeedsWorkParams{}); err == nil {
+			if _, err := c.TaskNeedsWork(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -25488,7 +25702,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TaskNeedsWork(t.Context(), uuid.Nil(), uuid.Nil(), TaskNeedsWorkParams{}); err == nil {
+			if _, err := c.TaskNeedsWork(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -25513,7 +25727,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TaskNeedsWork(t.Context(), uuid.Nil(), uuid.Nil(), TaskNeedsWorkParams{}); err == nil {
+			if _, err := c.TaskNeedsWork(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -25531,7 +25745,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.TaskNeedsWork(t.Context(), uuid.Nil(), uuid.Nil(), TaskNeedsWorkParams{}); err != nil {
+				if _, err := c.TaskNeedsWork(t.Context(), uuid.Nil(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -25551,7 +25765,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TaskNeedsWork(t.Context(), uuid.Nil(), uuid.Nil(), TaskNeedsWorkParams{}); err == nil {
+			if _, err := c.TaskNeedsWork(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -25576,7 +25790,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TaskNeedsWork(t.Context(), uuid.Nil(), uuid.Nil(), TaskNeedsWorkParams{}); err == nil {
+			if _, err := c.TaskNeedsWork(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -25589,6 +25803,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UnassignTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -25597,7 +25813,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UnassignTask(t.Context(), uuid.Nil(), uuid.Nil(), UnassignTaskParams{}); err == nil {
+			if _, err := c.UnassignTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -25617,7 +25833,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UnassignTask(t.Context(), uuid.Nil(), uuid.Nil(), UnassignTaskParams{}); err == nil {
+			if _, err := c.UnassignTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -25645,7 +25861,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UnassignTask(t.Context(), uuid.Nil(), uuid.Nil(), UnassignTaskParams{}); err == nil {
+			if _, err := c.UnassignTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -25670,7 +25886,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UnassignTask(t.Context(), uuid.Nil(), uuid.Nil(), UnassignTaskParams{}); err == nil {
+			if _, err := c.UnassignTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -25688,7 +25904,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UnassignTask(t.Context(), uuid.Nil(), uuid.Nil(), UnassignTaskParams{}); err != nil {
+				if _, err := c.UnassignTask(t.Context(), uuid.Nil(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -25708,7 +25924,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UnassignTask(t.Context(), uuid.Nil(), uuid.Nil(), UnassignTaskParams{}); err == nil {
+			if _, err := c.UnassignTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -25733,7 +25949,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UnassignTask(t.Context(), uuid.Nil(), uuid.Nil(), UnassignTaskParams{}); err == nil {
+			if _, err := c.UnassignTask(t.Context(), uuid.Nil(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -25745,6 +25961,8 @@ func TestClient_Error(t *testing.T) {
 
 	t.Run("UserAllocate", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -25972,6 +26190,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserAllocateBulk", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -25980,7 +26200,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulkParams{}, UserAllocateBulk{}); err == nil {
+			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulk{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -26000,7 +26220,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulkParams{}, UserAllocateBulk{}); err == nil {
+			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulk{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -26028,7 +26248,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulkParams{}, UserAllocateBulk{}); err == nil {
+			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulk{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -26053,7 +26273,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulkParams{}, UserAllocateBulk{}); err == nil {
+			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulk{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26071,7 +26291,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulkParams{}, UserAllocateBulk{}); err != nil {
+				if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulk{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -26091,7 +26311,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulkParams{}, UserAllocateBulk{}); err == nil {
+			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulk{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26116,7 +26336,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulkParams{}, UserAllocateBulk{}); err == nil {
+			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulk{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -26136,7 +26356,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulkParams{}, UserAllocateBulk{}); err == nil {
+			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulk{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -26153,7 +26373,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulkParams{}, UserAllocateBulk{}); err == nil {
+			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulk{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26166,7 +26386,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulkParams{}, UserAllocateBulk{}); err == nil {
+			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulk{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -26181,7 +26401,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulkParams{}, UserAllocateBulk{}); err == nil {
+			if _, err := c.UserAllocateBulk(t.Context(), UserAllocateBulk{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -26198,6 +26418,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserAllocateNow", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -26206,7 +26428,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserAllocateNow(t.Context(), UserAllocateNowParams{}); err == nil {
+			if _, err := c.UserAllocateNow(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -26226,7 +26448,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserAllocateNow(t.Context(), UserAllocateNowParams{}); err == nil {
+			if _, err := c.UserAllocateNow(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -26254,7 +26476,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserAllocateNow(t.Context(), UserAllocateNowParams{}); err == nil {
+			if _, err := c.UserAllocateNow(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -26279,7 +26501,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserAllocateNow(t.Context(), UserAllocateNowParams{}); err == nil {
+			if _, err := c.UserAllocateNow(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26297,7 +26519,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserAllocateNow(t.Context(), UserAllocateNowParams{}); err != nil {
+				if _, err := c.UserAllocateNow(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -26317,7 +26539,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserAllocateNow(t.Context(), UserAllocateNowParams{}); err == nil {
+			if _, err := c.UserAllocateNow(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26342,7 +26564,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserAllocateNow(t.Context(), UserAllocateNowParams{}); err == nil {
+			if _, err := c.UserAllocateNow(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -26355,6 +26577,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserGetAnonymized", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -26363,7 +26587,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetAnonymized(t.Context(), UserGetAnonymizedParams{}); err == nil {
+			if _, err := c.UserGetAnonymized(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -26383,7 +26607,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetAnonymized(t.Context(), UserGetAnonymizedParams{}); err == nil {
+			if _, err := c.UserGetAnonymized(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -26411,7 +26635,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetAnonymized(t.Context(), UserGetAnonymizedParams{}); err == nil {
+			if _, err := c.UserGetAnonymized(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -26436,7 +26660,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetAnonymized(t.Context(), UserGetAnonymizedParams{}); err == nil {
+			if _, err := c.UserGetAnonymized(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26454,7 +26678,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserGetAnonymized(t.Context(), UserGetAnonymizedParams{}); err != nil {
+				if _, err := c.UserGetAnonymized(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -26474,7 +26698,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetAnonymized(t.Context(), UserGetAnonymizedParams{}); err == nil {
+			if _, err := c.UserGetAnonymized(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26499,7 +26723,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetAnonymized(t.Context(), UserGetAnonymizedParams{}); err == nil {
+			if _, err := c.UserGetAnonymized(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -26512,6 +26736,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserLoginLocal", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -26520,7 +26746,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserLoginLocal(t.Context(), UserLoginLocalParams{}, Credentials{}); err == nil {
+			if _, err := c.UserLoginLocal(t.Context(), Credentials{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -26540,7 +26766,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserLoginLocal(t.Context(), UserLoginLocalParams{}, Credentials{}); err == nil {
+			if _, err := c.UserLoginLocal(t.Context(), Credentials{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -26568,7 +26794,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserLoginLocal(t.Context(), UserLoginLocalParams{}, Credentials{}); err == nil {
+			if _, err := c.UserLoginLocal(t.Context(), Credentials{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -26593,7 +26819,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserLoginLocal(t.Context(), UserLoginLocalParams{}, Credentials{}); err == nil {
+			if _, err := c.UserLoginLocal(t.Context(), Credentials{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26611,7 +26837,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserLoginLocal(t.Context(), UserLoginLocalParams{}, Credentials{}); err != nil {
+				if _, err := c.UserLoginLocal(t.Context(), Credentials{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -26631,7 +26857,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserLoginLocal(t.Context(), UserLoginLocalParams{}, Credentials{}); err == nil {
+			if _, err := c.UserLoginLocal(t.Context(), Credentials{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26656,7 +26882,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserLoginLocal(t.Context(), UserLoginLocalParams{}, Credentials{}); err == nil {
+			if _, err := c.UserLoginLocal(t.Context(), Credentials{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -26669,6 +26895,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserRegisterLocal", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -26677,7 +26905,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRegisterLocal(t.Context(), UserRegisterLocalParams{}, UserRegisterLocal{}); err == nil {
+			if _, err := c.UserRegisterLocal(t.Context(), UserRegisterLocal{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -26697,7 +26925,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRegisterLocal(t.Context(), UserRegisterLocalParams{}, UserRegisterLocal{}); err == nil {
+			if _, err := c.UserRegisterLocal(t.Context(), UserRegisterLocal{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -26725,7 +26953,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRegisterLocal(t.Context(), UserRegisterLocalParams{}, UserRegisterLocal{}); err == nil {
+			if _, err := c.UserRegisterLocal(t.Context(), UserRegisterLocal{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -26750,7 +26978,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRegisterLocal(t.Context(), UserRegisterLocalParams{}, UserRegisterLocal{}); err == nil {
+			if _, err := c.UserRegisterLocal(t.Context(), UserRegisterLocal{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26768,7 +26996,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserRegisterLocal(t.Context(), UserRegisterLocalParams{}, UserRegisterLocal{}); err != nil {
+				if _, err := c.UserRegisterLocal(t.Context(), UserRegisterLocal{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -26788,7 +27016,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRegisterLocal(t.Context(), UserRegisterLocalParams{}, UserRegisterLocal{}); err == nil {
+			if _, err := c.UserRegisterLocal(t.Context(), UserRegisterLocal{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26813,7 +27041,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRegisterLocal(t.Context(), UserRegisterLocalParams{}, UserRegisterLocal{}); err == nil {
+			if _, err := c.UserRegisterLocal(t.Context(), UserRegisterLocal{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -26826,6 +27054,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ResetPasswordSetNewOne", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -26834,7 +27064,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ResetPasswordSetNewOne(t.Context(), ResetPasswordSetNewOneParams{}, ResetPasswordSetNewOne{}); err == nil {
+			if _, err := c.ResetPasswordSetNewOne(t.Context(), ResetPasswordSetNewOne{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -26854,7 +27084,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ResetPasswordSetNewOne(t.Context(), ResetPasswordSetNewOneParams{}, ResetPasswordSetNewOne{}); err == nil {
+			if _, err := c.ResetPasswordSetNewOne(t.Context(), ResetPasswordSetNewOne{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -26882,7 +27112,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ResetPasswordSetNewOne(t.Context(), ResetPasswordSetNewOneParams{}, ResetPasswordSetNewOne{}); err == nil {
+			if _, err := c.ResetPasswordSetNewOne(t.Context(), ResetPasswordSetNewOne{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -26907,7 +27137,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ResetPasswordSetNewOne(t.Context(), ResetPasswordSetNewOneParams{}, ResetPasswordSetNewOne{}); err == nil {
+			if _, err := c.ResetPasswordSetNewOne(t.Context(), ResetPasswordSetNewOne{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26925,7 +27155,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.ResetPasswordSetNewOne(t.Context(), ResetPasswordSetNewOneParams{}, ResetPasswordSetNewOne{}); err != nil {
+				if _, err := c.ResetPasswordSetNewOne(t.Context(), ResetPasswordSetNewOne{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -26945,7 +27175,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ResetPasswordSetNewOne(t.Context(), ResetPasswordSetNewOneParams{}, ResetPasswordSetNewOne{}); err == nil {
+			if _, err := c.ResetPasswordSetNewOne(t.Context(), ResetPasswordSetNewOne{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26970,7 +27200,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ResetPasswordSetNewOne(t.Context(), ResetPasswordSetNewOneParams{}, ResetPasswordSetNewOne{}); err == nil {
+			if _, err := c.ResetPasswordSetNewOne(t.Context(), ResetPasswordSetNewOne{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -26983,6 +27213,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserDeleteSocial", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -26991,7 +27223,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDeleteSocial(t.Context(), "", UserDeleteSocialParams{}); err == nil {
+			if _, err := c.UserDeleteSocial(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -27011,7 +27243,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDeleteSocial(t.Context(), "", UserDeleteSocialParams{}); err == nil {
+			if _, err := c.UserDeleteSocial(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -27039,7 +27271,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDeleteSocial(t.Context(), "", UserDeleteSocialParams{}); err == nil {
+			if _, err := c.UserDeleteSocial(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -27064,7 +27296,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDeleteSocial(t.Context(), "", UserDeleteSocialParams{}); err == nil {
+			if _, err := c.UserDeleteSocial(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -27082,7 +27314,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserDeleteSocial(t.Context(), "", UserDeleteSocialParams{}); err != nil {
+				if _, err := c.UserDeleteSocial(t.Context(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -27102,7 +27334,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDeleteSocial(t.Context(), "", UserDeleteSocialParams{}); err == nil {
+			if _, err := c.UserDeleteSocial(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -27127,7 +27359,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDeleteSocial(t.Context(), "", UserDeleteSocialParams{}); err == nil {
+			if _, err := c.UserDeleteSocial(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -27140,6 +27372,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UpdateEmail", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -27148,7 +27382,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateEmail(t.Context(), UpdateEmailParams{}, UpdateEmail{}); err == nil {
+			if _, err := c.UpdateEmail(t.Context(), UpdateEmail{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -27168,7 +27402,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateEmail(t.Context(), UpdateEmailParams{}, UpdateEmail{}); err == nil {
+			if _, err := c.UpdateEmail(t.Context(), UpdateEmail{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -27196,7 +27430,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateEmail(t.Context(), UpdateEmailParams{}, UpdateEmail{}); err == nil {
+			if _, err := c.UpdateEmail(t.Context(), UpdateEmail{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -27221,7 +27455,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateEmail(t.Context(), UpdateEmailParams{}, UpdateEmail{}); err == nil {
+			if _, err := c.UpdateEmail(t.Context(), UpdateEmail{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -27239,7 +27473,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UpdateEmail(t.Context(), UpdateEmailParams{}, UpdateEmail{}); err != nil {
+				if _, err := c.UpdateEmail(t.Context(), UpdateEmail{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -27259,7 +27493,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateEmail(t.Context(), UpdateEmailParams{}, UpdateEmail{}); err == nil {
+			if _, err := c.UpdateEmail(t.Context(), UpdateEmail{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -27284,7 +27518,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateEmail(t.Context(), UpdateEmailParams{}, UpdateEmail{}); err == nil {
+			if _, err := c.UpdateEmail(t.Context(), UpdateEmail{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -27297,6 +27531,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UpdatePassword", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -27305,7 +27541,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdatePassword(t.Context(), UpdatePasswordParams{}, UpdatePassword{}); err == nil {
+			if _, err := c.UpdatePassword(t.Context(), UpdatePassword{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -27325,7 +27561,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdatePassword(t.Context(), UpdatePasswordParams{}, UpdatePassword{}); err == nil {
+			if _, err := c.UpdatePassword(t.Context(), UpdatePassword{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -27353,7 +27589,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdatePassword(t.Context(), UpdatePasswordParams{}, UpdatePassword{}); err == nil {
+			if _, err := c.UpdatePassword(t.Context(), UpdatePassword{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -27378,7 +27614,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdatePassword(t.Context(), UpdatePasswordParams{}, UpdatePassword{}); err == nil {
+			if _, err := c.UpdatePassword(t.Context(), UpdatePassword{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -27396,7 +27632,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UpdatePassword(t.Context(), UpdatePasswordParams{}, UpdatePassword{}); err != nil {
+				if _, err := c.UpdatePassword(t.Context(), UpdatePassword{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -27416,7 +27652,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdatePassword(t.Context(), UpdatePasswordParams{}, UpdatePassword{}); err == nil {
+			if _, err := c.UpdatePassword(t.Context(), UpdatePassword{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -27441,7 +27677,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdatePassword(t.Context(), UpdatePasswordParams{}, UpdatePassword{}); err == nil {
+			if _, err := c.UpdatePassword(t.Context(), UpdatePassword{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -27454,6 +27690,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UpdateUsername", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -27462,7 +27700,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateUsername(t.Context(), UpdateUsernameParams{}, Credentials{}); err == nil {
+			if _, err := c.UpdateUsername(t.Context(), Credentials{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -27482,7 +27720,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateUsername(t.Context(), UpdateUsernameParams{}, Credentials{}); err == nil {
+			if _, err := c.UpdateUsername(t.Context(), Credentials{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -27510,7 +27748,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateUsername(t.Context(), UpdateUsernameParams{}, Credentials{}); err == nil {
+			if _, err := c.UpdateUsername(t.Context(), Credentials{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -27535,7 +27773,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateUsername(t.Context(), UpdateUsernameParams{}, Credentials{}); err == nil {
+			if _, err := c.UpdateUsername(t.Context(), Credentials{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -27553,7 +27791,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UpdateUsername(t.Context(), UpdateUsernameParams{}, Credentials{}); err != nil {
+				if _, err := c.UpdateUsername(t.Context(), Credentials{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -27573,7 +27811,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateUsername(t.Context(), UpdateUsernameParams{}, Credentials{}); err == nil {
+			if _, err := c.UpdateUsername(t.Context(), Credentials{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -27598,7 +27836,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateUsername(t.Context(), UpdateUsernameParams{}, Credentials{}); err == nil {
+			if _, err := c.UpdateUsername(t.Context(), Credentials{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -27611,6 +27849,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("BlockUser", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -27619,7 +27859,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BlockUser(t.Context(), uuid.Nil(), BlockUserParams{}); err == nil {
+			if _, err := c.BlockUser(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -27639,7 +27879,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BlockUser(t.Context(), uuid.Nil(), BlockUserParams{}); err == nil {
+			if _, err := c.BlockUser(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -27667,7 +27907,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BlockUser(t.Context(), uuid.Nil(), BlockUserParams{}); err == nil {
+			if _, err := c.BlockUser(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -27692,7 +27932,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BlockUser(t.Context(), uuid.Nil(), BlockUserParams{}); err == nil {
+			if _, err := c.BlockUser(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -27710,7 +27950,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.BlockUser(t.Context(), uuid.Nil(), BlockUserParams{}); err != nil {
+				if _, err := c.BlockUser(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -27730,7 +27970,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BlockUser(t.Context(), uuid.Nil(), BlockUserParams{}); err == nil {
+			if _, err := c.BlockUser(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -27755,7 +27995,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BlockUser(t.Context(), uuid.Nil(), BlockUserParams{}); err == nil {
+			if _, err := c.BlockUser(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -27775,7 +28015,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BlockUser(t.Context(), uuid.Nil(), BlockUserParams{}); err == nil {
+			if _, err := c.BlockUser(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -27792,7 +28032,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BlockUser(t.Context(), uuid.Nil(), BlockUserParams{}); err == nil {
+			if _, err := c.BlockUser(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -27805,7 +28045,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BlockUser(t.Context(), uuid.Nil(), BlockUserParams{}); err == nil {
+			if _, err := c.BlockUser(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -27820,7 +28060,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.BlockUser(t.Context(), uuid.Nil(), BlockUserParams{}); err == nil {
+			if _, err := c.BlockUser(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -27837,6 +28077,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserBuyArmoire", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -27845,7 +28087,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyArmoire(t.Context(), UserBuyArmoireParams{}); err == nil {
+			if _, err := c.UserBuyArmoire(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -27865,7 +28107,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyArmoire(t.Context(), UserBuyArmoireParams{}); err == nil {
+			if _, err := c.UserBuyArmoire(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -27893,7 +28135,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyArmoire(t.Context(), UserBuyArmoireParams{}); err == nil {
+			if _, err := c.UserBuyArmoire(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -27918,7 +28160,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyArmoire(t.Context(), UserBuyArmoireParams{}); err == nil {
+			if _, err := c.UserBuyArmoire(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -27936,7 +28178,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserBuyArmoire(t.Context(), UserBuyArmoireParams{}); err != nil {
+				if _, err := c.UserBuyArmoire(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -27956,7 +28198,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyArmoire(t.Context(), UserBuyArmoireParams{}); err == nil {
+			if _, err := c.UserBuyArmoire(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -27981,7 +28223,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyArmoire(t.Context(), UserBuyArmoireParams{}); err == nil {
+			if _, err := c.UserBuyArmoire(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -28001,7 +28243,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyArmoire(t.Context(), UserBuyArmoireParams{}); err == nil {
+			if _, err := c.UserBuyArmoire(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -28018,7 +28260,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyArmoire(t.Context(), UserBuyArmoireParams{}); err == nil {
+			if _, err := c.UserBuyArmoire(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -28031,7 +28273,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyArmoire(t.Context(), UserBuyArmoireParams{}); err == nil {
+			if _, err := c.UserBuyArmoire(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -28046,7 +28288,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyArmoire(t.Context(), UserBuyArmoireParams{}); err == nil {
+			if _, err := c.UserBuyArmoire(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -28070,7 +28312,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyArmoire(t.Context(), UserBuyArmoireParams{}); err == nil {
+			if _, err := c.UserBuyArmoire(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -28087,7 +28329,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyArmoire(t.Context(), UserBuyArmoireParams{}); err == nil {
+			if _, err := c.UserBuyArmoire(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -28100,7 +28342,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyArmoire(t.Context(), UserBuyArmoireParams{}); err == nil {
+			if _, err := c.UserBuyArmoire(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -28115,7 +28357,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyArmoire(t.Context(), UserBuyArmoireParams{}); err == nil {
+			if _, err := c.UserBuyArmoire(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -28132,6 +28374,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserBuyGear", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -28140,7 +28384,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err == nil {
+			if _, err := c.UserBuyGear(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -28160,7 +28404,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err == nil {
+			if _, err := c.UserBuyGear(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -28188,7 +28432,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err == nil {
+			if _, err := c.UserBuyGear(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -28213,7 +28457,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err == nil {
+			if _, err := c.UserBuyGear(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -28231,7 +28475,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err != nil {
+				if _, err := c.UserBuyGear(t.Context(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -28251,7 +28495,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err == nil {
+			if _, err := c.UserBuyGear(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -28276,7 +28520,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err == nil {
+			if _, err := c.UserBuyGear(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -28296,7 +28540,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err == nil {
+			if _, err := c.UserBuyGear(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -28313,7 +28557,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err == nil {
+			if _, err := c.UserBuyGear(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -28326,7 +28570,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err == nil {
+			if _, err := c.UserBuyGear(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -28341,7 +28585,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err == nil {
+			if _, err := c.UserBuyGear(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -28365,7 +28609,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err == nil {
+			if _, err := c.UserBuyGear(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -28382,7 +28626,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err == nil {
+			if _, err := c.UserBuyGear(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -28395,7 +28639,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err == nil {
+			if _, err := c.UserBuyGear(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -28410,7 +28654,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err == nil {
+			if _, err := c.UserBuyGear(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -28434,7 +28678,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err == nil {
+			if _, err := c.UserBuyGear(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -28451,7 +28695,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err == nil {
+			if _, err := c.UserBuyGear(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -28464,7 +28708,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err == nil {
+			if _, err := c.UserBuyGear(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -28479,7 +28723,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyGear(t.Context(), "", UserBuyGearParams{}); err == nil {
+			if _, err := c.UserBuyGear(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -28496,6 +28740,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserBuyMysterySet", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -28504,7 +28750,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err == nil {
+			if _, err := c.UserBuyMysterySet(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -28524,7 +28770,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err == nil {
+			if _, err := c.UserBuyMysterySet(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -28552,7 +28798,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err == nil {
+			if _, err := c.UserBuyMysterySet(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -28577,7 +28823,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err == nil {
+			if _, err := c.UserBuyMysterySet(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -28595,7 +28841,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err != nil {
+				if _, err := c.UserBuyMysterySet(t.Context(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -28615,7 +28861,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err == nil {
+			if _, err := c.UserBuyMysterySet(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -28640,7 +28886,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err == nil {
+			if _, err := c.UserBuyMysterySet(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -28660,7 +28906,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err == nil {
+			if _, err := c.UserBuyMysterySet(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -28677,7 +28923,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err == nil {
+			if _, err := c.UserBuyMysterySet(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -28690,7 +28936,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err == nil {
+			if _, err := c.UserBuyMysterySet(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -28705,7 +28951,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err == nil {
+			if _, err := c.UserBuyMysterySet(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -28729,7 +28975,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err == nil {
+			if _, err := c.UserBuyMysterySet(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -28746,7 +28992,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err == nil {
+			if _, err := c.UserBuyMysterySet(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -28759,7 +29005,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err == nil {
+			if _, err := c.UserBuyMysterySet(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -28774,7 +29020,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err == nil {
+			if _, err := c.UserBuyMysterySet(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -28798,7 +29044,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err == nil {
+			if _, err := c.UserBuyMysterySet(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -28815,7 +29061,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err == nil {
+			if _, err := c.UserBuyMysterySet(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -28828,7 +29074,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err == nil {
+			if _, err := c.UserBuyMysterySet(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -28843,7 +29089,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyMysterySet(t.Context(), "", UserBuyMysterySetParams{}); err == nil {
+			if _, err := c.UserBuyMysterySet(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -28860,6 +29106,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserBuyQuest", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -28868,7 +29116,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err == nil {
+			if _, err := c.UserBuyQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -28888,7 +29136,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err == nil {
+			if _, err := c.UserBuyQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -28916,7 +29164,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err == nil {
+			if _, err := c.UserBuyQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -28941,7 +29189,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err == nil {
+			if _, err := c.UserBuyQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -28959,7 +29207,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err != nil {
+				if _, err := c.UserBuyQuest(t.Context(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -28979,7 +29227,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err == nil {
+			if _, err := c.UserBuyQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -29004,7 +29252,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err == nil {
+			if _, err := c.UserBuyQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -29024,7 +29272,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err == nil {
+			if _, err := c.UserBuyQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -29041,7 +29289,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err == nil {
+			if _, err := c.UserBuyQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -29054,7 +29302,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err == nil {
+			if _, err := c.UserBuyQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -29069,7 +29317,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err == nil {
+			if _, err := c.UserBuyQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -29093,7 +29341,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err == nil {
+			if _, err := c.UserBuyQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -29110,7 +29358,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err == nil {
+			if _, err := c.UserBuyQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -29123,7 +29371,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err == nil {
+			if _, err := c.UserBuyQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -29138,7 +29386,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err == nil {
+			if _, err := c.UserBuyQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -29162,7 +29410,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err == nil {
+			if _, err := c.UserBuyQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -29179,7 +29427,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err == nil {
+			if _, err := c.UserBuyQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -29192,7 +29440,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err == nil {
+			if _, err := c.UserBuyQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -29207,7 +29455,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuyQuest(t.Context(), "", UserBuyQuestParams{}); err == nil {
+			if _, err := c.UserBuyQuest(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -29224,6 +29472,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserBuySpecialSpell", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -29232,7 +29482,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuySpecialSpell(t.Context(), "", UserBuySpecialSpellParams{}); err == nil {
+			if _, err := c.UserBuySpecialSpell(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -29252,7 +29502,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuySpecialSpell(t.Context(), "", UserBuySpecialSpellParams{}); err == nil {
+			if _, err := c.UserBuySpecialSpell(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -29280,7 +29530,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuySpecialSpell(t.Context(), "", UserBuySpecialSpellParams{}); err == nil {
+			if _, err := c.UserBuySpecialSpell(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -29305,7 +29555,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuySpecialSpell(t.Context(), "", UserBuySpecialSpellParams{}); err == nil {
+			if _, err := c.UserBuySpecialSpell(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -29323,7 +29573,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserBuySpecialSpell(t.Context(), "", UserBuySpecialSpellParams{}); err != nil {
+				if _, err := c.UserBuySpecialSpell(t.Context(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -29343,7 +29593,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuySpecialSpell(t.Context(), "", UserBuySpecialSpellParams{}); err == nil {
+			if _, err := c.UserBuySpecialSpell(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -29368,7 +29618,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuySpecialSpell(t.Context(), "", UserBuySpecialSpellParams{}); err == nil {
+			if _, err := c.UserBuySpecialSpell(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -29388,7 +29638,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuySpecialSpell(t.Context(), "", UserBuySpecialSpellParams{}); err == nil {
+			if _, err := c.UserBuySpecialSpell(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -29405,7 +29655,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuySpecialSpell(t.Context(), "", UserBuySpecialSpellParams{}); err == nil {
+			if _, err := c.UserBuySpecialSpell(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -29418,7 +29668,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuySpecialSpell(t.Context(), "", UserBuySpecialSpellParams{}); err == nil {
+			if _, err := c.UserBuySpecialSpell(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -29433,7 +29683,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuySpecialSpell(t.Context(), "", UserBuySpecialSpellParams{}); err == nil {
+			if _, err := c.UserBuySpecialSpell(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -29457,7 +29707,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuySpecialSpell(t.Context(), "", UserBuySpecialSpellParams{}); err == nil {
+			if _, err := c.UserBuySpecialSpell(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -29474,7 +29724,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuySpecialSpell(t.Context(), "", UserBuySpecialSpellParams{}); err == nil {
+			if _, err := c.UserBuySpecialSpell(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -29487,7 +29737,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuySpecialSpell(t.Context(), "", UserBuySpecialSpellParams{}); err == nil {
+			if _, err := c.UserBuySpecialSpell(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -29502,7 +29752,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuySpecialSpell(t.Context(), "", UserBuySpecialSpellParams{}); err == nil {
+			if _, err := c.UserBuySpecialSpell(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -29519,6 +29769,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserBuy", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -29527,7 +29779,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuy(t.Context(), "", UserBuyParams{}); err == nil {
+			if _, err := c.UserBuy(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -29547,7 +29799,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuy(t.Context(), "", UserBuyParams{}); err == nil {
+			if _, err := c.UserBuy(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -29575,7 +29827,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuy(t.Context(), "", UserBuyParams{}); err == nil {
+			if _, err := c.UserBuy(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -29600,7 +29852,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuy(t.Context(), "", UserBuyParams{}); err == nil {
+			if _, err := c.UserBuy(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -29618,7 +29870,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserBuy(t.Context(), "", UserBuyParams{}); err != nil {
+				if _, err := c.UserBuy(t.Context(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -29638,7 +29890,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuy(t.Context(), "", UserBuyParams{}); err == nil {
+			if _, err := c.UserBuy(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -29663,7 +29915,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuy(t.Context(), "", UserBuyParams{}); err == nil {
+			if _, err := c.UserBuy(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -29683,7 +29935,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuy(t.Context(), "", UserBuyParams{}); err == nil {
+			if _, err := c.UserBuy(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -29700,7 +29952,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuy(t.Context(), "", UserBuyParams{}); err == nil {
+			if _, err := c.UserBuy(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -29713,7 +29965,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuy(t.Context(), "", UserBuyParams{}); err == nil {
+			if _, err := c.UserBuy(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -29728,7 +29980,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuy(t.Context(), "", UserBuyParams{}); err == nil {
+			if _, err := c.UserBuy(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -29752,7 +30004,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuy(t.Context(), "", UserBuyParams{}); err == nil {
+			if _, err := c.UserBuy(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -29769,7 +30021,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuy(t.Context(), "", UserBuyParams{}); err == nil {
+			if _, err := c.UserBuy(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -29782,7 +30034,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuy(t.Context(), "", UserBuyParams{}); err == nil {
+			if _, err := c.UserBuy(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -29797,7 +30049,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserBuy(t.Context(), "", UserBuyParams{}); err == nil {
+			if _, err := c.UserBuy(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -29813,6 +30065,8 @@ func TestClient_Error(t *testing.T) {
 
 	t.Run("UserChangeClass", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -30040,6 +30294,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("SetCustomDayStart", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -30048,7 +30304,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStartParams{}, SetCustomDayStart{}); err == nil {
+			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStart{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -30068,7 +30324,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStartParams{}, SetCustomDayStart{}); err == nil {
+			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStart{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -30096,7 +30352,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStartParams{}, SetCustomDayStart{}); err == nil {
+			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStart{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -30121,7 +30377,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStartParams{}, SetCustomDayStart{}); err == nil {
+			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStart{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -30139,7 +30395,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStartParams{}, SetCustomDayStart{}); err != nil {
+				if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStart{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -30159,7 +30415,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStartParams{}, SetCustomDayStart{}); err == nil {
+			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStart{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -30184,7 +30440,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStartParams{}, SetCustomDayStart{}); err == nil {
+			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStart{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -30204,7 +30460,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStartParams{}, SetCustomDayStart{}); err == nil {
+			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStart{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -30221,7 +30477,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStartParams{}, SetCustomDayStart{}); err == nil {
+			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStart{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -30234,7 +30490,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStartParams{}, SetCustomDayStart{}); err == nil {
+			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStart{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -30249,7 +30505,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStartParams{}, SetCustomDayStart{}); err == nil {
+			if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStart{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -30266,6 +30522,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserDisableClasses", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -30274,7 +30532,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDisableClasses(t.Context(), UserDisableClassesParams{}); err == nil {
+			if _, err := c.UserDisableClasses(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -30294,7 +30552,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDisableClasses(t.Context(), UserDisableClassesParams{}); err == nil {
+			if _, err := c.UserDisableClasses(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -30322,7 +30580,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDisableClasses(t.Context(), UserDisableClassesParams{}); err == nil {
+			if _, err := c.UserDisableClasses(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -30347,7 +30605,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDisableClasses(t.Context(), UserDisableClassesParams{}); err == nil {
+			if _, err := c.UserDisableClasses(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -30365,7 +30623,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserDisableClasses(t.Context(), UserDisableClassesParams{}); err != nil {
+				if _, err := c.UserDisableClasses(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -30385,7 +30643,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDisableClasses(t.Context(), UserDisableClassesParams{}); err == nil {
+			if _, err := c.UserDisableClasses(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -30410,7 +30668,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDisableClasses(t.Context(), UserDisableClassesParams{}); err == nil {
+			if _, err := c.UserDisableClasses(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -30423,6 +30681,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserEquip", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -30431,7 +30691,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserEquip(t.Context(), "", "", UserEquipParams{}); err == nil {
+			if _, err := c.UserEquip(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -30451,7 +30711,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserEquip(t.Context(), "", "", UserEquipParams{}); err == nil {
+			if _, err := c.UserEquip(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -30479,7 +30739,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserEquip(t.Context(), "", "", UserEquipParams{}); err == nil {
+			if _, err := c.UserEquip(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -30504,7 +30764,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserEquip(t.Context(), "", "", UserEquipParams{}); err == nil {
+			if _, err := c.UserEquip(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -30522,7 +30782,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserEquip(t.Context(), "", "", UserEquipParams{}); err != nil {
+				if _, err := c.UserEquip(t.Context(), "", ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -30542,7 +30802,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserEquip(t.Context(), "", "", UserEquipParams{}); err == nil {
+			if _, err := c.UserEquip(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -30567,7 +30827,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserEquip(t.Context(), "", "", UserEquipParams{}); err == nil {
+			if _, err := c.UserEquip(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -30587,7 +30847,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserEquip(t.Context(), "", "", UserEquipParams{}); err == nil {
+			if _, err := c.UserEquip(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -30604,7 +30864,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserEquip(t.Context(), "", "", UserEquipParams{}); err == nil {
+			if _, err := c.UserEquip(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -30617,7 +30877,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserEquip(t.Context(), "", "", UserEquipParams{}); err == nil {
+			if _, err := c.UserEquip(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -30632,7 +30892,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserEquip(t.Context(), "", "", UserEquipParams{}); err == nil {
+			if _, err := c.UserEquip(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -30649,6 +30909,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserFeed", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -30657,7 +30919,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err == nil {
+			if _, err := c.UserFeed(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -30677,7 +30939,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err == nil {
+			if _, err := c.UserFeed(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -30705,7 +30967,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err == nil {
+			if _, err := c.UserFeed(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -30730,7 +30992,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err == nil {
+			if _, err := c.UserFeed(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -30748,7 +31010,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err != nil {
+				if _, err := c.UserFeed(t.Context(), "", "", nil); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -30768,7 +31030,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err == nil {
+			if _, err := c.UserFeed(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -30793,7 +31055,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err == nil {
+			if _, err := c.UserFeed(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -30813,7 +31075,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err == nil {
+			if _, err := c.UserFeed(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -30830,7 +31092,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err == nil {
+			if _, err := c.UserFeed(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -30843,7 +31105,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err == nil {
+			if _, err := c.UserFeed(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -30858,7 +31120,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err == nil {
+			if _, err := c.UserFeed(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -30882,7 +31144,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err == nil {
+			if _, err := c.UserFeed(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -30899,7 +31161,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err == nil {
+			if _, err := c.UserFeed(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -30912,7 +31174,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err == nil {
+			if _, err := c.UserFeed(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -30927,7 +31189,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err == nil {
+			if _, err := c.UserFeed(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -30951,7 +31213,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err == nil {
+			if _, err := c.UserFeed(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -30968,7 +31230,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err == nil {
+			if _, err := c.UserFeed(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -30981,7 +31243,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err == nil {
+			if _, err := c.UserFeed(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -30996,7 +31258,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserFeed(t.Context(), "", "", UserFeedParams{}); err == nil {
+			if _, err := c.UserFeed(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -31013,6 +31275,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserHatch", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -31021,7 +31285,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserHatch(t.Context(), "", "", UserHatchParams{}); err == nil {
+			if _, err := c.UserHatch(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -31041,7 +31305,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserHatch(t.Context(), "", "", UserHatchParams{}); err == nil {
+			if _, err := c.UserHatch(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -31069,7 +31333,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserHatch(t.Context(), "", "", UserHatchParams{}); err == nil {
+			if _, err := c.UserHatch(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -31094,7 +31358,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserHatch(t.Context(), "", "", UserHatchParams{}); err == nil {
+			if _, err := c.UserHatch(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -31112,7 +31376,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserHatch(t.Context(), "", "", UserHatchParams{}); err != nil {
+				if _, err := c.UserHatch(t.Context(), "", ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -31132,7 +31396,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserHatch(t.Context(), "", "", UserHatchParams{}); err == nil {
+			if _, err := c.UserHatch(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -31157,7 +31421,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserHatch(t.Context(), "", "", UserHatchParams{}); err == nil {
+			if _, err := c.UserHatch(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -31177,7 +31441,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserHatch(t.Context(), "", "", UserHatchParams{}); err == nil {
+			if _, err := c.UserHatch(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -31194,7 +31458,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserHatch(t.Context(), "", "", UserHatchParams{}); err == nil {
+			if _, err := c.UserHatch(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -31207,7 +31471,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserHatch(t.Context(), "", "", UserHatchParams{}); err == nil {
+			if _, err := c.UserHatch(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -31222,7 +31486,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserHatch(t.Context(), "", "", UserHatchParams{}); err == nil {
+			if _, err := c.UserHatch(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -31246,7 +31510,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserHatch(t.Context(), "", "", UserHatchParams{}); err == nil {
+			if _, err := c.UserHatch(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -31263,7 +31527,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserHatch(t.Context(), "", "", UserHatchParams{}); err == nil {
+			if _, err := c.UserHatch(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -31276,7 +31540,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserHatch(t.Context(), "", "", UserHatchParams{}); err == nil {
+			if _, err := c.UserHatch(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -31291,7 +31555,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserHatch(t.Context(), "", "", UserHatchParams{}); err == nil {
+			if _, err := c.UserHatch(t.Context(), "", ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -31308,6 +31572,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserGetInAppRewards", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -31316,7 +31582,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetInAppRewards(t.Context(), UserGetInAppRewardsParams{}); err == nil {
+			if _, err := c.UserGetInAppRewards(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -31336,7 +31602,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetInAppRewards(t.Context(), UserGetInAppRewardsParams{}); err == nil {
+			if _, err := c.UserGetInAppRewards(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -31364,7 +31630,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetInAppRewards(t.Context(), UserGetInAppRewardsParams{}); err == nil {
+			if _, err := c.UserGetInAppRewards(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -31389,7 +31655,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetInAppRewards(t.Context(), UserGetInAppRewardsParams{}); err == nil {
+			if _, err := c.UserGetInAppRewards(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -31407,7 +31673,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserGetInAppRewards(t.Context(), UserGetInAppRewardsParams{}); err != nil {
+				if _, err := c.UserGetInAppRewards(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -31427,7 +31693,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetInAppRewards(t.Context(), UserGetInAppRewardsParams{}); err == nil {
+			if _, err := c.UserGetInAppRewards(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -31452,7 +31718,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetInAppRewards(t.Context(), UserGetInAppRewardsParams{}); err == nil {
+			if _, err := c.UserGetInAppRewards(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -31465,6 +31731,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserGetBuyList", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -31473,7 +31741,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetBuyList(t.Context(), UserGetBuyListParams{}); err == nil {
+			if _, err := c.UserGetBuyList(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -31493,7 +31761,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetBuyList(t.Context(), UserGetBuyListParams{}); err == nil {
+			if _, err := c.UserGetBuyList(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -31521,7 +31789,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetBuyList(t.Context(), UserGetBuyListParams{}); err == nil {
+			if _, err := c.UserGetBuyList(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -31546,7 +31814,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetBuyList(t.Context(), UserGetBuyListParams{}); err == nil {
+			if _, err := c.UserGetBuyList(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -31564,7 +31832,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserGetBuyList(t.Context(), UserGetBuyListParams{}); err != nil {
+				if _, err := c.UserGetBuyList(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -31584,7 +31852,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetBuyList(t.Context(), UserGetBuyListParams{}); err == nil {
+			if _, err := c.UserGetBuyList(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -31609,7 +31877,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetBuyList(t.Context(), UserGetBuyListParams{}); err == nil {
+			if _, err := c.UserGetBuyList(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -31622,6 +31890,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("MarkPmsRead", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -31630,7 +31900,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MarkPmsRead(t.Context(), MarkPmsReadParams{}); err == nil {
+			if _, err := c.MarkPmsRead(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -31650,7 +31920,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MarkPmsRead(t.Context(), MarkPmsReadParams{}); err == nil {
+			if _, err := c.MarkPmsRead(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -31678,7 +31948,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MarkPmsRead(t.Context(), MarkPmsReadParams{}); err == nil {
+			if _, err := c.MarkPmsRead(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -31703,7 +31973,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MarkPmsRead(t.Context(), MarkPmsReadParams{}); err == nil {
+			if _, err := c.MarkPmsRead(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -31721,7 +31991,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.MarkPmsRead(t.Context(), MarkPmsReadParams{}); err != nil {
+				if _, err := c.MarkPmsRead(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -31741,7 +32011,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MarkPmsRead(t.Context(), MarkPmsReadParams{}); err == nil {
+			if _, err := c.MarkPmsRead(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -31766,7 +32036,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MarkPmsRead(t.Context(), MarkPmsReadParams{}); err == nil {
+			if _, err := c.MarkPmsRead(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -31779,6 +32049,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ClearMessages", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -31787,7 +32059,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearMessages(t.Context(), ClearMessagesParams{}); err == nil {
+			if _, err := c.ClearMessages(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -31807,7 +32079,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearMessages(t.Context(), ClearMessagesParams{}); err == nil {
+			if _, err := c.ClearMessages(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -31835,7 +32107,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearMessages(t.Context(), ClearMessagesParams{}); err == nil {
+			if _, err := c.ClearMessages(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -31860,7 +32132,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearMessages(t.Context(), ClearMessagesParams{}); err == nil {
+			if _, err := c.ClearMessages(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -31878,7 +32150,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.ClearMessages(t.Context(), ClearMessagesParams{}); err != nil {
+				if _, err := c.ClearMessages(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -31898,7 +32170,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearMessages(t.Context(), ClearMessagesParams{}); err == nil {
+			if _, err := c.ClearMessages(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -31923,7 +32195,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ClearMessages(t.Context(), ClearMessagesParams{}); err == nil {
+			if _, err := c.ClearMessages(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -31936,6 +32208,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("DeleteMessage", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -31944,7 +32218,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteMessage(t.Context(), uuid.Nil(), DeleteMessageParams{}); err == nil {
+			if _, err := c.DeleteMessage(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -31964,7 +32238,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteMessage(t.Context(), uuid.Nil(), DeleteMessageParams{}); err == nil {
+			if _, err := c.DeleteMessage(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -31992,7 +32266,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteMessage(t.Context(), uuid.Nil(), DeleteMessageParams{}); err == nil {
+			if _, err := c.DeleteMessage(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -32017,7 +32291,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteMessage(t.Context(), uuid.Nil(), DeleteMessageParams{}); err == nil {
+			if _, err := c.DeleteMessage(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -32035,7 +32309,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.DeleteMessage(t.Context(), uuid.Nil(), DeleteMessageParams{}); err != nil {
+				if _, err := c.DeleteMessage(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -32055,7 +32329,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteMessage(t.Context(), uuid.Nil(), DeleteMessageParams{}); err == nil {
+			if _, err := c.DeleteMessage(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -32080,7 +32354,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.DeleteMessage(t.Context(), uuid.Nil(), DeleteMessageParams{}); err == nil {
+			if _, err := c.DeleteMessage(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -32093,6 +32367,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("MovePinnedItem", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -32101,7 +32377,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MovePinnedItem(t.Context(), "", "", 0, MovePinnedItemParams{}); err == nil {
+			if _, err := c.MovePinnedItem(t.Context(), "", "", 0); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -32121,7 +32397,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MovePinnedItem(t.Context(), "", "", 0, MovePinnedItemParams{}); err == nil {
+			if _, err := c.MovePinnedItem(t.Context(), "", "", 0); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -32149,7 +32425,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MovePinnedItem(t.Context(), "", "", 0, MovePinnedItemParams{}); err == nil {
+			if _, err := c.MovePinnedItem(t.Context(), "", "", 0); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -32174,7 +32450,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MovePinnedItem(t.Context(), "", "", 0, MovePinnedItemParams{}); err == nil {
+			if _, err := c.MovePinnedItem(t.Context(), "", "", 0); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -32192,7 +32468,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.MovePinnedItem(t.Context(), "", "", 0, MovePinnedItemParams{}); err != nil {
+				if _, err := c.MovePinnedItem(t.Context(), "", "", 0); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -32212,7 +32488,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MovePinnedItem(t.Context(), "", "", 0, MovePinnedItemParams{}); err == nil {
+			if _, err := c.MovePinnedItem(t.Context(), "", "", 0); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -32237,7 +32513,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MovePinnedItem(t.Context(), "", "", 0, MovePinnedItemParams{}); err == nil {
+			if _, err := c.MovePinnedItem(t.Context(), "", "", 0); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -32257,7 +32533,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MovePinnedItem(t.Context(), "", "", 0, MovePinnedItemParams{}); err == nil {
+			if _, err := c.MovePinnedItem(t.Context(), "", "", 0); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -32274,7 +32550,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MovePinnedItem(t.Context(), "", "", 0, MovePinnedItemParams{}); err == nil {
+			if _, err := c.MovePinnedItem(t.Context(), "", "", 0); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -32287,7 +32563,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MovePinnedItem(t.Context(), "", "", 0, MovePinnedItemParams{}); err == nil {
+			if _, err := c.MovePinnedItem(t.Context(), "", "", 0); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -32302,7 +32578,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MovePinnedItem(t.Context(), "", "", 0, MovePinnedItemParams{}); err == nil {
+			if _, err := c.MovePinnedItem(t.Context(), "", "", 0); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -32319,6 +32595,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserOpenMysteryItem", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -32327,7 +32605,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserOpenMysteryItem(t.Context(), UserOpenMysteryItemParams{}); err == nil {
+			if _, err := c.UserOpenMysteryItem(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -32347,7 +32625,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserOpenMysteryItem(t.Context(), UserOpenMysteryItemParams{}); err == nil {
+			if _, err := c.UserOpenMysteryItem(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -32375,7 +32653,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserOpenMysteryItem(t.Context(), UserOpenMysteryItemParams{}); err == nil {
+			if _, err := c.UserOpenMysteryItem(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -32400,7 +32678,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserOpenMysteryItem(t.Context(), UserOpenMysteryItemParams{}); err == nil {
+			if _, err := c.UserOpenMysteryItem(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -32418,7 +32696,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserOpenMysteryItem(t.Context(), UserOpenMysteryItemParams{}); err != nil {
+				if _, err := c.UserOpenMysteryItem(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -32438,7 +32716,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserOpenMysteryItem(t.Context(), UserOpenMysteryItemParams{}); err == nil {
+			if _, err := c.UserOpenMysteryItem(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -32463,7 +32741,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserOpenMysteryItem(t.Context(), UserOpenMysteryItemParams{}); err == nil {
+			if _, err := c.UserOpenMysteryItem(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -32483,7 +32761,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserOpenMysteryItem(t.Context(), UserOpenMysteryItemParams{}); err == nil {
+			if _, err := c.UserOpenMysteryItem(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -32500,7 +32778,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserOpenMysteryItem(t.Context(), UserOpenMysteryItemParams{}); err == nil {
+			if _, err := c.UserOpenMysteryItem(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -32513,7 +32791,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserOpenMysteryItem(t.Context(), UserOpenMysteryItemParams{}); err == nil {
+			if _, err := c.UserOpenMysteryItem(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -32528,7 +32806,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserOpenMysteryItem(t.Context(), UserOpenMysteryItemParams{}); err == nil {
+			if _, err := c.UserOpenMysteryItem(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -32545,6 +32823,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserPurchaseHourglass", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -32553,7 +32833,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -32573,7 +32853,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -32601,7 +32881,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -32626,7 +32906,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -32644,7 +32924,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err != nil {
+				if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -32664,7 +32944,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -32689,7 +32969,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -32709,7 +32989,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -32726,7 +33006,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -32739,7 +33019,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -32754,7 +33034,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -32778,7 +33058,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -32795,7 +33075,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -32808,7 +33088,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -32823,7 +33103,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -32847,7 +33127,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -32864,7 +33144,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -32877,7 +33157,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -32892,7 +33172,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchaseHourglassParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchaseHourglass(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -32909,6 +33189,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserPurchase", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -32917,7 +33199,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchaseParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -32937,7 +33219,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchaseParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -32965,7 +33247,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchaseParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -32990,7 +33272,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchaseParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -33008,7 +33290,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserPurchase(t.Context(), "", "", UserPurchaseParams{}, UserPurchase{}); err != nil {
+				if _, err := c.UserPurchase(t.Context(), "", "", UserPurchase{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -33028,7 +33310,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchaseParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -33053,7 +33335,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchaseParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -33073,7 +33355,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchaseParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -33090,7 +33372,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchaseParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -33103,7 +33385,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchaseParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -33118,7 +33400,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchaseParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -33142,7 +33424,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchaseParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -33159,7 +33441,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchaseParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -33172,7 +33454,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchaseParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -33187,7 +33469,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchaseParams{}, UserPurchase{}); err == nil {
+			if _, err := c.UserPurchase(t.Context(), "", "", UserPurchase{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -33204,6 +33486,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserReadCard", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -33212,7 +33496,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReadCard(t.Context(), "", UserReadCardParams{}); err == nil {
+			if _, err := c.UserReadCard(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -33232,7 +33516,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReadCard(t.Context(), "", UserReadCardParams{}); err == nil {
+			if _, err := c.UserReadCard(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -33260,7 +33544,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReadCard(t.Context(), "", UserReadCardParams{}); err == nil {
+			if _, err := c.UserReadCard(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -33285,7 +33569,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReadCard(t.Context(), "", UserReadCardParams{}); err == nil {
+			if _, err := c.UserReadCard(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -33303,7 +33587,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserReadCard(t.Context(), "", UserReadCardParams{}); err != nil {
+				if _, err := c.UserReadCard(t.Context(), ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -33323,7 +33607,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReadCard(t.Context(), "", UserReadCardParams{}); err == nil {
+			if _, err := c.UserReadCard(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -33348,7 +33632,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReadCard(t.Context(), "", UserReadCardParams{}); err == nil {
+			if _, err := c.UserReadCard(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -33368,7 +33652,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReadCard(t.Context(), "", UserReadCardParams{}); err == nil {
+			if _, err := c.UserReadCard(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -33385,7 +33669,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReadCard(t.Context(), "", UserReadCardParams{}); err == nil {
+			if _, err := c.UserReadCard(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -33398,7 +33682,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReadCard(t.Context(), "", UserReadCardParams{}); err == nil {
+			if _, err := c.UserReadCard(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -33413,7 +33697,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReadCard(t.Context(), "", UserReadCardParams{}); err == nil {
+			if _, err := c.UserReadCard(t.Context(), ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -33430,6 +33714,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserRebirth", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -33438,7 +33724,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRebirth(t.Context(), UserRebirthParams{}); err == nil {
+			if _, err := c.UserRebirth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -33458,7 +33744,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRebirth(t.Context(), UserRebirthParams{}); err == nil {
+			if _, err := c.UserRebirth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -33486,7 +33772,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRebirth(t.Context(), UserRebirthParams{}); err == nil {
+			if _, err := c.UserRebirth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -33511,7 +33797,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRebirth(t.Context(), UserRebirthParams{}); err == nil {
+			if _, err := c.UserRebirth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -33529,7 +33815,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserRebirth(t.Context(), UserRebirthParams{}); err != nil {
+				if _, err := c.UserRebirth(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -33549,7 +33835,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRebirth(t.Context(), UserRebirthParams{}); err == nil {
+			if _, err := c.UserRebirth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -33574,7 +33860,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRebirth(t.Context(), UserRebirthParams{}); err == nil {
+			if _, err := c.UserRebirth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -33594,7 +33880,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRebirth(t.Context(), UserRebirthParams{}); err == nil {
+			if _, err := c.UserRebirth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -33611,7 +33897,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRebirth(t.Context(), UserRebirthParams{}); err == nil {
+			if _, err := c.UserRebirth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -33624,7 +33910,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRebirth(t.Context(), UserRebirthParams{}); err == nil {
+			if _, err := c.UserRebirth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -33639,7 +33925,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRebirth(t.Context(), UserRebirthParams{}); err == nil {
+			if _, err := c.UserRebirth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -33656,6 +33942,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserReleaseBoth", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -33664,7 +33952,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseBoth(t.Context(), UserReleaseBothParams{}); err == nil {
+			if _, err := c.UserReleaseBoth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -33684,7 +33972,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseBoth(t.Context(), UserReleaseBothParams{}); err == nil {
+			if _, err := c.UserReleaseBoth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -33712,7 +34000,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseBoth(t.Context(), UserReleaseBothParams{}); err == nil {
+			if _, err := c.UserReleaseBoth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -33737,7 +34025,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseBoth(t.Context(), UserReleaseBothParams{}); err == nil {
+			if _, err := c.UserReleaseBoth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -33755,7 +34043,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserReleaseBoth(t.Context(), UserReleaseBothParams{}); err != nil {
+				if _, err := c.UserReleaseBoth(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -33775,7 +34063,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseBoth(t.Context(), UserReleaseBothParams{}); err == nil {
+			if _, err := c.UserReleaseBoth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -33800,7 +34088,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseBoth(t.Context(), UserReleaseBothParams{}); err == nil {
+			if _, err := c.UserReleaseBoth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -33820,7 +34108,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseBoth(t.Context(), UserReleaseBothParams{}); err == nil {
+			if _, err := c.UserReleaseBoth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -33837,7 +34125,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseBoth(t.Context(), UserReleaseBothParams{}); err == nil {
+			if _, err := c.UserReleaseBoth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -33850,7 +34138,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseBoth(t.Context(), UserReleaseBothParams{}); err == nil {
+			if _, err := c.UserReleaseBoth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -33865,7 +34153,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseBoth(t.Context(), UserReleaseBothParams{}); err == nil {
+			if _, err := c.UserReleaseBoth(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -33882,6 +34170,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserReleaseMounts", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -33890,7 +34180,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseMounts(t.Context(), UserReleaseMountsParams{}); err == nil {
+			if _, err := c.UserReleaseMounts(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -33910,7 +34200,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseMounts(t.Context(), UserReleaseMountsParams{}); err == nil {
+			if _, err := c.UserReleaseMounts(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -33938,7 +34228,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseMounts(t.Context(), UserReleaseMountsParams{}); err == nil {
+			if _, err := c.UserReleaseMounts(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -33963,7 +34253,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseMounts(t.Context(), UserReleaseMountsParams{}); err == nil {
+			if _, err := c.UserReleaseMounts(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -33981,7 +34271,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserReleaseMounts(t.Context(), UserReleaseMountsParams{}); err != nil {
+				if _, err := c.UserReleaseMounts(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -34001,7 +34291,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseMounts(t.Context(), UserReleaseMountsParams{}); err == nil {
+			if _, err := c.UserReleaseMounts(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -34026,7 +34316,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseMounts(t.Context(), UserReleaseMountsParams{}); err == nil {
+			if _, err := c.UserReleaseMounts(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -34046,7 +34336,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseMounts(t.Context(), UserReleaseMountsParams{}); err == nil {
+			if _, err := c.UserReleaseMounts(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -34063,7 +34353,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseMounts(t.Context(), UserReleaseMountsParams{}); err == nil {
+			if _, err := c.UserReleaseMounts(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -34076,7 +34366,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseMounts(t.Context(), UserReleaseMountsParams{}); err == nil {
+			if _, err := c.UserReleaseMounts(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -34091,7 +34381,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReleaseMounts(t.Context(), UserReleaseMountsParams{}); err == nil {
+			if _, err := c.UserReleaseMounts(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -34108,6 +34398,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserReroll", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -34116,7 +34408,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReroll(t.Context(), UserRerollParams{}); err == nil {
+			if _, err := c.UserReroll(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -34136,7 +34428,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReroll(t.Context(), UserRerollParams{}); err == nil {
+			if _, err := c.UserReroll(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -34164,7 +34456,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReroll(t.Context(), UserRerollParams{}); err == nil {
+			if _, err := c.UserReroll(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -34189,7 +34481,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReroll(t.Context(), UserRerollParams{}); err == nil {
+			if _, err := c.UserReroll(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -34207,7 +34499,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserReroll(t.Context(), UserRerollParams{}); err != nil {
+				if _, err := c.UserReroll(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -34227,7 +34519,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReroll(t.Context(), UserRerollParams{}); err == nil {
+			if _, err := c.UserReroll(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -34252,7 +34544,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReroll(t.Context(), UserRerollParams{}); err == nil {
+			if _, err := c.UserReroll(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -34272,7 +34564,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReroll(t.Context(), UserRerollParams{}); err == nil {
+			if _, err := c.UserReroll(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -34289,7 +34581,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReroll(t.Context(), UserRerollParams{}); err == nil {
+			if _, err := c.UserReroll(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -34302,7 +34594,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReroll(t.Context(), UserRerollParams{}); err == nil {
+			if _, err := c.UserReroll(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -34317,7 +34609,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReroll(t.Context(), UserRerollParams{}); err == nil {
+			if _, err := c.UserReroll(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -34334,6 +34626,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserReset", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -34342,7 +34636,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReset(t.Context(), UserResetParams{}); err == nil {
+			if _, err := c.UserReset(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -34362,7 +34656,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReset(t.Context(), UserResetParams{}); err == nil {
+			if _, err := c.UserReset(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -34390,7 +34684,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReset(t.Context(), UserResetParams{}); err == nil {
+			if _, err := c.UserReset(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -34415,7 +34709,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReset(t.Context(), UserResetParams{}); err == nil {
+			if _, err := c.UserReset(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -34433,7 +34727,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserReset(t.Context(), UserResetParams{}); err != nil {
+				if _, err := c.UserReset(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -34453,7 +34747,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReset(t.Context(), UserResetParams{}); err == nil {
+			if _, err := c.UserReset(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -34478,7 +34772,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserReset(t.Context(), UserResetParams{}); err == nil {
+			if _, err := c.UserReset(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -34491,6 +34785,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("ResetPassword", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -34499,7 +34795,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ResetPassword(t.Context(), ResetPasswordParams{}, ResetPassword{}); err == nil {
+			if _, err := c.ResetPassword(t.Context(), ResetPassword{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -34519,7 +34815,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ResetPassword(t.Context(), ResetPasswordParams{}, ResetPassword{}); err == nil {
+			if _, err := c.ResetPassword(t.Context(), ResetPassword{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -34547,7 +34843,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ResetPassword(t.Context(), ResetPasswordParams{}, ResetPassword{}); err == nil {
+			if _, err := c.ResetPassword(t.Context(), ResetPassword{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -34572,7 +34868,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ResetPassword(t.Context(), ResetPasswordParams{}, ResetPassword{}); err == nil {
+			if _, err := c.ResetPassword(t.Context(), ResetPassword{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -34590,7 +34886,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.ResetPassword(t.Context(), ResetPasswordParams{}, ResetPassword{}); err != nil {
+				if _, err := c.ResetPassword(t.Context(), ResetPassword{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -34610,7 +34906,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ResetPassword(t.Context(), ResetPasswordParams{}, ResetPassword{}); err == nil {
+			if _, err := c.ResetPassword(t.Context(), ResetPassword{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -34635,7 +34931,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.ResetPassword(t.Context(), ResetPasswordParams{}, ResetPassword{}); err == nil {
+			if _, err := c.ResetPassword(t.Context(), ResetPassword{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -34648,6 +34944,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserRevive", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -34656,7 +34954,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRevive(t.Context(), UserReviveParams{}); err == nil {
+			if _, err := c.UserRevive(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -34676,7 +34974,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRevive(t.Context(), UserReviveParams{}); err == nil {
+			if _, err := c.UserRevive(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -34704,7 +35002,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRevive(t.Context(), UserReviveParams{}); err == nil {
+			if _, err := c.UserRevive(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -34729,7 +35027,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRevive(t.Context(), UserReviveParams{}); err == nil {
+			if _, err := c.UserRevive(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -34747,7 +35045,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserRevive(t.Context(), UserReviveParams{}); err != nil {
+				if _, err := c.UserRevive(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -34767,7 +35065,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRevive(t.Context(), UserReviveParams{}); err == nil {
+			if _, err := c.UserRevive(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -34792,7 +35090,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRevive(t.Context(), UserReviveParams{}); err == nil {
+			if _, err := c.UserRevive(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -34812,7 +35110,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRevive(t.Context(), UserReviveParams{}); err == nil {
+			if _, err := c.UserRevive(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -34829,7 +35127,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRevive(t.Context(), UserReviveParams{}); err == nil {
+			if _, err := c.UserRevive(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -34842,7 +35140,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRevive(t.Context(), UserReviveParams{}); err == nil {
+			if _, err := c.UserRevive(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -34857,7 +35155,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserRevive(t.Context(), UserReviveParams{}); err == nil {
+			if _, err := c.UserRevive(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -34874,6 +35172,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserSell", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -34882,7 +35182,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSell(t.Context(), "", "", UserSellParams{}); err == nil {
+			if _, err := c.UserSell(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -34902,7 +35202,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSell(t.Context(), "", "", UserSellParams{}); err == nil {
+			if _, err := c.UserSell(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -34930,7 +35230,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSell(t.Context(), "", "", UserSellParams{}); err == nil {
+			if _, err := c.UserSell(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -34955,7 +35255,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSell(t.Context(), "", "", UserSellParams{}); err == nil {
+			if _, err := c.UserSell(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -34973,7 +35273,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserSell(t.Context(), "", "", UserSellParams{}); err != nil {
+				if _, err := c.UserSell(t.Context(), "", "", nil); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -34993,7 +35293,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSell(t.Context(), "", "", UserSellParams{}); err == nil {
+			if _, err := c.UserSell(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -35018,7 +35318,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSell(t.Context(), "", "", UserSellParams{}); err == nil {
+			if _, err := c.UserSell(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -35038,7 +35338,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSell(t.Context(), "", "", UserSellParams{}); err == nil {
+			if _, err := c.UserSell(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -35055,7 +35355,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSell(t.Context(), "", "", UserSellParams{}); err == nil {
+			if _, err := c.UserSell(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -35068,7 +35368,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSell(t.Context(), "", "", UserSellParams{}); err == nil {
+			if _, err := c.UserSell(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -35083,7 +35383,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSell(t.Context(), "", "", UserSellParams{}); err == nil {
+			if _, err := c.UserSell(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -35107,7 +35407,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSell(t.Context(), "", "", UserSellParams{}); err == nil {
+			if _, err := c.UserSell(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -35124,7 +35424,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSell(t.Context(), "", "", UserSellParams{}); err == nil {
+			if _, err := c.UserSell(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -35137,7 +35437,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSell(t.Context(), "", "", UserSellParams{}); err == nil {
+			if _, err := c.UserSell(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -35152,7 +35452,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSell(t.Context(), "", "", UserSellParams{}); err == nil {
+			if _, err := c.UserSell(t.Context(), "", "", nil); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -35169,6 +35469,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserSleep", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -35177,7 +35479,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSleep(t.Context(), UserSleepParams{}); err == nil {
+			if _, err := c.UserSleep(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -35197,7 +35499,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSleep(t.Context(), UserSleepParams{}); err == nil {
+			if _, err := c.UserSleep(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -35225,7 +35527,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSleep(t.Context(), UserSleepParams{}); err == nil {
+			if _, err := c.UserSleep(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -35250,7 +35552,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSleep(t.Context(), UserSleepParams{}); err == nil {
+			if _, err := c.UserSleep(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -35268,7 +35570,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserSleep(t.Context(), UserSleepParams{}); err != nil {
+				if _, err := c.UserSleep(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -35288,7 +35590,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSleep(t.Context(), UserSleepParams{}); err == nil {
+			if _, err := c.UserSleep(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -35313,7 +35615,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserSleep(t.Context(), UserSleepParams{}); err == nil {
+			if _, err := c.UserSleep(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -35326,6 +35628,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("StatSync", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -35334,7 +35638,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.StatSync(t.Context(), StatSyncParams{}); err == nil {
+			if _, err := c.StatSync(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -35354,7 +35658,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.StatSync(t.Context(), StatSyncParams{}); err == nil {
+			if _, err := c.StatSync(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -35382,7 +35686,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.StatSync(t.Context(), StatSyncParams{}); err == nil {
+			if _, err := c.StatSync(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -35407,7 +35711,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.StatSync(t.Context(), StatSyncParams{}); err == nil {
+			if _, err := c.StatSync(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -35425,7 +35729,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.StatSync(t.Context(), StatSyncParams{}); err != nil {
+				if _, err := c.StatSync(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -35445,7 +35749,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.StatSync(t.Context(), StatSyncParams{}); err == nil {
+			if _, err := c.StatSync(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -35470,7 +35774,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.StatSync(t.Context(), StatSyncParams{}); err == nil {
+			if _, err := c.StatSync(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -35482,6 +35786,8 @@ func TestClient_Error(t *testing.T) {
 
 	t.Run("UserUnlock", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -35778,6 +36084,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserGetWebhook", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -35786,7 +36094,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetWebhook(t.Context(), UserGetWebhookParams{}); err == nil {
+			if _, err := c.UserGetWebhook(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -35806,7 +36114,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetWebhook(t.Context(), UserGetWebhookParams{}); err == nil {
+			if _, err := c.UserGetWebhook(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -35834,7 +36142,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetWebhook(t.Context(), UserGetWebhookParams{}); err == nil {
+			if _, err := c.UserGetWebhook(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -35859,7 +36167,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetWebhook(t.Context(), UserGetWebhookParams{}); err == nil {
+			if _, err := c.UserGetWebhook(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -35877,7 +36185,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserGetWebhook(t.Context(), UserGetWebhookParams{}); err != nil {
+				if _, err := c.UserGetWebhook(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -35897,7 +36205,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetWebhook(t.Context(), UserGetWebhookParams{}); err == nil {
+			if _, err := c.UserGetWebhook(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -35922,7 +36230,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserGetWebhook(t.Context(), UserGetWebhookParams{}); err == nil {
+			if _, err := c.UserGetWebhook(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -35935,6 +36243,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("AddWebhook", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -35943,7 +36253,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddWebhook(t.Context(), AddWebhookParams{}, AddWebhook{}); err == nil {
+			if _, err := c.AddWebhook(t.Context(), AddWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -35963,7 +36273,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddWebhook(t.Context(), AddWebhookParams{}, AddWebhook{}); err == nil {
+			if _, err := c.AddWebhook(t.Context(), AddWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -35991,7 +36301,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddWebhook(t.Context(), AddWebhookParams{}, AddWebhook{}); err == nil {
+			if _, err := c.AddWebhook(t.Context(), AddWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -36016,7 +36326,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddWebhook(t.Context(), AddWebhookParams{}, AddWebhook{}); err == nil {
+			if _, err := c.AddWebhook(t.Context(), AddWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -36034,7 +36344,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.AddWebhook(t.Context(), AddWebhookParams{}, AddWebhook{}); err != nil {
+				if _, err := c.AddWebhook(t.Context(), AddWebhook{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -36054,7 +36364,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddWebhook(t.Context(), AddWebhookParams{}, AddWebhook{}); err == nil {
+			if _, err := c.AddWebhook(t.Context(), AddWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -36079,7 +36389,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddWebhook(t.Context(), AddWebhookParams{}, AddWebhook{}); err == nil {
+			if _, err := c.AddWebhook(t.Context(), AddWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -36099,7 +36409,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddWebhook(t.Context(), AddWebhookParams{}, AddWebhook{}); err == nil {
+			if _, err := c.AddWebhook(t.Context(), AddWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -36116,7 +36426,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddWebhook(t.Context(), AddWebhookParams{}, AddWebhook{}); err == nil {
+			if _, err := c.AddWebhook(t.Context(), AddWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -36129,7 +36439,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddWebhook(t.Context(), AddWebhookParams{}, AddWebhook{}); err == nil {
+			if _, err := c.AddWebhook(t.Context(), AddWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -36144,7 +36454,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.AddWebhook(t.Context(), AddWebhookParams{}, AddWebhook{}); err == nil {
+			if _, err := c.AddWebhook(t.Context(), AddWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -36161,6 +36471,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserUpdateWebhook", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -36169,7 +36481,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhookParams{}, UserUpdateWebhook{}); err == nil {
+			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -36189,7 +36501,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhookParams{}, UserUpdateWebhook{}); err == nil {
+			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -36217,7 +36529,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhookParams{}, UserUpdateWebhook{}); err == nil {
+			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -36242,7 +36554,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhookParams{}, UserUpdateWebhook{}); err == nil {
+			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -36260,7 +36572,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhookParams{}, UserUpdateWebhook{}); err != nil {
+				if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhook{}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -36280,7 +36592,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhookParams{}, UserUpdateWebhook{}); err == nil {
+			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -36305,7 +36617,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhookParams{}, UserUpdateWebhook{}); err == nil {
+			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -36325,7 +36637,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhookParams{}, UserUpdateWebhook{}); err == nil {
+			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -36342,7 +36654,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhookParams{}, UserUpdateWebhook{}); err == nil {
+			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -36355,7 +36667,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhookParams{}, UserUpdateWebhook{}); err == nil {
+			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -36370,7 +36682,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhookParams{}, UserUpdateWebhook{}); err == nil {
+			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -36394,7 +36706,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhookParams{}, UserUpdateWebhook{}); err == nil {
+			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -36411,7 +36723,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhookParams{}, UserUpdateWebhook{}); err == nil {
+			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -36424,7 +36736,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhookParams{}, UserUpdateWebhook{}); err == nil {
+			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -36439,7 +36751,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhookParams{}, UserUpdateWebhook{}); err == nil {
+			if _, err := c.UserUpdateWebhook(t.Context(), uuid.Nil(), UserUpdateWebhook{}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -36456,6 +36768,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("UserDeleteWebhook", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -36464,7 +36778,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil(), UserDeleteWebhookParams{}); err == nil {
+			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -36484,7 +36798,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil(), UserDeleteWebhookParams{}); err == nil {
+			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -36512,7 +36826,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil(), UserDeleteWebhookParams{}); err == nil {
+			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -36537,7 +36851,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil(), UserDeleteWebhookParams{}); err == nil {
+			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -36555,7 +36869,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil(), UserDeleteWebhookParams{}); err != nil {
+				if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -36575,7 +36889,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil(), UserDeleteWebhookParams{}); err == nil {
+			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -36600,7 +36914,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil(), UserDeleteWebhookParams{}); err == nil {
+			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -36620,7 +36934,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil(), UserDeleteWebhookParams{}); err == nil {
+			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -36637,7 +36951,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil(), UserDeleteWebhookParams{}); err == nil {
+			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -36650,7 +36964,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil(), UserDeleteWebhookParams{}); err == nil {
+			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -36665,7 +36979,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil(), UserDeleteWebhookParams{}); err == nil {
+			if _, err := c.UserDeleteWebhook(t.Context(), uuid.Nil()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -36682,6 +36996,8 @@ func TestClient_Error(t *testing.T) {
 	t.Run("WorldStateGet", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		t.Run("transport error", func(t *testing.T) {
 			c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
 				func(*http.Request) (*http.Response, error) { return nil, io.EOF },
@@ -36690,7 +37006,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.WorldStateGet(t.Context(), WorldStateGetParams{}); err == nil {
+			if _, err := c.WorldStateGet(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -36710,7 +37026,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.WorldStateGet(t.Context(), WorldStateGetParams{}); err == nil {
+			if _, err := c.WorldStateGet(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -36738,7 +37054,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.WorldStateGet(t.Context(), WorldStateGetParams{}); err == nil {
+			if _, err := c.WorldStateGet(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -36763,7 +37079,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.WorldStateGet(t.Context(), WorldStateGetParams{}); err == nil {
+			if _, err := c.WorldStateGet(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -36781,7 +37097,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.WorldStateGet(t.Context(), WorldStateGetParams{}); err != nil {
+				if _, err := c.WorldStateGet(t.Context()); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -36801,7 +37117,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.WorldStateGet(t.Context(), WorldStateGetParams{}); err == nil {
+			if _, err := c.WorldStateGet(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -36826,7 +37142,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.WorldStateGet(t.Context(), WorldStateGetParams{}); err == nil {
+			if _, err := c.WorldStateGet(t.Context()); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -36843,6 +37159,8 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetUser", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		var got *http.Request
 
 		c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -36856,7 +37174,7 @@ func TestClient_Params(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		_, _ = c.GetUser(t.Context(), GetUserParams{
+		_, _ = c.GetUser(t.Context(), &GetUserParams{
 			UserFields: "userFields",
 		})
 
@@ -36871,6 +37189,8 @@ func TestClient_Params(t *testing.T) {
 	t.Run("ListTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		var got *http.Request
 
 		c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -36884,7 +37204,7 @@ func TestClient_Params(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		_, _ = c.ListTasks(t.Context(), ListTasksParams{
+		_, _ = c.ListTasks(t.Context(), &ListTasksParams{
 			Type:    TaskListTypeCompletedTodos,
 			DueDate: "dueDate",
 		})
@@ -36903,6 +37223,8 @@ func TestClient_Params(t *testing.T) {
 	t.Run("CreateUserTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		var got *http.Request
 
 		c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -36916,7 +37238,7 @@ func TestClient_Params(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		_, _ = c.CreateUserTasks(t.Context(), CreateUserTasksParams{
+		_, _ = c.CreateUserTasks(t.Context(), &CreateUserTasksParams{
 			Type: TaskListTypeCompletedTodos,
 		}, CreateUserTasks{})
 
@@ -36930,6 +37252,8 @@ func TestClient_Params(t *testing.T) {
 	})
 	t.Run("GetUserChallenges", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -36975,6 +37299,8 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetMembersForChallenge", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		var got *http.Request
 
 		c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -37011,6 +37337,8 @@ func TestClient_Params(t *testing.T) {
 	t.Run("ContentGet", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		var got *http.Request
 
 		c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -37024,7 +37352,7 @@ func TestClient_Params(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		_, _ = c.ContentGet(t.Context(), ContentGetParams{
+		_, _ = c.ContentGet(t.Context(), &ContentGetParams{
 			Language: LanguageZhTw,
 		})
 
@@ -37038,6 +37366,8 @@ func TestClient_Params(t *testing.T) {
 	})
 	t.Run("GenerateCoupons", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37066,6 +37396,8 @@ func TestClient_Params(t *testing.T) {
 	})
 	t.Run("GetGroups", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37103,6 +37435,8 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetChat", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		var got *http.Request
 
 		c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -37116,7 +37450,7 @@ func TestClient_Params(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		_, _ = c.GetChat(t.Context(), "", GetChatParams{
+		_, _ = c.GetChat(t.Context(), "", &GetChatParams{
 			Limit:  2.5,
 			Before: "before",
 		})
@@ -37134,6 +37468,8 @@ func TestClient_Params(t *testing.T) {
 	})
 	t.Run("GetInvitesForGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37167,6 +37503,8 @@ func TestClient_Params(t *testing.T) {
 	t.Run("LeaveGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		var got *http.Request
 
 		c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -37194,6 +37532,8 @@ func TestClient_Params(t *testing.T) {
 	})
 	t.Run("GetMembersForGroup", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37231,6 +37571,8 @@ func TestClient_Params(t *testing.T) {
 	t.Run("RemoveGroupMember", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		var got *http.Request
 
 		c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -37259,6 +37601,8 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetPatrons", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		var got *http.Request
 
 		c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -37272,7 +37616,7 @@ func TestClient_Params(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		_, _ = c.GetPatrons(t.Context(), GetPatronsParams{
+		_, _ = c.GetPatrons(t.Context(), &GetPatronsParams{
 			Page: 2.5,
 		})
 
@@ -37286,6 +37630,8 @@ func TestClient_Params(t *testing.T) {
 	})
 	t.Run("GetInboxMessages", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37315,6 +37661,8 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetLookingForParty", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		var got *http.Request
 
 		c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -37328,7 +37676,7 @@ func TestClient_Params(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		_, _ = c.GetLookingForParty(t.Context(), GetLookingForPartyParams{
+		_, _ = c.GetLookingForParty(t.Context(), &GetLookingForPartyParams{
 			Page: 2.5,
 		})
 
@@ -37343,6 +37691,8 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetChallengeTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		var got *http.Request
 
 		c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -37356,7 +37706,7 @@ func TestClient_Params(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		_, _ = c.GetChallengeTasks(t.Context(), uuid.Nil(), GetChallengeTasksParams{
+		_, _ = c.GetChallengeTasks(t.Context(), uuid.Nil(), &GetChallengeTasksParams{
 			Type: SharedTaskListTypeRewards,
 		})
 
@@ -37371,6 +37721,8 @@ func TestClient_Params(t *testing.T) {
 	t.Run("GetGroupTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		var got *http.Request
 
 		c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -37384,7 +37736,7 @@ func TestClient_Params(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		_, _ = c.GetGroupTasks(t.Context(), uuid.Nil(), GetGroupTasksParams{
+		_, _ = c.GetGroupTasks(t.Context(), uuid.Nil(), &GetGroupTasksParams{
 			Type: SharedTaskListTypeRewards,
 		})
 
@@ -37398,6 +37750,8 @@ func TestClient_Params(t *testing.T) {
 	})
 	t.Run("UnlinkAllTasks", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37427,6 +37781,8 @@ func TestClient_Params(t *testing.T) {
 	t.Run("UnlinkOneTask", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		var got *http.Request
 
 		c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -37454,6 +37810,8 @@ func TestClient_Params(t *testing.T) {
 	})
 	t.Run("UserAllocate", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37483,6 +37841,8 @@ func TestClient_Params(t *testing.T) {
 	t.Run("UserChangeClass", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		var got *http.Request
 
 		c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -37511,6 +37871,8 @@ func TestClient_Params(t *testing.T) {
 	t.Run("UserFeed", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		var got *http.Request
 
 		c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -37524,7 +37886,7 @@ func TestClient_Params(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		_, _ = c.UserFeed(t.Context(), "", "", UserFeedParams{
+		_, _ = c.UserFeed(t.Context(), "", "", &UserFeedParams{
 			Amount: 2.5,
 		})
 
@@ -37539,6 +37901,8 @@ func TestClient_Params(t *testing.T) {
 	t.Run("UserSell", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 		var got *http.Request
 
 		c, err := NewClient(WithHTTPClient(&http.Client{Transport: apitest.RoundTripFunc(
@@ -37552,7 +37916,7 @@ func TestClient_Params(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		_, _ = c.UserSell(t.Context(), "", "", UserSellParams{
+		_, _ = c.UserSell(t.Context(), "", "", &UserSellParams{
 			Amount: 2.5,
 		})
 
@@ -37566,6 +37930,8 @@ func TestClient_Params(t *testing.T) {
 	})
 	t.Run("UserUnlock", func(t *testing.T) {
 		t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
+
+		t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
 
 		var got *http.Request
 
@@ -37598,6 +37964,8 @@ func TestClient_Interactions(t *testing.T) {
 	ctx := t.Context()
 	t.Setenv("HABITICA_API_KEY", "00000000-0000-0000-0000-000000000000")
 
+	t.Setenv("HABITICA_API_USER_ID", "00000000-0000-0000-0000-000000000000")
+
 	last := &apitest.LastBody{Next: apitest.Replay(t, "../../api/interactions.json")}
 
 	c, err := NewClient(WithHTTPClient(&http.Client{Transport: last}))
@@ -37605,9 +37973,7 @@ func TestClient_Interactions(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if out, err := c.ListTasks(ctx, ListTasksParams{
-		XAPIUser: uuid.MustParse("00000000-0000-0000-0000-000000000000"),
-	}); err != nil {
+	if out, err := c.ListTasks(ctx, &ListTasksParams{}); err != nil {
 		t.Fatalf("ListTasks: %v", err)
 	} else {
 		apitest.DecodedAsSent(t, "ListTasks", out, last.Body, jsonOpts)
@@ -37617,9 +37983,7 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if out, err := c.GetTaskByID(ctx, uuid.MustParse("2b774d70-ec8b-41c1-8967-eb6b13d962ba"), GetTaskByIDParams{
-		XAPIUser: uuid.MustParse("00000000-0000-0000-0000-000000000000"),
-	}); err != nil {
+	if out, err := c.GetTaskByID(ctx, uuid.MustParse("2b774d70-ec8b-41c1-8967-eb6b13d962ba")); err != nil {
 		t.Fatalf("GetTaskByID: %v", err)
 	} else {
 		apitest.DecodedAsSent(t, "GetTaskByID", out, last.Body, jsonOpts)
@@ -37629,9 +37993,7 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if out, err := c.GetUser(ctx, GetUserParams{
-		XAPIUser: uuid.MustParse("00000000-0000-0000-0000-000000000000"),
-	}); err != nil {
+	if out, err := c.GetUser(ctx, &GetUserParams{}); err != nil {
 		t.Fatalf("GetUser: %v", err)
 	} else {
 		apitest.DecodedAsSent(t, "GetUser", out, last.Body, jsonOpts)
@@ -37641,9 +38003,7 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if out, err := c.ScoreTask(ctx, uuid.MustParse("2b774d70-ec8b-41c1-8967-eb6b13d962ba"), "up", ScoreTaskParams{
-		XAPIUser: uuid.MustParse("00000000-0000-0000-0000-000000000000"),
-	}); err != nil {
+	if out, err := c.ScoreTask(ctx, uuid.MustParse("2b774d70-ec8b-41c1-8967-eb6b13d962ba"), "up"); err != nil {
 		t.Fatalf("ScoreTask: %v", err)
 	} else {
 		apitest.DecodedAsSent(t, "ScoreTask", out, last.Body, jsonOpts)
@@ -37653,17 +38013,13 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if _, err := c.ScoreTask(ctx, uuid.MustParse("4f2d942d-67e8-4cc0-ac08-61962296660b"), "up", ScoreTaskParams{
-		XAPIUser: uuid.MustParse("00000000-0000-0000-0000-000000000000"),
-	}); err == nil {
+	if _, err := c.ScoreTask(ctx, uuid.MustParse("4f2d942d-67e8-4cc0-ac08-61962296660b"), "up"); err == nil {
 		t.Fatal("ScoreTask: expected error")
 	} else if _, ok := errors.AsType[*Error](err); !ok {
 		t.Fatalf("ScoreTask: got: %T, want: *Error", err)
 	}
 
-	if out, err := c.ScoreTask(ctx, uuid.MustParse("488a92c0-164c-445a-be31-1bcb1b04ab04"), "up", ScoreTaskParams{
-		XAPIUser: uuid.MustParse("00000000-0000-0000-0000-000000000000"),
-	}); err != nil {
+	if out, err := c.ScoreTask(ctx, uuid.MustParse("488a92c0-164c-445a-be31-1bcb1b04ab04"), "up"); err != nil {
 		t.Fatalf("ScoreTask: %v", err)
 	} else {
 		apitest.DecodedAsSent(t, "ScoreTask", out, last.Body, jsonOpts)
@@ -37673,9 +38029,8 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if out, err := c.Cast(ctx, "smash", CastParams{
+	if out, err := c.Cast(ctx, "smash", &CastParams{
 		TargetID: uuid.MustParse("f7591dce-398a-4e12-ba23-18542f9f0bef"),
-		XAPIUser: uuid.MustParse("00000000-0000-0000-0000-000000000000"),
 	}); err != nil {
 		t.Fatalf("Cast: %v", err)
 	} else {
@@ -37686,18 +38041,15 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if _, err := c.Cast(ctx, "smash", CastParams{
+	if _, err := c.Cast(ctx, "smash", &CastParams{
 		TargetID: uuid.MustParse("f7591dce-398a-4e12-ba23-18542f9f0bef"),
-		XAPIUser: uuid.MustParse("00000000-0000-0000-0000-000000000000"),
 	}); err == nil {
 		t.Fatal("Cast: expected error")
 	} else if _, ok := errors.AsType[*Error](err); !ok {
 		t.Fatalf("Cast: got: %T, want: *Error", err)
 	}
 
-	if out, err := c.BuyHealthPotion(ctx, BuyHealthPotionParams{
-		XAPIUser: uuid.MustParse("00000000-0000-0000-0000-000000000000"),
-	}); err != nil {
+	if out, err := c.BuyHealthPotion(ctx); err != nil {
 		t.Fatalf("BuyHealthPotion: %v", err)
 	} else {
 		apitest.DecodedAsSent(t, "BuyHealthPotion", out, last.Body, jsonOpts)
@@ -37707,9 +38059,7 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if out, err := c.Cron(ctx, CronParams{
-		XAPIUser: uuid.MustParse("00000000-0000-0000-0000-000000000000"),
-	}); err != nil {
+	if out, err := c.Cron(ctx); err != nil {
 		t.Fatalf("Cron: %v", err)
 	} else {
 		apitest.DecodedAsSent(t, "Cron", out, last.Body, jsonOpts)
@@ -37719,9 +38069,7 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if out, err := c.ScoreTask(ctx, uuid.MustParse("91cf329e-0d0a-4c15-92a0-2e6748a470c9"), "up", ScoreTaskParams{
-		XAPIUser: uuid.MustParse("00000000-0000-0000-0000-000000000000"),
-	}); err != nil {
+	if out, err := c.ScoreTask(ctx, uuid.MustParse("91cf329e-0d0a-4c15-92a0-2e6748a470c9"), "up"); err != nil {
 		t.Fatalf("ScoreTask: %v", err)
 	} else {
 		apitest.DecodedAsSent(t, "ScoreTask", out, last.Body, jsonOpts)
@@ -37731,9 +38079,7 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if out, err := c.ScoreTask(ctx, uuid.MustParse("0278da0a-6af9-47df-b0f6-79846adb3f36"), "up", ScoreTaskParams{
-		XAPIUser: uuid.MustParse("00000000-0000-0000-0000-000000000000"),
-	}); err != nil {
+	if out, err := c.ScoreTask(ctx, uuid.MustParse("0278da0a-6af9-47df-b0f6-79846adb3f36"), "up"); err != nil {
 		t.Fatalf("ScoreTask: %v", err)
 	} else {
 		apitest.DecodedAsSent(t, "ScoreTask", out, last.Body, jsonOpts)
@@ -37743,18 +38089,15 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if _, err := c.ListTasks(ctx, ListTasksParams{
-		Type:     "dailys",
-		XAPIUser: uuid.MustParse("00000000-0000-0000-0000-000000000000"),
+	if _, err := c.ListTasks(ctx, &ListTasksParams{
+		Type: "dailys",
 	}); err == nil {
 		t.Fatal("ListTasks: expected error")
 	} else if _, ok := errors.AsType[*api.ErrorBody](err); !ok {
 		t.Fatalf("ListTasks: got: %T, want: *api.ErrorBody", err)
 	}
 
-	if out, err := c.ScoreTask(ctx, uuid.MustParse("466efa39-c62b-4a76-821b-cc829e27f578"), "up", ScoreTaskParams{
-		XAPIUser: uuid.MustParse("00000000-0000-0000-0000-000000000000"),
-	}); err != nil {
+	if out, err := c.ScoreTask(ctx, uuid.MustParse("466efa39-c62b-4a76-821b-cc829e27f578"), "up"); err != nil {
 		t.Fatalf("ScoreTask: %v", err)
 	} else {
 		apitest.DecodedAsSent(t, "ScoreTask", out, last.Body, jsonOpts)
@@ -37764,9 +38107,7 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if out, err := c.GetUser(ctx, GetUserParams{
-		XAPIUser: uuid.MustParse("00000000-0000-0000-0000-000000000000"),
-	}); err != nil {
+	if out, err := c.GetUser(ctx, &GetUserParams{}); err != nil {
 		t.Fatalf("GetUser: %v", err)
 	} else {
 		apitest.DecodedAsSent(t, "GetUser", out, last.Body, jsonOpts)
@@ -37776,9 +38117,7 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if out, err := c.ListTags(ctx, ListTagsParams{
-		XAPIUser: uuid.MustParse("00000000-0000-0000-0000-000000000000"),
-	}); err != nil {
+	if out, err := c.ListTags(ctx); err != nil {
 		t.Fatalf("ListTags: %v", err)
 	} else {
 		apitest.DecodedAsSent(t, "ListTags", out, last.Body, jsonOpts)
@@ -37788,9 +38127,7 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if out, err := c.AddTagToTask(ctx, uuid.MustParse("5daec0b6-0197-457d-af50-1e1712c059a0"), uuid.MustParse("ba455bc0-301e-43f8-b219-5088e63e8c18"), AddTagToTaskParams{
-		XAPIUser: uuid.MustParse("00000000-0000-0000-0000-000000000000"),
-	}); err != nil {
+	if out, err := c.AddTagToTask(ctx, uuid.MustParse("5daec0b6-0197-457d-af50-1e1712c059a0"), uuid.MustParse("ba455bc0-301e-43f8-b219-5088e63e8c18")); err != nil {
 		t.Fatalf("AddTagToTask: %v", err)
 	} else {
 		apitest.DecodedAsSent(t, "AddTagToTask", out, last.Body, jsonOpts)
