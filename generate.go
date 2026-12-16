@@ -5,4 +5,4 @@ package habitica
 //go:generate go tool openapi-enrich -trim-examples=20
 //go:generate go tool openapi-flatten
 //go:generate go tool openapi-compress -trim-examples=3
-//go:generate go tool openapi-codegen -client -debug -agent "Habitica API Library (github.com/go-api-libs/habitica)"
+//go:generate go tool openapi-codegen -client -fake -debug -agent "Habitica API Library (github.com/go-api-libs/habitica)"
