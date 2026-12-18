@@ -5637,12 +5637,12 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
-	mux.HandleFunc(fmt.Sprintf("GET %s%s", pathPrefix, "/challenges/{s1}/{s2}"), dispatch(pathPrefix, []route{
+	mux.HandleFunc(fmt.Sprintf("GET %s/{route_rest...}", pathPrefix), dispatch(pathPrefix, []route{
 		{segments: []string{"challenges", "groups", "{groupId}"}, handle: grouped["GetGroupChallenges"]},
 		{segments: []string{"challenges", "{challengeId}", "members"}, handle: grouped["GetMembersForChallenge"]},
 	}))
 
-	mux.HandleFunc(fmt.Sprintf("POST %s%s", pathPrefix, "/tasks/{s1}/{s2}"), dispatch(pathPrefix, []route{
+	mux.HandleFunc(fmt.Sprintf("POST %s/{route_rest...}", pathPrefix), dispatch(pathPrefix, []route{
 		{segments: []string{"tasks", "challenge", "{challengeId}"}, handle: grouped["CreateChallengeTasks"]},
 		{segments: []string{"tasks", "group", "{groupId}"}, handle: grouped["CreateGroupTasks"]},
 		{segments: []string{"tasks", "unlink-all", "{challengeId}"}, handle: grouped["UnlinkAllTasks"]},
@@ -5652,8 +5652,8 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 	}))
 }
 
-// route is an operation of a group whose patterns an [http.ServeMux] refuses together, and the segments of its path:
-// a literal, or a wildcard in braces.
+// route is an operation the server routes itself, as an [http.ServeMux] cannot, and the segments of its path: a
+// literal, a wildcard in braces, or one that takes the rest of the path, as {path...}.
 type route struct {
 	segments []string
 	handle   http.HandlerFunc
@@ -5671,9 +5671,17 @@ func dispatch(prefix string, routes []route) http.HandlerFunc {
 			}
 
 			for i, s := range rt.segments {
-				if name, ok := strings.CutPrefix(s, "{"); ok {
-					r.SetPathValue(strings.TrimSuffix(name, "}"), parts[i])
+				name, ok := strings.CutPrefix(s, "{")
+				if !ok {
+					continue
 				}
+
+				if name, rest := strings.CutSuffix(name, "...}"); rest {
+					r.SetPathValue(name, strings.Join(parts[i:], "/"))
+					break
+				}
+
+				r.SetPathValue(strings.TrimSuffix(name, "}"), parts[i])
 			}
 
 			rt.handle(w, r)
@@ -5685,19 +5693,20 @@ func dispatch(prefix string, routes []route) http.HandlerFunc {
 	}
 }
 
-// matches reports whether parts, the segments of a path, are those segments: each literal the same.
+// matches reports whether parts, the segments of a path, are those segments: each literal the same, and a wildcard
+// that takes the rest of the path taking what is left.
 func matches(segments, parts []string) bool {
-	if len(segments) != len(parts) {
-		return false
-	}
-
 	for i, s := range segments {
-		if !strings.HasPrefix(s, "{") && s != parts[i] {
+		if strings.HasSuffix(s, "...}") {
+			return true
+		}
+
+		if i == len(parts) || !strings.HasPrefix(s, "{") && s != parts[i] {
 			return false
 		}
 	}
 
-	return true
+	return len(segments) == len(parts)
 }
 
 // parseGetUserArgs reads the path and query parameters of GetUser from req.
