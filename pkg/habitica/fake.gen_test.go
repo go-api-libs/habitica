@@ -14,6 +14,7 @@ import (
 	"uuid"
 
 	"github.com/go-api-libs/api"
+	"github.com/go-api-libs/api/server"
 )
 
 // TestFake_Unimplemented calls each operation through the server of a fake that implements none: the server must read
@@ -42,7 +43,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	}
 
 	t.Run("GetUser", func(t *testing.T) {
-		_, err := c.GetUser(t.Context(), nil)
+		_, err := c.GetUser(t.Context(), &GetUserParams{UserFields: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -63,14 +64,14 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("ListTasks", func(t *testing.T) {
-		_, err := c.ListTasks(t.Context(), nil)
+		_, err := c.ListTasks(t.Context(), &ListTasksParams{Type: TaskListTypeHabits, DueDate: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("CreateUserTasks", func(t *testing.T) {
-		_, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{})
+		_, err := c.CreateUserTasks(t.Context(), &CreateUserTasksParams{Type: TaskListTypeHabits}, CreateUserTasks{})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -105,7 +106,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("Cast", func(t *testing.T) {
-		_, err := c.Cast(t.Context(), SpellIDFireball, nil)
+		_, err := c.Cast(t.Context(), SpellIDFireball, &CastParams{TargetID: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -162,6 +163,13 @@ func TestFake_Unimplemented(t *testing.T) {
 
 	t.Run("GetGroupChallenges", func(t *testing.T) {
 		_, err := c.GetGroupChallenges(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"))
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("GetUserChallenges", func(t *testing.T) {
+		_, err := c.GetUserChallenges(t.Context(), GetUserChallengesParams{Page: 1.5, Member: "sample", Owned: "sample", Search: "sample", Categories: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -230,6 +238,13 @@ func TestFake_Unimplemented(t *testing.T) {
 		}
 	})
 
+	t.Run("GetMembersForChallenge", func(t *testing.T) {
+		_, err := c.GetMembersForChallenge(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), GetMembersForChallengeParams{LastID: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), Limit: 1.5, IncludeTasks: true, IncludeAllPublicFields: true})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
 	t.Run("GetChallengeMemberProgress", func(t *testing.T) {
 		_, err := c.GetChallengeMemberProgress(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"))
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
@@ -245,7 +260,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("ContentGet", func(t *testing.T) {
-		_, err := c.ContentGet(t.Context(), nil)
+		_, err := c.ContentGet(t.Context(), &ContentGetParams{Language: LanguageBg})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -260,6 +275,13 @@ func TestFake_Unimplemented(t *testing.T) {
 
 	t.Run("RedeemCouponCode", func(t *testing.T) {
 		_, err := c.RedeemCouponCode(t.Context(), "sample")
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("GenerateCoupons", func(t *testing.T) {
+		_, err := c.GenerateCoupons(t.Context(), EventWondercon, GenerateCouponsParams{Count: 1.5})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -281,6 +303,13 @@ func TestFake_Unimplemented(t *testing.T) {
 
 	t.Run("GroupMoveTask", func(t *testing.T) {
 		_, err := c.GroupMoveTask(t.Context(), "sample", uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), 1.5)
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("GetGroups", func(t *testing.T) {
+		_, err := c.GetGroups(t.Context(), GetGroupsParams{Type: "sample", Paginate: PaginateTrue, Page: 1.5})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -322,7 +351,14 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetChat", func(t *testing.T) {
-		_, err := c.GetChat(t.Context(), "sample", nil)
+		_, err := c.GetChat(t.Context(), "sample", &GetChatParams{Limit: 1.5, Before: "sample"})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("PostChat", func(t *testing.T) {
+		_, err := c.PostChat(t.Context(), "sample", PostChatParams{PreviousMsg: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")}, PostChat{})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -330,6 +366,13 @@ func TestFake_Unimplemented(t *testing.T) {
 
 	t.Run("SeenChat", func(t *testing.T) {
 		_, err := c.SeenChat(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"))
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("DeleteChat", func(t *testing.T) {
+		_, err := c.DeleteChat(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), DeleteChatParams{PreviousMsg: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -363,8 +406,29 @@ func TestFake_Unimplemented(t *testing.T) {
 		}
 	})
 
+	t.Run("GetInvitesForGroup", func(t *testing.T) {
+		_, err := c.GetInvitesForGroup(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), GetInvitesForGroupParams{LastID: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), Limit: 1.5, IncludeAllPublicFields: true})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
 	t.Run("JoinGroup", func(t *testing.T) {
 		_, err := c.JoinGroup(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"))
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("LeaveGroup", func(t *testing.T) {
+		_, err := c.LeaveGroup(t.Context(), "sample", LeaveGroupParams{Keep: KeepTasksRemoveAll}, LeaveGroup{})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("GetMembersForGroup", func(t *testing.T) {
+		_, err := c.GetMembersForGroup(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), GetMembersForGroupParams{LastID: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), Limit: 1.5, IncludeAllPublicFields: true, IncludeTasks: true})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -433,6 +497,13 @@ func TestFake_Unimplemented(t *testing.T) {
 		}
 	})
 
+	t.Run("RemoveGroupMember", func(t *testing.T) {
+		_, err := c.RemoveGroupMember(t.Context(), "sample", uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), RemoveGroupMemberParams{Message: "sample"})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
 	t.Run("GetHeroes", func(t *testing.T) {
 		_, err := c.GetHeroes(t.Context())
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
@@ -462,14 +533,21 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetPatrons", func(t *testing.T) {
-		_, err := c.GetPatrons(t.Context(), nil)
+		_, err := c.GetPatrons(t.Context(), &GetPatronsParams{Page: 1.5})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("GetInboxMessages", func(t *testing.T) {
+		_, err := c.GetInboxMessages(t.Context(), GetInboxMessagesParams{Page: 1.5, Conversation: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetLookingForParty", func(t *testing.T) {
-		_, err := c.GetLookingForParty(t.Context(), nil)
+		_, err := c.GetLookingForParty(t.Context(), &GetLookingForPartyParams{Page: 1.5})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -616,7 +694,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetChallengeTasks", func(t *testing.T) {
-		_, err := c.GetChallengeTasks(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), nil)
+		_, err := c.GetChallengeTasks(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), &GetChallengeTasksParams{Type: SharedTaskListTypeHabits})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -637,7 +715,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetGroupTasks", func(t *testing.T) {
-		_, err := c.GetGroupTasks(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), nil)
+		_, err := c.GetGroupTasks(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), &GetGroupTasksParams{Type: SharedTaskListTypeHabits})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -645,6 +723,20 @@ func TestFake_Unimplemented(t *testing.T) {
 
 	t.Run("CreateGroupTasks", func(t *testing.T) {
 		_, err := c.CreateGroupTasks(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"))
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("UnlinkAllTasks", func(t *testing.T) {
+		_, err := c.UnlinkAllTasks(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), UnlinkAllTasksParams{Keep: KeepTasksRemoveAll})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("UnlinkOneTask", func(t *testing.T) {
+		_, err := c.UnlinkOneTask(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), UnlinkOneTaskParams{Keep: KeepTaskKeep})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -701,6 +793,13 @@ func TestFake_Unimplemented(t *testing.T) {
 
 	t.Run("UnassignTask", func(t *testing.T) {
 		_, err := c.UnassignTask(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"))
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("UserAllocate", func(t *testing.T) {
+		_, err := c.UserAllocate(t.Context(), UserAllocateParams{Stat: StatStr})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -825,6 +924,13 @@ func TestFake_Unimplemented(t *testing.T) {
 		}
 	})
 
+	t.Run("UserChangeClass", func(t *testing.T) {
+		_, err := c.UserChangeClass(t.Context(), UserChangeClassParams{Class: "sample"})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
 	t.Run("SetCustomDayStart", func(t *testing.T) {
 		_, err := c.SetCustomDayStart(t.Context(), SetCustomDayStart{})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
@@ -847,7 +953,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("UserFeed", func(t *testing.T) {
-		_, err := c.UserFeed(t.Context(), "sample", "sample", nil)
+		_, err := c.UserFeed(t.Context(), "sample", "sample", &UserFeedParams{Amount: 1.5})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -980,7 +1086,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("UserSell", func(t *testing.T) {
-		_, err := c.UserSell(t.Context(), SellTypeEggs, "sample", nil)
+		_, err := c.UserSell(t.Context(), SellTypeEggs, "sample", &UserSellParams{Amount: 1.5})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -995,6 +1101,13 @@ func TestFake_Unimplemented(t *testing.T) {
 
 	t.Run("StatSync", func(t *testing.T) {
 		_, err := c.StatSync(t.Context())
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("UserUnlock", func(t *testing.T) {
+		_, err := c.UserUnlock(t.Context(), UserUnlockParams{Path: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -1111,6 +1224,10 @@ func (answering) GetGroupChallenges(context.Context, uuid.UUID) (*DataResponse, 
 	return new(DataResponse), nil
 }
 
+func (answering) GetUserChallenges(context.Context, GetUserChallengesParams) (*DataResponse, error) {
+	return new(DataResponse), nil
+}
+
 func (answering) GetChallenge(context.Context, uuid.UUID) (*DataResponse, error) {
 	return new(DataResponse), nil
 }
@@ -1147,6 +1264,10 @@ func (answering) LeaveChallenge(context.Context, uuid.UUID, LeaveChallenge) (*Da
 	return new(DataResponse), nil
 }
 
+func (answering) GetMembersForChallenge(context.Context, uuid.UUID, GetMembersForChallengeParams) (*DataResponse, error) {
+	return new(DataResponse), nil
+}
+
 func (answering) GetChallengeMemberProgress(context.Context, uuid.UUID, uuid.UUID) (*DataResponse, error) {
 	return new(DataResponse), nil
 }
@@ -1167,6 +1288,10 @@ func (answering) RedeemCouponCode(context.Context, string) (*DataResponse, error
 	return new(DataResponse), nil
 }
 
+func (answering) GenerateCoupons(context.Context, Event, GenerateCouponsParams) (*DataResponse, error) {
+	return new(DataResponse), nil
+}
+
 func (answering) ValidateCoupon(context.Context, string) (*DataResponse, error) {
 	return new(DataResponse), nil
 }
@@ -1176,6 +1301,10 @@ func (answering) GetGroupPlans(context.Context) (*DataResponse, error) {
 }
 
 func (answering) GroupMoveTask(context.Context, string, uuid.UUID, float64) (*DataResponse, error) {
+	return new(DataResponse), nil
+}
+
+func (answering) GetGroups(context.Context, GetGroupsParams) (*DataResponse, error) {
 	return new(DataResponse), nil
 }
 
@@ -1203,7 +1332,15 @@ func (answering) GetChat(context.Context, string, *GetChatParams) (*DataResponse
 	return new(DataResponse), nil
 }
 
+func (answering) PostChat(context.Context, string, PostChatParams, PostChat) (*DataResponse, error) {
+	return new(DataResponse), nil
+}
+
 func (answering) SeenChat(context.Context, uuid.UUID) (*DataResponse, error) {
+	return new(DataResponse), nil
+}
+
+func (answering) DeleteChat(context.Context, uuid.UUID, uuid.UUID, DeleteChatParams) (*DataResponse, error) {
 	return new(DataResponse), nil
 }
 
@@ -1223,7 +1360,19 @@ func (answering) InviteToGroup(context.Context, string, InviteToGroup) (*DataRes
 	return new(DataResponse), nil
 }
 
+func (answering) GetInvitesForGroup(context.Context, uuid.UUID, GetInvitesForGroupParams) (*DataResponse, error) {
+	return new(DataResponse), nil
+}
+
 func (answering) JoinGroup(context.Context, uuid.UUID) (*DataResponse, error) {
+	return new(DataResponse), nil
+}
+
+func (answering) LeaveGroup(context.Context, string, LeaveGroupParams, LeaveGroup) (*DataResponse, error) {
+	return new(DataResponse), nil
+}
+
+func (answering) GetMembersForGroup(context.Context, uuid.UUID, GetMembersForGroupParams) (*DataResponse, error) {
 	return new(DataResponse), nil
 }
 
@@ -1263,6 +1412,10 @@ func (answering) RemoveGroupManager(context.Context, uuid.UUID, GroupManager) (*
 	return new(DataResponse), nil
 }
 
+func (answering) RemoveGroupMember(context.Context, string, uuid.UUID, RemoveGroupMemberParams) (*DataResponse, error) {
+	return new(DataResponse), nil
+}
+
 func (answering) GetHeroes(context.Context) (*DataResponse, error) {
 	return new(DataResponse), nil
 }
@@ -1280,6 +1433,10 @@ func (answering) UpdateHero(context.Context, uuid.UUID) (*DataResponse, error) {
 }
 
 func (answering) GetPatrons(context.Context, *GetPatronsParams) (*DataResponse, error) {
+	return new(DataResponse), nil
+}
+
+func (answering) GetInboxMessages(context.Context, GetInboxMessagesParams) (*DataResponse, error) {
 	return new(DataResponse), nil
 }
 
@@ -1387,6 +1544,14 @@ func (answering) CreateGroupTasks(context.Context, uuid.UUID) (*DataResponse, er
 	return new(DataResponse), nil
 }
 
+func (answering) UnlinkAllTasks(context.Context, uuid.UUID, UnlinkAllTasksParams) (*DataResponse, error) {
+	return new(DataResponse), nil
+}
+
+func (answering) UnlinkOneTask(context.Context, uuid.UUID, UnlinkOneTaskParams) (*DataResponse, error) {
+	return new(DataResponse), nil
+}
+
 func (answering) AssignTask(context.Context, uuid.UUID, AssignTask) (*DataResponse, error) {
 	return new(DataResponse), nil
 }
@@ -1416,6 +1581,10 @@ func (answering) TaskNeedsWork(context.Context, uuid.UUID, uuid.UUID) (*DataResp
 }
 
 func (answering) UnassignTask(context.Context, uuid.UUID, uuid.UUID) (*DataResponse, error) {
+	return new(DataResponse), nil
+}
+
+func (answering) UserAllocate(context.Context, UserAllocateParams) (*DataResponse, error) {
 	return new(DataResponse), nil
 }
 
@@ -1484,6 +1653,10 @@ func (answering) UserBuySpecialSpell(context.Context, string) (*DataResponse, er
 }
 
 func (answering) UserBuy(context.Context, string) (*DataResponse, error) {
+	return new(DataResponse), nil
+}
+
+func (answering) UserChangeClass(context.Context, UserChangeClassParams) (*DataResponse, error) {
 	return new(DataResponse), nil
 }
 
@@ -1587,6 +1760,10 @@ func (answering) StatSync(context.Context) (*DataResponse, error) {
 	return new(DataResponse), nil
 }
 
+func (answering) UserUnlock(context.Context, UserUnlockParams) (*DataResponse, error) {
+	return new(DataResponse), nil
+}
+
 func (answering) UserGetWebhook(context.Context) (*DataResponse, error) {
 	return new(DataResponse), nil
 }
@@ -1633,7 +1810,7 @@ func TestFake_Answered(t *testing.T) {
 	}
 
 	t.Run("GetUser", func(t *testing.T) {
-		if _, err := c.GetUser(t.Context(), nil); err != nil {
+		if _, err := c.GetUser(t.Context(), &GetUserParams{UserFields: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1651,13 +1828,13 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("ListTasks", func(t *testing.T) {
-		if _, err := c.ListTasks(t.Context(), nil); err != nil {
+		if _, err := c.ListTasks(t.Context(), &ListTasksParams{Type: TaskListTypeHabits, DueDate: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("CreateUserTasks", func(t *testing.T) {
-		if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err != nil {
+		if _, err := c.CreateUserTasks(t.Context(), &CreateUserTasksParams{Type: TaskListTypeHabits}, CreateUserTasks{}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1687,7 +1864,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("Cast", func(t *testing.T) {
-		if _, err := c.Cast(t.Context(), SpellIDFireball, nil); err != nil {
+		if _, err := c.Cast(t.Context(), SpellIDFireball, &CastParams{TargetID: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1736,6 +1913,12 @@ func TestFake_Answered(t *testing.T) {
 
 	t.Run("GetGroupChallenges", func(t *testing.T) {
 		if _, err := c.GetGroupChallenges(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("GetUserChallenges", func(t *testing.T) {
+		if _, err := c.GetUserChallenges(t.Context(), GetUserChallengesParams{Page: 1.5, Member: "sample", Owned: "sample", Search: "sample", Categories: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1794,6 +1977,12 @@ func TestFake_Answered(t *testing.T) {
 		}
 	})
 
+	t.Run("GetMembersForChallenge", func(t *testing.T) {
+		if _, err := c.GetMembersForChallenge(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), GetMembersForChallengeParams{LastID: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), Limit: 1.5, IncludeTasks: true, IncludeAllPublicFields: true}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
 	t.Run("GetChallengeMemberProgress", func(t *testing.T) {
 		if _, err := c.GetChallengeMemberProgress(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")); err != nil {
 			t.Fatal(err)
@@ -1807,7 +1996,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("ContentGet", func(t *testing.T) {
-		if _, err := c.ContentGet(t.Context(), nil); err != nil {
+		if _, err := c.ContentGet(t.Context(), &ContentGetParams{Language: LanguageBg}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1820,6 +2009,12 @@ func TestFake_Answered(t *testing.T) {
 
 	t.Run("RedeemCouponCode", func(t *testing.T) {
 		if _, err := c.RedeemCouponCode(t.Context(), "sample"); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("GenerateCoupons", func(t *testing.T) {
+		if _, err := c.GenerateCoupons(t.Context(), EventWondercon, GenerateCouponsParams{Count: 1.5}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1838,6 +2033,12 @@ func TestFake_Answered(t *testing.T) {
 
 	t.Run("GroupMoveTask", func(t *testing.T) {
 		if _, err := c.GroupMoveTask(t.Context(), "sample", uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), 1.5); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("GetGroups", func(t *testing.T) {
+		if _, err := c.GetGroups(t.Context(), GetGroupsParams{Type: "sample", Paginate: PaginateTrue, Page: 1.5}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1873,13 +2074,25 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GetChat", func(t *testing.T) {
-		if _, err := c.GetChat(t.Context(), "sample", nil); err != nil {
+		if _, err := c.GetChat(t.Context(), "sample", &GetChatParams{Limit: 1.5, Before: "sample"}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("PostChat", func(t *testing.T) {
+		if _, err := c.PostChat(t.Context(), "sample", PostChatParams{PreviousMsg: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")}, PostChat{}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("SeenChat", func(t *testing.T) {
 		if _, err := c.SeenChat(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("DeleteChat", func(t *testing.T) {
+		if _, err := c.DeleteChat(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), DeleteChatParams{PreviousMsg: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1908,8 +2121,26 @@ func TestFake_Answered(t *testing.T) {
 		}
 	})
 
+	t.Run("GetInvitesForGroup", func(t *testing.T) {
+		if _, err := c.GetInvitesForGroup(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), GetInvitesForGroupParams{LastID: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), Limit: 1.5, IncludeAllPublicFields: true}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
 	t.Run("JoinGroup", func(t *testing.T) {
 		if _, err := c.JoinGroup(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("LeaveGroup", func(t *testing.T) {
+		if _, err := c.LeaveGroup(t.Context(), "sample", LeaveGroupParams{Keep: KeepTasksRemoveAll}, LeaveGroup{}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("GetMembersForGroup", func(t *testing.T) {
+		if _, err := c.GetMembersForGroup(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), GetMembersForGroupParams{LastID: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), Limit: 1.5, IncludeAllPublicFields: true, IncludeTasks: true}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1968,6 +2199,12 @@ func TestFake_Answered(t *testing.T) {
 		}
 	})
 
+	t.Run("RemoveGroupMember", func(t *testing.T) {
+		if _, err := c.RemoveGroupMember(t.Context(), "sample", uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), RemoveGroupMemberParams{Message: "sample"}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
 	t.Run("GetHeroes", func(t *testing.T) {
 		if _, err := c.GetHeroes(t.Context()); err != nil {
 			t.Fatal(err)
@@ -1993,13 +2230,19 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GetPatrons", func(t *testing.T) {
-		if _, err := c.GetPatrons(t.Context(), nil); err != nil {
+		if _, err := c.GetPatrons(t.Context(), &GetPatronsParams{Page: 1.5}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("GetInboxMessages", func(t *testing.T) {
+		if _, err := c.GetInboxMessages(t.Context(), GetInboxMessagesParams{Page: 1.5, Conversation: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetLookingForParty", func(t *testing.T) {
-		if _, err := c.GetLookingForParty(t.Context(), nil); err != nil {
+		if _, err := c.GetLookingForParty(t.Context(), &GetLookingForPartyParams{Page: 1.5}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2125,7 +2368,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GetChallengeTasks", func(t *testing.T) {
-		if _, err := c.GetChallengeTasks(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), nil); err != nil {
+		if _, err := c.GetChallengeTasks(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), &GetChallengeTasksParams{Type: SharedTaskListTypeHabits}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2143,13 +2386,25 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GetGroupTasks", func(t *testing.T) {
-		if _, err := c.GetGroupTasks(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), nil); err != nil {
+		if _, err := c.GetGroupTasks(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), &GetGroupTasksParams{Type: SharedTaskListTypeHabits}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("CreateGroupTasks", func(t *testing.T) {
 		if _, err := c.CreateGroupTasks(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("UnlinkAllTasks", func(t *testing.T) {
+		if _, err := c.UnlinkAllTasks(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), UnlinkAllTasksParams{Keep: KeepTasksRemoveAll}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("UnlinkOneTask", func(t *testing.T) {
+		if _, err := c.UnlinkOneTask(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), UnlinkOneTaskParams{Keep: KeepTaskKeep}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2198,6 +2453,12 @@ func TestFake_Answered(t *testing.T) {
 
 	t.Run("UnassignTask", func(t *testing.T) {
 		if _, err := c.UnassignTask(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("UserAllocate", func(t *testing.T) {
+		if _, err := c.UserAllocate(t.Context(), UserAllocateParams{Stat: StatStr}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2304,6 +2565,12 @@ func TestFake_Answered(t *testing.T) {
 		}
 	})
 
+	t.Run("UserChangeClass", func(t *testing.T) {
+		if _, err := c.UserChangeClass(t.Context(), UserChangeClassParams{Class: "sample"}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
 	t.Run("SetCustomDayStart", func(t *testing.T) {
 		if _, err := c.SetCustomDayStart(t.Context(), SetCustomDayStart{}); err != nil {
 			t.Fatal(err)
@@ -2323,7 +2590,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("UserFeed", func(t *testing.T) {
-		if _, err := c.UserFeed(t.Context(), "sample", "sample", nil); err != nil {
+		if _, err := c.UserFeed(t.Context(), "sample", "sample", &UserFeedParams{Amount: 1.5}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2437,7 +2704,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("UserSell", func(t *testing.T) {
-		if _, err := c.UserSell(t.Context(), SellTypeEggs, "sample", nil); err != nil {
+		if _, err := c.UserSell(t.Context(), SellTypeEggs, "sample", &UserSellParams{Amount: 1.5}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2450,6 +2717,12 @@ func TestFake_Answered(t *testing.T) {
 
 	t.Run("StatSync", func(t *testing.T) {
 		if _, err := c.StatSync(t.Context()); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("UserUnlock", func(t *testing.T) {
+		if _, err := c.UserUnlock(t.Context(), UserUnlockParams{Path: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2483,4 +2756,973 @@ func TestFake_Answered(t *testing.T) {
 			t.Fatal(err)
 		}
 	})
+}
+
+// TestFake_BadRequest sends each parameter the server parses a value it cannot read, every other one valid: the
+// server must refuse the request before the fake is asked.
+func TestFake_BadRequest(t *testing.T) {
+	mux := http.NewServeMux()
+	RegisterService(UnimplementedService{}, mux, "/api/v3")
+
+	t.Run("GetTaskByID/taskId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/tasks/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("UpdateTask/taskId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("PUT", "/api/v3/tasks/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DeleteTask/taskId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("DELETE", "/api/v3/tasks/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ScoreTask/taskId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/tasks/x/score/sample", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("Cast/targetId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/user/class/cast/sample?targetId=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AddTagToTask/taskId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/tasks/x/tags/6344e926-01ed-4659-81e8-ea3174a9c351", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AddTagToTask/tagId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/tasks/6344e926-01ed-4659-81e8-ea3174a9c351/tags/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("RemoveTagFromTask/taskId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("DELETE", "/api/v3/tasks/x/tags/6344e926-01ed-4659-81e8-ea3174a9c351", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("RemoveTagFromTask/tagId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("DELETE", "/api/v3/tasks/6344e926-01ed-4659-81e8-ea3174a9c351/tags/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetGroupChallenges/groupId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/challenges/groups/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetUserChallenges/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/challenges/user?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetChallenge/challengeId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/challenges/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("UpdateChallenge/challengeId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("PUT", "/api/v3/challenges/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DeleteChallenge/challengeId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("DELETE", "/api/v3/challenges/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ClearFlagsChallenge/challengeId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/challenges/x/clearflags", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("CloneChallenge/challengeId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/challenges/x/clone", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ExportChallengeCsv/challengeId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/challenges/x/export/csv", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("FlagChallenge/challengeId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/challenges/x/flag", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("JoinChallenge/challengeId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/challenges/x/join", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("LeaveChallenge/challengeId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/challenges/x/leave", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetMembersForChallenge/challengeId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/challenges/x/members?lastId=6344e926-01ed-4659-81e8-ea3174a9c351&limit=1.5&includeTasks=true&includeAllPublicFields=true", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetMembersForChallenge/lastId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/challenges/6344e926-01ed-4659-81e8-ea3174a9c351/members?lastId=x&limit=1.5&includeTasks=true&includeAllPublicFields=true", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetMembersForChallenge/limit", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/challenges/6344e926-01ed-4659-81e8-ea3174a9c351/members?lastId=6344e926-01ed-4659-81e8-ea3174a9c351&limit=x&includeTasks=true&includeAllPublicFields=true", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetMembersForChallenge/includeTasks", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/challenges/6344e926-01ed-4659-81e8-ea3174a9c351/members?lastId=6344e926-01ed-4659-81e8-ea3174a9c351&limit=1.5&includeTasks=x&includeAllPublicFields=true", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetMembersForChallenge/includeAllPublicFields", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/challenges/6344e926-01ed-4659-81e8-ea3174a9c351/members?lastId=6344e926-01ed-4659-81e8-ea3174a9c351&limit=1.5&includeTasks=true&includeAllPublicFields=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetChallengeMemberProgress/challengeId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/challenges/x/members/6344e926-01ed-4659-81e8-ea3174a9c351", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetChallengeMemberProgress/memberId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/challenges/6344e926-01ed-4659-81e8-ea3174a9c351/members/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SelectChallengeWinner/challengeId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/challenges/x/selectWinner/6344e926-01ed-4659-81e8-ea3174a9c351", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SelectChallengeWinner/winnerId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/challenges/6344e926-01ed-4659-81e8-ea3174a9c351/selectWinner/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GenerateCoupons/count", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/coupons/generate/sample?count=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GroupMoveTask/taskId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/group/sample/tasks/x/move/to/1.5", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GroupMoveTask/position", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/group/sample/tasks/6344e926-01ed-4659-81e8-ea3174a9c351/move/to/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetGroups/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/groups?type=sample&page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AddGroupManager/groupId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/groups/x/add-manager", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetChat/limit", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/groups/sample/chat?limit=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("PostChat/previousMsg", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/groups/sample/chat?previousMsg=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SeenChat/groupId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/groups/x/chat/seen", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DeleteChat/groupId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("DELETE", "/api/v3/groups/x/chat/6344e926-01ed-4659-81e8-ea3174a9c351?previousMsg=6344e926-01ed-4659-81e8-ea3174a9c351", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DeleteChat/chatId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("DELETE", "/api/v3/groups/6344e926-01ed-4659-81e8-ea3174a9c351/chat/x?previousMsg=6344e926-01ed-4659-81e8-ea3174a9c351", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DeleteChat/previousMsg", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("DELETE", "/api/v3/groups/6344e926-01ed-4659-81e8-ea3174a9c351/chat/6344e926-01ed-4659-81e8-ea3174a9c351?previousMsg=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ClearFlags/groupId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/groups/x/chat/6344e926-01ed-4659-81e8-ea3174a9c351/clearflags", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ClearFlags/chatId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/groups/6344e926-01ed-4659-81e8-ea3174a9c351/chat/x/clearflags", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("FlagChat/groupId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/groups/x/chat/6344e926-01ed-4659-81e8-ea3174a9c351/flag", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("FlagChat/chatId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/groups/6344e926-01ed-4659-81e8-ea3174a9c351/chat/x/flag", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("LikeChat/groupId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/groups/x/chat/6344e926-01ed-4659-81e8-ea3174a9c351/like", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("LikeChat/chatId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/groups/6344e926-01ed-4659-81e8-ea3174a9c351/chat/x/like", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetInvitesForGroup/groupId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/groups/x/invites?lastId=6344e926-01ed-4659-81e8-ea3174a9c351&limit=1.5&includeAllPublicFields=true", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetInvitesForGroup/lastId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/groups/6344e926-01ed-4659-81e8-ea3174a9c351/invites?lastId=x&limit=1.5&includeAllPublicFields=true", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetInvitesForGroup/limit", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/groups/6344e926-01ed-4659-81e8-ea3174a9c351/invites?lastId=6344e926-01ed-4659-81e8-ea3174a9c351&limit=x&includeAllPublicFields=true", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetInvitesForGroup/includeAllPublicFields", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/groups/6344e926-01ed-4659-81e8-ea3174a9c351/invites?lastId=6344e926-01ed-4659-81e8-ea3174a9c351&limit=1.5&includeAllPublicFields=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("JoinGroup/groupId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/groups/x/join", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetMembersForGroup/groupId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/groups/x/members?lastId=6344e926-01ed-4659-81e8-ea3174a9c351&limit=1.5&includeAllPublicFields=true&includeTasks=true", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetMembersForGroup/lastId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/groups/6344e926-01ed-4659-81e8-ea3174a9c351/members?lastId=x&limit=1.5&includeAllPublicFields=true&includeTasks=true", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetMembersForGroup/limit", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/groups/6344e926-01ed-4659-81e8-ea3174a9c351/members?lastId=6344e926-01ed-4659-81e8-ea3174a9c351&limit=x&includeAllPublicFields=true&includeTasks=true", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetMembersForGroup/includeAllPublicFields", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/groups/6344e926-01ed-4659-81e8-ea3174a9c351/members?lastId=6344e926-01ed-4659-81e8-ea3174a9c351&limit=1.5&includeAllPublicFields=x&includeTasks=true", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetMembersForGroup/includeTasks", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/groups/6344e926-01ed-4659-81e8-ea3174a9c351/members?lastId=6344e926-01ed-4659-81e8-ea3174a9c351&limit=1.5&includeAllPublicFields=true&includeTasks=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("RejectGroupInvite/groupId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/groups/x/reject-invite", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("RemoveGroupManager/groupId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/groups/x/remove-manager", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("RemoveGroupMember/memberId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/groups/sample/removeMember/x?message=sample", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetHeroParty/groupId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/hall/heroes/party/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetHero/heroId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/hall/heroes/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("UpdateHero/heroId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("PUT", "/api/v3/hall/heroes/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetPatrons/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/hall/patrons?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetInboxMessages/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/inbox/messages?page=x&conversation=6344e926-01ed-4659-81e8-ea3174a9c351", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetInboxMessages/conversation", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/inbox/messages?page=1.5&conversation=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetLookingForParty/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/looking-for-party?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetMember/memberId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/members/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetMemberAchievements/memberId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/members/x/achievements", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ClearUserFlags/memberId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/members/x/clear-flags", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("FlagUser/memberId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/members/x/flag", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetObjectionsToInteraction/toUserId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/members/x/objections/sample", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ReadNotification/notificationId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/notifications/x/read", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SeeNotification/notificationId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/notifications/x/see", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetTag/tagId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/tags/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("UpdateTag/tagId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("PUT", "/api/v3/tags/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DeleteTag/tagId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("DELETE", "/api/v3/tags/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetChallengeTasks/challengeId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/tasks/challenge/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("CreateChallengeTasks/challengeId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/tasks/challenge/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetGroupTasks/groupId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/tasks/group/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("CreateGroupTasks/groupId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/tasks/group/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("UnlinkAllTasks/challengeId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/tasks/unlink-all/x?keep=sample", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("UnlinkOneTask/taskId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/tasks/unlink-one/x?keep=sample", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AssignTask/taskId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/tasks/x/assign", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AddChecklistItem/taskId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/tasks/x/checklist", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("UpdateChecklistItem/taskId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("PUT", "/api/v3/tasks/x/checklist/6344e926-01ed-4659-81e8-ea3174a9c351", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("UpdateChecklistItem/itemId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("PUT", "/api/v3/tasks/6344e926-01ed-4659-81e8-ea3174a9c351/checklist/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("RemoveChecklistItem/taskId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("DELETE", "/api/v3/tasks/x/checklist/6344e926-01ed-4659-81e8-ea3174a9c351", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("RemoveChecklistItem/itemId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("DELETE", "/api/v3/tasks/6344e926-01ed-4659-81e8-ea3174a9c351/checklist/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ScoreChecklistItem/taskId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/tasks/x/checklist/6344e926-01ed-4659-81e8-ea3174a9c351/score", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ScoreChecklistItem/itemId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/tasks/6344e926-01ed-4659-81e8-ea3174a9c351/checklist/x/score", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MoveTask/taskId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/tasks/x/move/to/1.5", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MoveTask/position", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/tasks/6344e926-01ed-4659-81e8-ea3174a9c351/move/to/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TaskNeedsWork/taskId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/tasks/x/needs-work/6344e926-01ed-4659-81e8-ea3174a9c351", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TaskNeedsWork/userId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/tasks/6344e926-01ed-4659-81e8-ea3174a9c351/needs-work/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("UnassignTask/taskId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/tasks/x/unassign/6344e926-01ed-4659-81e8-ea3174a9c351", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("UnassignTask/assignedUserId", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/tasks/6344e926-01ed-4659-81e8-ea3174a9c351/unassign/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("BlockUser/uuid", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/user/block/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("UserFeed/amount", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/user/feed/sample/sample?amount=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DeleteMessage/id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("DELETE", "/api/v3/user/messages/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovePinnedItem/position", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/user/move-pinned-item/sample/sample/move/to/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("UserSell/amount", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/user/sell/sample/sample?amount=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("UserUpdateWebhook/id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("PUT", "/api/v3/user/webhook/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("UserDeleteWebhook/id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("DELETE", "/api/v3/user/webhook/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+}
+
+// failing answers UserUpdate with the error it holds.
+type failing struct {
+	UnimplementedService
+
+	err error
+}
+
+func (f failing) UserUpdate(context.Context) (*DataResponse, error) {
+	return nil, f.err
+}
+
+// TestFake_Errors checks how the server writes what an operation fails with: a server.Reply as it is, with its body or
+// none, a server.Error with its code, and any other error as 500 Internal Server Error.
+func TestFake_Errors(t *testing.T) {
+	for _, tc := range []struct {
+		err  error
+		want int
+	}{
+		{&server.Reply{Code: http.StatusTeapot}, http.StatusTeapot},
+		{&server.Reply{Code: http.StatusConflict, Body: map[string]string{"reason": "busy"}}, http.StatusConflict},
+		{server.NewError(http.StatusForbidden, errors.New("not yours")), http.StatusForbidden},
+		{errors.New("broken"), http.StatusInternalServerError},
+	} {
+		mux := http.NewServeMux()
+		RegisterService(failing{err: tc.err}, mux, "/api/v3")
+
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("PUT", "/api/v3/user", nil))
+
+		if rec.Code != tc.want {
+			t.Errorf("%v: got %d, want %d", tc.err, rec.Code, tc.want)
+		}
+	}
 }
