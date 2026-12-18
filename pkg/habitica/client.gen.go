@@ -8101,7 +8101,7 @@ func (c *Client) TaskNeedsWork(ctx context.Context, taskID uuid.UUID, userID uui
 		URL:        u,
 	}).WithContext(ctx)
 
-	rsp, ia, err := c.do(req)
+	rsp, ia, err := c.do(req, userID.String())
 	if err != nil {
 		return nil, err
 	}
@@ -8903,7 +8903,7 @@ func (c *Client) BlockUser(ctx context.Context, uuidParam uuid.UUID) (*DataRespo
 		URL:        u,
 	}).WithContext(ctx)
 
-	rsp, ia, err := c.do(req)
+	rsp, ia, err := c.do(req, uuidParam.String())
 	if err != nil {
 		return nil, err
 	}
@@ -11673,7 +11673,8 @@ func escapePathSegment(s string) string {
 
 // do sends req and, in debug mode, records the call: to add it to the debug file right away with [WithRecording], or
 // for [Client.keep] to add should the client not decode the response.
-func (c *Client) do(req *http.Request) (*http.Response, *cassette.Interaction, error) {
+// credentials are the values of the path parameters named as a credential, which it masks in the path it records.
+func (c *Client) do(req *http.Request, credentials ...string) (*http.Response, *cassette.Interaction, error) {
 	if !c.debug {
 		rsp, err := c.cli.Do(req)
 		return rsp, nil, err
@@ -11696,6 +11697,9 @@ func (c *Client) do(req *http.Request) (*http.Response, *cassette.Interaction, e
 	}
 
 	ia := &cassette.Interaction{Request: recReq, Response: recRsp}
+
+	// masked now, as cassette finds no credential in a path by itself
+	ia.Mask(cassette.MaskValues(credentials...))
 	if c.record {
 		if err := c.keep(ia); err != nil {
 			rsp.Body.Close()
