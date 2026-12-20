@@ -303,7 +303,7 @@ func (c *Client) UserDelete(ctx context.Context, body UserDelete) (*DataResponse
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -499,7 +499,7 @@ func (c *Client) CreateUserTasks(ctx context.Context, params *CreateUserTasksPar
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -658,7 +658,7 @@ func (c *Client) UpdateTask(ctx context.Context, taskID uuid.UUID, body UpdateTa
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -1163,7 +1163,7 @@ func (c *Client) CreateTag(ctx context.Context, body UserDataProfile) (*DataResp
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -1376,7 +1376,7 @@ func (c *Client) CreateChallenge(ctx context.Context, body CreateChallenge) (*Da
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -1710,7 +1710,7 @@ func (c *Client) UpdateChallenge(ctx context.Context, challengeID uuid.UUID, bod
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -2097,7 +2097,7 @@ func (c *Client) FlagChallenge(ctx context.Context, challengeID uuid.UUID, body 
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -2256,7 +2256,7 @@ func (c *Client) LeaveChallenge(ctx context.Context, challengeID uuid.UUID, body
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -3088,7 +3088,7 @@ func (c *Client) CreateGroup(ctx context.Context, body CreateGroup) (*DataRespon
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -3377,7 +3377,7 @@ func (c *Client) AddGroupManager(ctx context.Context, groupID uuid.UUID, body Gr
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -3557,7 +3557,7 @@ func (c *Client) PostChat(ctx context.Context, groupID string, params PostChatPa
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -3875,7 +3875,7 @@ func (c *Client) FlagChat(ctx context.Context, groupID uuid.UUID, chatID uuid.UU
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -4034,7 +4034,7 @@ func (c *Client) InviteToGroup(ctx context.Context, groupID string, body InviteT
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -4287,7 +4287,7 @@ func (c *Client) LeaveGroup(ctx context.Context, groupID string, params LeaveGro
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -5067,7 +5067,7 @@ func (c *Client) RemoveGroupManager(ctx context.Context, groupID uuid.UUID, body
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -5772,7 +5772,7 @@ func (c *Client) SendPrivateMessage(ctx context.Context, body SendPrivateMessage
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -5855,7 +5855,7 @@ func (c *Client) TransferGems(ctx context.Context, body TransferGems) (*DataResp
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -6166,7 +6166,7 @@ func (c *Client) FlagUser(ctx context.Context, memberID uuid.UUID, body FlagUser
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -6487,7 +6487,7 @@ func (c *Client) ReadNotifications(ctx context.Context, body SeeNotifications) (
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -6548,7 +6548,7 @@ func (c *Client) SeeNotifications(ctx context.Context, body SeeNotifications) (*
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -6771,7 +6771,7 @@ func (c *Client) ReorderTags(ctx context.Context, body ReorderTags) (*DataRespon
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -6984,7 +6984,7 @@ func (c *Client) UpdateTag(ctx context.Context, tagID uuid.UUID, body UserDataPr
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -7229,7 +7229,7 @@ func (c *Client) CreateChallengeTasks(ctx context.Context, challengeID uuid.UUID
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -7650,7 +7650,7 @@ func (c *Client) AssignTask(ctx context.Context, taskID uuid.UUID, body AssignTa
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -7711,7 +7711,7 @@ func (c *Client) AddChecklistItem(ctx context.Context, taskID uuid.UUID, body Ad
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -7794,7 +7794,7 @@ func (c *Client) UpdateChecklistItem(ctx context.Context, taskID uuid.UUID, item
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -8296,7 +8296,7 @@ func (c *Client) UserAllocateBulk(ctx context.Context, body UserAllocateBulk) (*
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -8487,7 +8487,7 @@ func (c *Client) UserLoginLocal(ctx context.Context, body Credentials) (*DataRes
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -8548,7 +8548,7 @@ func (c *Client) UserRegisterLocal(ctx context.Context, body UserRegisterLocal) 
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -8609,7 +8609,7 @@ func (c *Client) ResetPasswordSetNewOne(ctx context.Context, body ResetPasswordS
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -8724,7 +8724,7 @@ func (c *Client) UpdateEmail(ctx context.Context, body UpdateEmail) (*DataRespon
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -8785,7 +8785,7 @@ func (c *Client) UpdatePassword(ctx context.Context, body UpdatePassword) (*Data
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -8846,7 +8846,7 @@ func (c *Client) UpdateUsername(ctx context.Context, body Credentials) (*DataRes
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -9522,7 +9522,7 @@ func (c *Client) SetCustomDayStart(ctx context.Context, body SetCustomDayStart) 
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -10319,7 +10319,7 @@ func (c *Client) UserPurchaseHourglass(ctx context.Context, typeParam HourglassP
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -10402,7 +10402,7 @@ func (c *Client) UserPurchase(ctx context.Context, typeParam PurchaseType, key s
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -10919,7 +10919,7 @@ func (c *Client) ResetPassword(ctx context.Context, body ResetPassword) (*DataRe
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -11387,7 +11387,7 @@ func (c *Client) AddWebhook(ctx context.Context, body AddWebhook) (*DataResponse
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -11470,7 +11470,7 @@ func (c *Client) UserUpdateWebhook(ctx context.Context, id uuid.UUID, body UserU
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)

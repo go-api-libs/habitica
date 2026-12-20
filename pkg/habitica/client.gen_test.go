@@ -342,7 +342,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -392,7 +392,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -570,7 +570,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -620,7 +620,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -798,7 +798,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -848,7 +848,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -867,7 +867,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -917,7 +917,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -949,7 +949,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -969,7 +969,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -997,7 +997,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -1022,7 +1022,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1040,7 +1040,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err != nil {
+				if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -1060,7 +1060,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1085,7 +1085,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -1095,7 +1095,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1105,7 +1105,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -1122,7 +1122,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1135,7 +1135,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -1145,12 +1145,12 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -1164,7 +1164,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1174,7 +1174,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -1191,7 +1191,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1204,7 +1204,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -1214,12 +1214,12 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -1233,7 +1233,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1243,7 +1243,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -1260,7 +1260,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -1273,7 +1273,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -1283,12 +1283,12 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{}); err == nil {
+			if _, err := c.CreateUserTasks(t.Context(), nil, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -1400,7 +1400,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, TaskResponse{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, TaskResponse{Data: Task{Type: TaskTypeHabit, Attribute: AttributeStrength}}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1461,7 +1461,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1511,7 +1511,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1628,7 +1628,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, TaskResponse{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, TaskResponse{Data: Task{Type: TaskTypeHabit, Attribute: AttributeStrength}}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1689,7 +1689,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1739,7 +1739,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1917,7 +1917,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1967,7 +1967,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1986,7 +1986,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2036,7 +2036,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2214,7 +2214,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2264,7 +2264,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2381,7 +2381,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, CastResponse{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, CastResponse{Data: CastResponseData{Task: Task{Type: TaskTypeHabit, Attribute: AttributeStrength}}}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2442,7 +2442,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2492,7 +2492,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2511,7 +2511,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2561,7 +2561,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2580,7 +2580,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2630,7 +2630,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2808,7 +2808,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2858,7 +2858,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3452,7 +3452,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, TaskResponse{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, TaskResponse{Data: Task{Type: TaskTypeHabit, Attribute: AttributeStrength}}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3513,7 +3513,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3563,7 +3563,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3582,7 +3582,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3632,7 +3632,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3749,7 +3749,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, TaskResponse{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, TaskResponse{Data: Task{Type: TaskTypeHabit, Attribute: AttributeStrength}}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3810,7 +3810,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3860,7 +3860,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4038,7 +4038,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4088,7 +4088,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4107,7 +4107,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4157,7 +4157,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4176,7 +4176,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4226,7 +4226,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4404,7 +4404,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4454,7 +4454,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4632,7 +4632,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4682,7 +4682,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4701,7 +4701,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4751,7 +4751,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4929,7 +4929,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4979,7 +4979,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5157,7 +5157,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5207,7 +5207,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5226,7 +5226,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5276,7 +5276,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5454,7 +5454,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5504,7 +5504,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5682,7 +5682,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5732,7 +5732,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5910,7 +5910,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5960,7 +5960,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6138,7 +6138,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6188,7 +6188,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6366,7 +6366,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6416,7 +6416,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6594,7 +6594,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6644,7 +6644,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6822,7 +6822,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6872,7 +6872,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7050,7 +7050,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7100,7 +7100,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7278,7 +7278,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7328,7 +7328,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7506,7 +7506,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7556,7 +7556,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8211,7 +8211,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8261,7 +8261,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8916,7 +8916,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8966,7 +8966,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8998,7 +8998,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{Privacy: CreateGroupPrivacyPrivate, Type: CreateGroupTypeGuild}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -9018,7 +9018,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{Privacy: CreateGroupPrivacyPrivate, Type: CreateGroupTypeGuild}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -9046,7 +9046,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{Privacy: CreateGroupPrivacyPrivate, Type: CreateGroupTypeGuild}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -9071,7 +9071,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{Privacy: CreateGroupPrivacyPrivate, Type: CreateGroupTypeGuild}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -9089,7 +9089,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err != nil {
+				if _, err := c.CreateGroup(t.Context(), CreateGroup{Privacy: CreateGroupPrivacyPrivate, Type: CreateGroupTypeGuild}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -9109,7 +9109,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{Privacy: CreateGroupPrivacyPrivate, Type: CreateGroupTypeGuild}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -9134,7 +9134,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{Privacy: CreateGroupPrivacyPrivate, Type: CreateGroupTypeGuild}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -9144,7 +9144,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9154,7 +9154,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{Privacy: CreateGroupPrivacyPrivate, Type: CreateGroupTypeGuild}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -9171,7 +9171,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{Privacy: CreateGroupPrivacyPrivate, Type: CreateGroupTypeGuild}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -9184,7 +9184,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{Privacy: CreateGroupPrivacyPrivate, Type: CreateGroupTypeGuild}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -9194,12 +9194,12 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err == nil {
+			if _, err := c.CreateGroup(t.Context(), CreateGroup{Privacy: CreateGroupPrivacyPrivate, Type: CreateGroupTypeGuild}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -9531,7 +9531,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9581,7 +9581,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9600,7 +9600,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9650,7 +9650,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9828,7 +9828,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9878,7 +9878,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9897,7 +9897,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9947,7 +9947,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9966,7 +9966,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10016,7 +10016,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10194,7 +10194,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10244,7 +10244,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10263,7 +10263,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10313,7 +10313,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10491,7 +10491,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10541,7 +10541,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10560,7 +10560,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10610,7 +10610,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10788,7 +10788,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10838,7 +10838,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10857,7 +10857,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10907,7 +10907,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10926,7 +10926,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10976,7 +10976,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11154,7 +11154,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11204,7 +11204,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11382,7 +11382,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11432,7 +11432,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11451,7 +11451,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11501,7 +11501,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11679,7 +11679,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11729,7 +11729,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11748,7 +11748,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11798,7 +11798,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11817,7 +11817,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11867,7 +11867,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12045,7 +12045,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12095,7 +12095,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12114,7 +12114,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12164,7 +12164,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12342,7 +12342,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12392,7 +12392,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12411,7 +12411,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12461,7 +12461,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12639,7 +12639,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12689,7 +12689,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12708,7 +12708,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12758,7 +12758,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12777,7 +12777,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12827,7 +12827,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13005,7 +13005,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13055,7 +13055,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13233,7 +13233,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13283,7 +13283,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13302,7 +13302,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13352,7 +13352,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13371,7 +13371,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13421,7 +13421,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13599,7 +13599,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13649,7 +13649,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13668,7 +13668,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13718,7 +13718,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13737,7 +13737,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13787,7 +13787,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13965,7 +13965,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14015,7 +14015,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14193,7 +14193,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14243,7 +14243,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14421,7 +14421,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14471,7 +14471,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14649,7 +14649,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14699,7 +14699,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14877,7 +14877,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14927,7 +14927,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15105,7 +15105,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15155,7 +15155,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15333,7 +15333,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15383,7 +15383,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15561,7 +15561,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15611,7 +15611,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15789,7 +15789,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15839,7 +15839,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15858,7 +15858,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15908,7 +15908,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16086,7 +16086,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16136,7 +16136,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16155,7 +16155,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16205,7 +16205,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16383,7 +16383,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16433,7 +16433,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16452,7 +16452,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16502,7 +16502,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16521,7 +16521,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16571,7 +16571,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16749,7 +16749,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16799,7 +16799,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16977,7 +16977,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17027,7 +17027,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17046,7 +17046,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17096,7 +17096,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17115,7 +17115,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17165,7 +17165,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17343,7 +17343,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17393,7 +17393,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17412,7 +17412,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17462,7 +17462,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17640,7 +17640,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17690,7 +17690,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17709,7 +17709,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17759,7 +17759,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17937,7 +17937,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17987,7 +17987,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18324,7 +18324,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18374,7 +18374,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18552,7 +18552,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18602,7 +18602,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18780,7 +18780,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18830,7 +18830,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19008,7 +19008,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19058,7 +19058,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19236,7 +19236,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19286,7 +19286,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19305,7 +19305,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19355,7 +19355,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19533,7 +19533,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19583,7 +19583,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19602,7 +19602,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19652,7 +19652,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19830,7 +19830,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19880,7 +19880,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19899,7 +19899,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19949,7 +19949,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -20286,7 +20286,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -20336,7 +20336,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21627,7 +21627,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21677,7 +21677,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22014,7 +22014,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22064,7 +22064,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22083,7 +22083,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22133,7 +22133,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22311,7 +22311,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22361,7 +22361,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22380,7 +22380,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22430,7 +22430,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22608,7 +22608,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22658,7 +22658,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22677,7 +22677,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22727,7 +22727,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22905,7 +22905,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22955,7 +22955,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22987,7 +22987,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -23007,7 +23007,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -23035,7 +23035,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -23060,7 +23060,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -23078,7 +23078,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err != nil {
+				if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -23098,7 +23098,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -23123,7 +23123,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -23133,7 +23133,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23143,7 +23143,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -23160,7 +23160,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -23173,7 +23173,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -23183,12 +23183,12 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -23202,7 +23202,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23212,7 +23212,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -23229,7 +23229,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -23242,7 +23242,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -23252,12 +23252,12 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -23271,7 +23271,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23281,7 +23281,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -23298,7 +23298,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -23311,7 +23311,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -23321,12 +23321,12 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{}); err == nil {
+			if _, err := c.CreateChallengeTasks(t.Context(), uuid.Nil(), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*Error](err); !ok {
 				t.Fatalf("got: %v, want the *Error decoded leniently", err)
@@ -23976,7 +23976,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24026,7 +24026,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24204,7 +24204,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24254,7 +24254,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24273,7 +24273,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24323,7 +24323,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24660,7 +24660,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24710,7 +24710,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24888,7 +24888,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24938,7 +24938,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25116,7 +25116,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25166,7 +25166,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25344,7 +25344,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25394,7 +25394,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25572,7 +25572,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25622,7 +25622,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26118,7 +26118,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26168,7 +26168,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26346,7 +26346,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26396,7 +26396,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28005,7 +28005,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28055,7 +28055,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28233,7 +28233,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28283,7 +28283,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28302,7 +28302,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28352,7 +28352,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28530,7 +28530,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28580,7 +28580,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28599,7 +28599,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28649,7 +28649,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28668,7 +28668,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28718,7 +28718,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28896,7 +28896,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28946,7 +28946,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28965,7 +28965,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29015,7 +29015,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29034,7 +29034,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29084,7 +29084,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29262,7 +29262,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29312,7 +29312,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29331,7 +29331,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29381,7 +29381,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29400,7 +29400,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29450,7 +29450,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29628,7 +29628,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29678,7 +29678,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29697,7 +29697,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29747,7 +29747,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29925,7 +29925,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29975,7 +29975,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29994,7 +29994,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30044,7 +30044,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30222,7 +30222,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30272,7 +30272,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30450,7 +30450,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30500,7 +30500,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30837,7 +30837,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30887,7 +30887,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31065,7 +31065,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31115,7 +31115,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31134,7 +31134,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31184,7 +31184,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31203,7 +31203,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31253,7 +31253,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31431,7 +31431,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31481,7 +31481,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31500,7 +31500,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31550,7 +31550,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32523,7 +32523,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32573,7 +32573,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32751,7 +32751,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32801,7 +32801,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32979,7 +32979,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33029,7 +33029,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33048,7 +33048,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33098,7 +33098,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33117,7 +33117,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33167,7 +33167,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33345,7 +33345,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33395,7 +33395,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33414,7 +33414,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33464,7 +33464,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33642,7 +33642,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33692,7 +33692,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33870,7 +33870,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33920,7 +33920,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34098,7 +34098,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34148,7 +34148,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34326,7 +34326,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34376,7 +34376,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34554,7 +34554,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34604,7 +34604,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35100,7 +35100,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35150,7 +35150,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35328,7 +35328,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35378,7 +35378,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35397,7 +35397,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35447,7 +35447,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35943,7 +35943,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35993,7 +35993,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36012,7 +36012,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36062,7 +36062,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("401 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusUnauthorized, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36399,7 +36399,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36449,7 +36449,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36627,7 +36627,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36677,7 +36677,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("400 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusBadRequest, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36696,7 +36696,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36746,7 +36746,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36924,7 +36924,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Err: ErrorTypeBadRequest}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36974,7 +36974,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("404 response debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusNotFound, "application/json", apitest.WithUnknownMember(t, Error{Err: ErrorTypeBadRequest}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -37240,7 +37240,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.CreateUserTasks(t.Context(), &CreateUserTasksParams{
 			Type: TaskListTypeCompletedTodos,
-		}, CreateUserTasks{})
+		}, CreateUserTasks{Type: CreateUserTasksTypeHabit})
 
 		if got == nil {
 			t.Fatal("no request was sent")

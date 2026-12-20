@@ -71,7 +71,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("CreateUserTasks", func(t *testing.T) {
-		_, err := c.CreateUserTasks(t.Context(), &CreateUserTasksParams{Type: TaskListTypeHabits}, CreateUserTasks{})
+		_, err := c.CreateUserTasks(t.Context(), &CreateUserTasksParams{Type: TaskListTypeHabits}, CreateUserTasks{Type: CreateUserTasksTypeHabit})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -316,7 +316,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("CreateGroup", func(t *testing.T) {
-		_, err := c.CreateGroup(t.Context(), CreateGroup{})
+		_, err := c.CreateGroup(t.Context(), CreateGroup{Privacy: CreateGroupPrivacyPrivate, Type: CreateGroupTypeGuild})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -701,7 +701,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("CreateChallengeTasks", func(t *testing.T) {
-		_, err := c.CreateChallengeTasks(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), CreateChallengeTasks{})
+		_, err := c.CreateChallengeTasks(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), CreateChallengeTasks{Type: CreateUserTasksTypeHabit})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -1834,7 +1834,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("CreateUserTasks", func(t *testing.T) {
-		if _, err := c.CreateUserTasks(t.Context(), &CreateUserTasksParams{Type: TaskListTypeHabits}, CreateUserTasks{}); err != nil {
+		if _, err := c.CreateUserTasks(t.Context(), &CreateUserTasksParams{Type: TaskListTypeHabits}, CreateUserTasks{Type: CreateUserTasksTypeHabit}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2044,7 +2044,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("CreateGroup", func(t *testing.T) {
-		if _, err := c.CreateGroup(t.Context(), CreateGroup{}); err != nil {
+		if _, err := c.CreateGroup(t.Context(), CreateGroup{Privacy: CreateGroupPrivacyPrivate, Type: CreateGroupTypeGuild}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2374,7 +2374,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("CreateChallengeTasks", func(t *testing.T) {
-		if _, err := c.CreateChallengeTasks(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), CreateChallengeTasks{}); err != nil {
+		if _, err := c.CreateChallengeTasks(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), CreateChallengeTasks{Type: CreateUserTasksTypeHabit}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -3692,14 +3692,14 @@ func TestFake_BadRequest(t *testing.T) {
 	})
 }
 
-// failing answers UserUpdate with the error it holds.
+// failing answers GetUser with the error it holds.
 type failing struct {
 	UnimplementedService
 
 	err error
 }
 
-func (f failing) UserUpdate(context.Context) (*DataResponse, error) {
+func (f failing) GetUser(context.Context, *GetUserParams) (*User, error) {
 	return nil, f.err
 }
 
@@ -3719,7 +3719,7 @@ func TestFake_Errors(t *testing.T) {
 		RegisterService(failing{err: tc.err}, mux, "/api/v3")
 
 		rec := httptest.NewRecorder()
-		mux.ServeHTTP(rec, httptest.NewRequest("PUT", "/api/v3/user", nil))
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v3/user", nil))
 
 		if rec.Code != tc.want {
 			t.Errorf("%v: got %d, want %d", tc.err, rec.Code, tc.want)

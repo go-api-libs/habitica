@@ -5709,7 +5709,7 @@ func matches(segments, parts []string) bool {
 	return len(segments) == len(parts)
 }
 
-// parseGetUserArgs reads the path and query parameters of GetUser from req.
+// parseGetUserArgs reads the parameters of GetUser from req.
 func parseGetUserArgs(req *http.Request) (params GetUserParams, err error) {
 	query := req.URL.Query()
 
@@ -5719,7 +5719,7 @@ func parseGetUserArgs(req *http.Request) (params GetUserParams, err error) {
 	return params, nil
 }
 
-// parseListTasksArgs reads the path and query parameters of ListTasks from req.
+// parseListTasksArgs reads the parameters of ListTasks from req.
 func parseListTasksArgs(req *http.Request) (params ListTasksParams, err error) {
 	query := req.URL.Query()
 
@@ -5733,7 +5733,7 @@ func parseListTasksArgs(req *http.Request) (params ListTasksParams, err error) {
 	return params, nil
 }
 
-// parseCreateUserTasksArgs reads the path and query parameters of CreateUserTasks from req.
+// parseCreateUserTasksArgs reads the parameters of CreateUserTasks from req.
 func parseCreateUserTasksArgs(req *http.Request) (params CreateUserTasksParams, err error) {
 	query := req.URL.Query()
 
@@ -5743,7 +5743,7 @@ func parseCreateUserTasksArgs(req *http.Request) (params CreateUserTasksParams, 
 	return params, nil
 }
 
-// parseGetTaskByIDArgs reads the path and query parameters of GetTaskByID from req.
+// parseGetTaskByIDArgs reads the parameters of GetTaskByID from req.
 func parseGetTaskByIDArgs(req *http.Request) (taskID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("taskId"))
@@ -5757,7 +5757,7 @@ func parseGetTaskByIDArgs(req *http.Request) (taskID uuid.UUID, err error) {
 	return taskID, nil
 }
 
-// parseUpdateTaskArgs reads the path and query parameters of UpdateTask from req.
+// parseUpdateTaskArgs reads the parameters of UpdateTask from req.
 func parseUpdateTaskArgs(req *http.Request) (taskID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("taskId"))
@@ -5771,7 +5771,7 @@ func parseUpdateTaskArgs(req *http.Request) (taskID uuid.UUID, err error) {
 	return taskID, nil
 }
 
-// parseDeleteTaskArgs reads the path and query parameters of DeleteTask from req.
+// parseDeleteTaskArgs reads the parameters of DeleteTask from req.
 func parseDeleteTaskArgs(req *http.Request) (taskID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("taskId"))
@@ -5785,7 +5785,7 @@ func parseDeleteTaskArgs(req *http.Request) (taskID uuid.UUID, err error) {
 	return taskID, nil
 }
 
-// parseScoreTaskArgs reads the path and query parameters of ScoreTask from req.
+// parseScoreTaskArgs reads the parameters of ScoreTask from req.
 func parseScoreTaskArgs(req *http.Request) (taskID uuid.UUID, direction Direction, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("taskId"))
@@ -5801,7 +5801,7 @@ func parseScoreTaskArgs(req *http.Request) (taskID uuid.UUID, direction Directio
 	return taskID, direction, nil
 }
 
-// parseCastArgs reads the path and query parameters of Cast from req.
+// parseCastArgs reads the parameters of Cast from req.
 func parseCastArgs(req *http.Request) (spellID SpellID, params CastParams, err error) {
 	spellID = SpellID(req.PathValue("spellId"))
 
@@ -5818,7 +5818,7 @@ func parseCastArgs(req *http.Request) (spellID SpellID, params CastParams, err e
 	return spellID, params, nil
 }
 
-// parseAddTagToTaskArgs reads the path and query parameters of AddTagToTask from req.
+// parseAddTagToTaskArgs reads the parameters of AddTagToTask from req.
 func parseAddTagToTaskArgs(req *http.Request) (taskID uuid.UUID, tagID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("taskId"))
@@ -5841,7 +5841,7 @@ func parseAddTagToTaskArgs(req *http.Request) (taskID uuid.UUID, tagID uuid.UUID
 	return taskID, tagID, nil
 }
 
-// parseRemoveTagFromTaskArgs reads the path and query parameters of RemoveTagFromTask from req.
+// parseRemoveTagFromTaskArgs reads the parameters of RemoveTagFromTask from req.
 func parseRemoveTagFromTaskArgs(req *http.Request) (taskID uuid.UUID, tagID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("taskId"))
@@ -5864,7 +5864,7 @@ func parseRemoveTagFromTaskArgs(req *http.Request) (taskID uuid.UUID, tagID uuid
 	return taskID, tagID, nil
 }
 
-// parseGetGroupChallengesArgs reads the path and query parameters of GetGroupChallenges from req.
+// parseGetGroupChallengesArgs reads the parameters of GetGroupChallenges from req.
 func parseGetGroupChallengesArgs(req *http.Request) (groupID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("groupId"))
@@ -5878,7 +5878,7 @@ func parseGetGroupChallengesArgs(req *http.Request) (groupID uuid.UUID, err erro
 	return groupID, nil
 }
 
-// parseGetUserChallengesArgs reads the path and query parameters of GetUserChallenges from req.
+// parseGetUserChallengesArgs reads the parameters of GetUserChallenges from req.
 func parseGetUserChallengesArgs(req *http.Request) (params GetUserChallengesParams, err error) {
 	query := req.URL.Query()
 
@@ -5909,7 +5909,7 @@ func parseGetUserChallengesArgs(req *http.Request) (params GetUserChallengesPara
 	return params, nil
 }
 
-// parseGetChallengeArgs reads the path and query parameters of GetChallenge from req.
+// parseGetChallengeArgs reads the parameters of GetChallenge from req.
 func parseGetChallengeArgs(req *http.Request) (challengeID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("challengeId"))
@@ -5923,7 +5923,7 @@ func parseGetChallengeArgs(req *http.Request) (challengeID uuid.UUID, err error)
 	return challengeID, nil
 }
 
-// parseUpdateChallengeArgs reads the path and query parameters of UpdateChallenge from req.
+// parseUpdateChallengeArgs reads the parameters of UpdateChallenge from req.
 func parseUpdateChallengeArgs(req *http.Request) (challengeID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("challengeId"))
@@ -5937,7 +5937,7 @@ func parseUpdateChallengeArgs(req *http.Request) (challengeID uuid.UUID, err err
 	return challengeID, nil
 }
 
-// parseDeleteChallengeArgs reads the path and query parameters of DeleteChallenge from req.
+// parseDeleteChallengeArgs reads the parameters of DeleteChallenge from req.
 func parseDeleteChallengeArgs(req *http.Request) (challengeID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("challengeId"))
@@ -5951,7 +5951,7 @@ func parseDeleteChallengeArgs(req *http.Request) (challengeID uuid.UUID, err err
 	return challengeID, nil
 }
 
-// parseClearFlagsChallengeArgs reads the path and query parameters of ClearFlagsChallenge from req.
+// parseClearFlagsChallengeArgs reads the parameters of ClearFlagsChallenge from req.
 func parseClearFlagsChallengeArgs(req *http.Request) (challengeID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("challengeId"))
@@ -5965,7 +5965,7 @@ func parseClearFlagsChallengeArgs(req *http.Request) (challengeID uuid.UUID, err
 	return challengeID, nil
 }
 
-// parseCloneChallengeArgs reads the path and query parameters of CloneChallenge from req.
+// parseCloneChallengeArgs reads the parameters of CloneChallenge from req.
 func parseCloneChallengeArgs(req *http.Request) (challengeID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("challengeId"))
@@ -5979,7 +5979,7 @@ func parseCloneChallengeArgs(req *http.Request) (challengeID uuid.UUID, err erro
 	return challengeID, nil
 }
 
-// parseExportChallengeCsvArgs reads the path and query parameters of ExportChallengeCsv from req.
+// parseExportChallengeCsvArgs reads the parameters of ExportChallengeCsv from req.
 func parseExportChallengeCsvArgs(req *http.Request) (challengeID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("challengeId"))
@@ -5993,7 +5993,7 @@ func parseExportChallengeCsvArgs(req *http.Request) (challengeID uuid.UUID, err 
 	return challengeID, nil
 }
 
-// parseFlagChallengeArgs reads the path and query parameters of FlagChallenge from req.
+// parseFlagChallengeArgs reads the parameters of FlagChallenge from req.
 func parseFlagChallengeArgs(req *http.Request) (challengeID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("challengeId"))
@@ -6007,7 +6007,7 @@ func parseFlagChallengeArgs(req *http.Request) (challengeID uuid.UUID, err error
 	return challengeID, nil
 }
 
-// parseJoinChallengeArgs reads the path and query parameters of JoinChallenge from req.
+// parseJoinChallengeArgs reads the parameters of JoinChallenge from req.
 func parseJoinChallengeArgs(req *http.Request) (challengeID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("challengeId"))
@@ -6021,7 +6021,7 @@ func parseJoinChallengeArgs(req *http.Request) (challengeID uuid.UUID, err error
 	return challengeID, nil
 }
 
-// parseLeaveChallengeArgs reads the path and query parameters of LeaveChallenge from req.
+// parseLeaveChallengeArgs reads the parameters of LeaveChallenge from req.
 func parseLeaveChallengeArgs(req *http.Request) (challengeID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("challengeId"))
@@ -6035,7 +6035,7 @@ func parseLeaveChallengeArgs(req *http.Request) (challengeID uuid.UUID, err erro
 	return challengeID, nil
 }
 
-// parseGetMembersForChallengeArgs reads the path and query parameters of GetMembersForChallenge from req.
+// parseGetMembersForChallengeArgs reads the parameters of GetMembersForChallenge from req.
 func parseGetMembersForChallengeArgs(req *http.Request) (challengeID uuid.UUID, params GetMembersForChallengeParams, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("challengeId"))
@@ -6086,7 +6086,7 @@ func parseGetMembersForChallengeArgs(req *http.Request) (challengeID uuid.UUID, 
 	return challengeID, params, nil
 }
 
-// parseGetChallengeMemberProgressArgs reads the path and query parameters of GetChallengeMemberProgress from req.
+// parseGetChallengeMemberProgressArgs reads the parameters of GetChallengeMemberProgress from req.
 func parseGetChallengeMemberProgressArgs(req *http.Request) (challengeID uuid.UUID, memberID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("challengeId"))
@@ -6109,7 +6109,7 @@ func parseGetChallengeMemberProgressArgs(req *http.Request) (challengeID uuid.UU
 	return challengeID, memberID, nil
 }
 
-// parseSelectChallengeWinnerArgs reads the path and query parameters of SelectChallengeWinner from req.
+// parseSelectChallengeWinnerArgs reads the parameters of SelectChallengeWinner from req.
 func parseSelectChallengeWinnerArgs(req *http.Request) (challengeID uuid.UUID, winnerID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("challengeId"))
@@ -6132,7 +6132,7 @@ func parseSelectChallengeWinnerArgs(req *http.Request) (challengeID uuid.UUID, w
 	return challengeID, winnerID, nil
 }
 
-// parseContentGetArgs reads the path and query parameters of ContentGet from req.
+// parseContentGetArgs reads the parameters of ContentGet from req.
 func parseContentGetArgs(req *http.Request) (params ContentGetParams, err error) {
 	query := req.URL.Query()
 
@@ -6142,7 +6142,7 @@ func parseContentGetArgs(req *http.Request) (params ContentGetParams, err error)
 	return params, nil
 }
 
-// parseGenerateCouponsArgs reads the path and query parameters of GenerateCoupons from req.
+// parseGenerateCouponsArgs reads the parameters of GenerateCoupons from req.
 func parseGenerateCouponsArgs(req *http.Request) (event Event, params GenerateCouponsParams, err error) {
 	event = Event(req.PathValue("event"))
 
@@ -6159,7 +6159,7 @@ func parseGenerateCouponsArgs(req *http.Request) (event Event, params GenerateCo
 	return event, params, nil
 }
 
-// parseGroupMoveTaskArgs reads the path and query parameters of GroupMoveTask from req.
+// parseGroupMoveTaskArgs reads the parameters of GroupMoveTask from req.
 func parseGroupMoveTaskArgs(req *http.Request) (groupID string, taskID uuid.UUID, position float64, err error) {
 	groupID = req.PathValue("groupId")
 
@@ -6184,7 +6184,7 @@ func parseGroupMoveTaskArgs(req *http.Request) (groupID string, taskID uuid.UUID
 	return groupID, taskID, position, nil
 }
 
-// parseGetGroupsArgs reads the path and query parameters of GetGroups from req.
+// parseGetGroupsArgs reads the parameters of GetGroups from req.
 func parseGetGroupsArgs(req *http.Request) (params GetGroupsParams, err error) {
 	query := req.URL.Query()
 
@@ -6207,7 +6207,7 @@ func parseGetGroupsArgs(req *http.Request) (params GetGroupsParams, err error) {
 	return params, nil
 }
 
-// parseAddGroupManagerArgs reads the path and query parameters of AddGroupManager from req.
+// parseAddGroupManagerArgs reads the parameters of AddGroupManager from req.
 func parseAddGroupManagerArgs(req *http.Request) (groupID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("groupId"))
@@ -6221,7 +6221,7 @@ func parseAddGroupManagerArgs(req *http.Request) (groupID uuid.UUID, err error) 
 	return groupID, nil
 }
 
-// parseGetChatArgs reads the path and query parameters of GetChat from req.
+// parseGetChatArgs reads the parameters of GetChat from req.
 func parseGetChatArgs(req *http.Request) (groupID string, params GetChatParams, err error) {
 	groupID = req.PathValue("groupId")
 
@@ -6242,7 +6242,7 @@ func parseGetChatArgs(req *http.Request) (groupID string, params GetChatParams, 
 	return groupID, params, nil
 }
 
-// parsePostChatArgs reads the path and query parameters of PostChat from req.
+// parsePostChatArgs reads the parameters of PostChat from req.
 func parsePostChatArgs(req *http.Request) (groupID string, params PostChatParams, err error) {
 	groupID = req.PathValue("groupId")
 
@@ -6259,7 +6259,7 @@ func parsePostChatArgs(req *http.Request) (groupID string, params PostChatParams
 	return groupID, params, nil
 }
 
-// parseSeenChatArgs reads the path and query parameters of SeenChat from req.
+// parseSeenChatArgs reads the parameters of SeenChat from req.
 func parseSeenChatArgs(req *http.Request) (groupID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("groupId"))
@@ -6273,7 +6273,7 @@ func parseSeenChatArgs(req *http.Request) (groupID uuid.UUID, err error) {
 	return groupID, nil
 }
 
-// parseDeleteChatArgs reads the path and query parameters of DeleteChat from req.
+// parseDeleteChatArgs reads the parameters of DeleteChat from req.
 func parseDeleteChatArgs(req *http.Request) (groupID uuid.UUID, chatID uuid.UUID, params DeleteChatParams, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("groupId"))
@@ -6306,7 +6306,7 @@ func parseDeleteChatArgs(req *http.Request) (groupID uuid.UUID, chatID uuid.UUID
 	return groupID, chatID, params, nil
 }
 
-// parseClearFlagsArgs reads the path and query parameters of ClearFlags from req.
+// parseClearFlagsArgs reads the parameters of ClearFlags from req.
 func parseClearFlagsArgs(req *http.Request) (groupID uuid.UUID, chatID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("groupId"))
@@ -6329,7 +6329,7 @@ func parseClearFlagsArgs(req *http.Request) (groupID uuid.UUID, chatID uuid.UUID
 	return groupID, chatID, nil
 }
 
-// parseFlagChatArgs reads the path and query parameters of FlagChat from req.
+// parseFlagChatArgs reads the parameters of FlagChat from req.
 func parseFlagChatArgs(req *http.Request) (groupID uuid.UUID, chatID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("groupId"))
@@ -6352,7 +6352,7 @@ func parseFlagChatArgs(req *http.Request) (groupID uuid.UUID, chatID uuid.UUID, 
 	return groupID, chatID, nil
 }
 
-// parseLikeChatArgs reads the path and query parameters of LikeChat from req.
+// parseLikeChatArgs reads the parameters of LikeChat from req.
 func parseLikeChatArgs(req *http.Request) (groupID uuid.UUID, chatID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("groupId"))
@@ -6375,7 +6375,7 @@ func parseLikeChatArgs(req *http.Request) (groupID uuid.UUID, chatID uuid.UUID, 
 	return groupID, chatID, nil
 }
 
-// parseGetInvitesForGroupArgs reads the path and query parameters of GetInvitesForGroup from req.
+// parseGetInvitesForGroupArgs reads the parameters of GetInvitesForGroup from req.
 func parseGetInvitesForGroupArgs(req *http.Request) (groupID uuid.UUID, params GetInvitesForGroupParams, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("groupId"))
@@ -6417,7 +6417,7 @@ func parseGetInvitesForGroupArgs(req *http.Request) (groupID uuid.UUID, params G
 	return groupID, params, nil
 }
 
-// parseJoinGroupArgs reads the path and query parameters of JoinGroup from req.
+// parseJoinGroupArgs reads the parameters of JoinGroup from req.
 func parseJoinGroupArgs(req *http.Request) (groupID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("groupId"))
@@ -6431,7 +6431,7 @@ func parseJoinGroupArgs(req *http.Request) (groupID uuid.UUID, err error) {
 	return groupID, nil
 }
 
-// parseLeaveGroupArgs reads the path and query parameters of LeaveGroup from req.
+// parseLeaveGroupArgs reads the parameters of LeaveGroup from req.
 func parseLeaveGroupArgs(req *http.Request) (groupID string, params LeaveGroupParams, err error) {
 	groupID = req.PathValue("groupId")
 
@@ -6443,7 +6443,7 @@ func parseLeaveGroupArgs(req *http.Request) (groupID string, params LeaveGroupPa
 	return groupID, params, nil
 }
 
-// parseGetMembersForGroupArgs reads the path and query parameters of GetMembersForGroup from req.
+// parseGetMembersForGroupArgs reads the parameters of GetMembersForGroup from req.
 func parseGetMembersForGroupArgs(req *http.Request) (groupID uuid.UUID, params GetMembersForGroupParams, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("groupId"))
@@ -6494,7 +6494,7 @@ func parseGetMembersForGroupArgs(req *http.Request) (groupID uuid.UUID, params G
 	return groupID, params, nil
 }
 
-// parseRejectGroupInviteArgs reads the path and query parameters of RejectGroupInvite from req.
+// parseRejectGroupInviteArgs reads the parameters of RejectGroupInvite from req.
 func parseRejectGroupInviteArgs(req *http.Request) (groupID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("groupId"))
@@ -6508,7 +6508,7 @@ func parseRejectGroupInviteArgs(req *http.Request) (groupID uuid.UUID, err error
 	return groupID, nil
 }
 
-// parseRemoveGroupManagerArgs reads the path and query parameters of RemoveGroupManager from req.
+// parseRemoveGroupManagerArgs reads the parameters of RemoveGroupManager from req.
 func parseRemoveGroupManagerArgs(req *http.Request) (groupID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("groupId"))
@@ -6522,7 +6522,7 @@ func parseRemoveGroupManagerArgs(req *http.Request) (groupID uuid.UUID, err erro
 	return groupID, nil
 }
 
-// parseRemoveGroupMemberArgs reads the path and query parameters of RemoveGroupMember from req.
+// parseRemoveGroupMemberArgs reads the parameters of RemoveGroupMember from req.
 func parseRemoveGroupMemberArgs(req *http.Request) (groupID string, memberID uuid.UUID, params RemoveGroupMemberParams, err error) {
 	groupID = req.PathValue("groupId")
 
@@ -6543,7 +6543,7 @@ func parseRemoveGroupMemberArgs(req *http.Request) (groupID string, memberID uui
 	return groupID, memberID, params, nil
 }
 
-// parseGetHeroPartyArgs reads the path and query parameters of GetHeroParty from req.
+// parseGetHeroPartyArgs reads the parameters of GetHeroParty from req.
 func parseGetHeroPartyArgs(req *http.Request) (groupID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("groupId"))
@@ -6557,7 +6557,7 @@ func parseGetHeroPartyArgs(req *http.Request) (groupID uuid.UUID, err error) {
 	return groupID, nil
 }
 
-// parseGetHeroArgs reads the path and query parameters of GetHero from req.
+// parseGetHeroArgs reads the parameters of GetHero from req.
 func parseGetHeroArgs(req *http.Request) (heroID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("heroId"))
@@ -6571,7 +6571,7 @@ func parseGetHeroArgs(req *http.Request) (heroID uuid.UUID, err error) {
 	return heroID, nil
 }
 
-// parseUpdateHeroArgs reads the path and query parameters of UpdateHero from req.
+// parseUpdateHeroArgs reads the parameters of UpdateHero from req.
 func parseUpdateHeroArgs(req *http.Request) (heroID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("heroId"))
@@ -6585,7 +6585,7 @@ func parseUpdateHeroArgs(req *http.Request) (heroID uuid.UUID, err error) {
 	return heroID, nil
 }
 
-// parseGetPatronsArgs reads the path and query parameters of GetPatrons from req.
+// parseGetPatronsArgs reads the parameters of GetPatrons from req.
 func parseGetPatronsArgs(req *http.Request) (params GetPatronsParams, err error) {
 	query := req.URL.Query()
 
@@ -6600,7 +6600,7 @@ func parseGetPatronsArgs(req *http.Request) (params GetPatronsParams, err error)
 	return params, nil
 }
 
-// parseGetInboxMessagesArgs reads the path and query parameters of GetInboxMessages from req.
+// parseGetInboxMessagesArgs reads the parameters of GetInboxMessages from req.
 func parseGetInboxMessagesArgs(req *http.Request) (params GetInboxMessagesParams, err error) {
 	query := req.URL.Query()
 
@@ -6624,7 +6624,7 @@ func parseGetInboxMessagesArgs(req *http.Request) (params GetInboxMessagesParams
 	return params, nil
 }
 
-// parseGetLookingForPartyArgs reads the path and query parameters of GetLookingForParty from req.
+// parseGetLookingForPartyArgs reads the parameters of GetLookingForParty from req.
 func parseGetLookingForPartyArgs(req *http.Request) (params GetLookingForPartyParams, err error) {
 	query := req.URL.Query()
 
@@ -6639,7 +6639,7 @@ func parseGetLookingForPartyArgs(req *http.Request) (params GetLookingForPartyPa
 	return params, nil
 }
 
-// parseGetMemberArgs reads the path and query parameters of GetMember from req.
+// parseGetMemberArgs reads the parameters of GetMember from req.
 func parseGetMemberArgs(req *http.Request) (memberID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("memberId"))
@@ -6653,7 +6653,7 @@ func parseGetMemberArgs(req *http.Request) (memberID uuid.UUID, err error) {
 	return memberID, nil
 }
 
-// parseGetMemberAchievementsArgs reads the path and query parameters of GetMemberAchievements from req.
+// parseGetMemberAchievementsArgs reads the parameters of GetMemberAchievements from req.
 func parseGetMemberAchievementsArgs(req *http.Request) (memberID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("memberId"))
@@ -6667,7 +6667,7 @@ func parseGetMemberAchievementsArgs(req *http.Request) (memberID uuid.UUID, err 
 	return memberID, nil
 }
 
-// parseClearUserFlagsArgs reads the path and query parameters of ClearUserFlags from req.
+// parseClearUserFlagsArgs reads the parameters of ClearUserFlags from req.
 func parseClearUserFlagsArgs(req *http.Request) (memberID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("memberId"))
@@ -6681,7 +6681,7 @@ func parseClearUserFlagsArgs(req *http.Request) (memberID uuid.UUID, err error) 
 	return memberID, nil
 }
 
-// parseFlagUserArgs reads the path and query parameters of FlagUser from req.
+// parseFlagUserArgs reads the parameters of FlagUser from req.
 func parseFlagUserArgs(req *http.Request) (memberID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("memberId"))
@@ -6695,7 +6695,7 @@ func parseFlagUserArgs(req *http.Request) (memberID uuid.UUID, err error) {
 	return memberID, nil
 }
 
-// parseGetObjectionsToInteractionArgs reads the path and query parameters of GetObjectionsToInteraction from req.
+// parseGetObjectionsToInteractionArgs reads the parameters of GetObjectionsToInteraction from req.
 func parseGetObjectionsToInteractionArgs(req *http.Request) (toUserID uuid.UUID, interaction Interaction, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("toUserId"))
@@ -6711,7 +6711,7 @@ func parseGetObjectionsToInteractionArgs(req *http.Request) (toUserID uuid.UUID,
 	return toUserID, interaction, nil
 }
 
-// parseReadNotificationArgs reads the path and query parameters of ReadNotification from req.
+// parseReadNotificationArgs reads the parameters of ReadNotification from req.
 func parseReadNotificationArgs(req *http.Request) (notificationID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("notificationId"))
@@ -6725,7 +6725,7 @@ func parseReadNotificationArgs(req *http.Request) (notificationID uuid.UUID, err
 	return notificationID, nil
 }
 
-// parseSeeNotificationArgs reads the path and query parameters of SeeNotification from req.
+// parseSeeNotificationArgs reads the parameters of SeeNotification from req.
 func parseSeeNotificationArgs(req *http.Request) (notificationID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("notificationId"))
@@ -6739,7 +6739,7 @@ func parseSeeNotificationArgs(req *http.Request) (notificationID uuid.UUID, err 
 	return notificationID, nil
 }
 
-// parseGetTagArgs reads the path and query parameters of GetTag from req.
+// parseGetTagArgs reads the parameters of GetTag from req.
 func parseGetTagArgs(req *http.Request) (tagID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("tagId"))
@@ -6753,7 +6753,7 @@ func parseGetTagArgs(req *http.Request) (tagID uuid.UUID, err error) {
 	return tagID, nil
 }
 
-// parseUpdateTagArgs reads the path and query parameters of UpdateTag from req.
+// parseUpdateTagArgs reads the parameters of UpdateTag from req.
 func parseUpdateTagArgs(req *http.Request) (tagID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("tagId"))
@@ -6767,7 +6767,7 @@ func parseUpdateTagArgs(req *http.Request) (tagID uuid.UUID, err error) {
 	return tagID, nil
 }
 
-// parseDeleteTagArgs reads the path and query parameters of DeleteTag from req.
+// parseDeleteTagArgs reads the parameters of DeleteTag from req.
 func parseDeleteTagArgs(req *http.Request) (tagID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("tagId"))
@@ -6781,7 +6781,7 @@ func parseDeleteTagArgs(req *http.Request) (tagID uuid.UUID, err error) {
 	return tagID, nil
 }
 
-// parseGetChallengeTasksArgs reads the path and query parameters of GetChallengeTasks from req.
+// parseGetChallengeTasksArgs reads the parameters of GetChallengeTasks from req.
 func parseGetChallengeTasksArgs(req *http.Request) (challengeID uuid.UUID, params GetChallengeTasksParams, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("challengeId"))
@@ -6800,7 +6800,7 @@ func parseGetChallengeTasksArgs(req *http.Request) (challengeID uuid.UUID, param
 	return challengeID, params, nil
 }
 
-// parseCreateChallengeTasksArgs reads the path and query parameters of CreateChallengeTasks from req.
+// parseCreateChallengeTasksArgs reads the parameters of CreateChallengeTasks from req.
 func parseCreateChallengeTasksArgs(req *http.Request) (challengeID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("challengeId"))
@@ -6814,7 +6814,7 @@ func parseCreateChallengeTasksArgs(req *http.Request) (challengeID uuid.UUID, er
 	return challengeID, nil
 }
 
-// parseGetGroupTasksArgs reads the path and query parameters of GetGroupTasks from req.
+// parseGetGroupTasksArgs reads the parameters of GetGroupTasks from req.
 func parseGetGroupTasksArgs(req *http.Request) (groupID uuid.UUID, params GetGroupTasksParams, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("groupId"))
@@ -6833,7 +6833,7 @@ func parseGetGroupTasksArgs(req *http.Request) (groupID uuid.UUID, params GetGro
 	return groupID, params, nil
 }
 
-// parseCreateGroupTasksArgs reads the path and query parameters of CreateGroupTasks from req.
+// parseCreateGroupTasksArgs reads the parameters of CreateGroupTasks from req.
 func parseCreateGroupTasksArgs(req *http.Request) (groupID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("groupId"))
@@ -6847,7 +6847,7 @@ func parseCreateGroupTasksArgs(req *http.Request) (groupID uuid.UUID, err error)
 	return groupID, nil
 }
 
-// parseUnlinkAllTasksArgs reads the path and query parameters of UnlinkAllTasks from req.
+// parseUnlinkAllTasksArgs reads the parameters of UnlinkAllTasks from req.
 func parseUnlinkAllTasksArgs(req *http.Request) (challengeID uuid.UUID, params UnlinkAllTasksParams, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("challengeId"))
@@ -6866,7 +6866,7 @@ func parseUnlinkAllTasksArgs(req *http.Request) (challengeID uuid.UUID, params U
 	return challengeID, params, nil
 }
 
-// parseUnlinkOneTaskArgs reads the path and query parameters of UnlinkOneTask from req.
+// parseUnlinkOneTaskArgs reads the parameters of UnlinkOneTask from req.
 func parseUnlinkOneTaskArgs(req *http.Request) (taskID uuid.UUID, params UnlinkOneTaskParams, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("taskId"))
@@ -6885,7 +6885,7 @@ func parseUnlinkOneTaskArgs(req *http.Request) (taskID uuid.UUID, params UnlinkO
 	return taskID, params, nil
 }
 
-// parseAssignTaskArgs reads the path and query parameters of AssignTask from req.
+// parseAssignTaskArgs reads the parameters of AssignTask from req.
 func parseAssignTaskArgs(req *http.Request) (taskID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("taskId"))
@@ -6899,7 +6899,7 @@ func parseAssignTaskArgs(req *http.Request) (taskID uuid.UUID, err error) {
 	return taskID, nil
 }
 
-// parseAddChecklistItemArgs reads the path and query parameters of AddChecklistItem from req.
+// parseAddChecklistItemArgs reads the parameters of AddChecklistItem from req.
 func parseAddChecklistItemArgs(req *http.Request) (taskID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("taskId"))
@@ -6913,7 +6913,7 @@ func parseAddChecklistItemArgs(req *http.Request) (taskID uuid.UUID, err error) 
 	return taskID, nil
 }
 
-// parseUpdateChecklistItemArgs reads the path and query parameters of UpdateChecklistItem from req.
+// parseUpdateChecklistItemArgs reads the parameters of UpdateChecklistItem from req.
 func parseUpdateChecklistItemArgs(req *http.Request) (taskID uuid.UUID, itemID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("taskId"))
@@ -6936,7 +6936,7 @@ func parseUpdateChecklistItemArgs(req *http.Request) (taskID uuid.UUID, itemID u
 	return taskID, itemID, nil
 }
 
-// parseRemoveChecklistItemArgs reads the path and query parameters of RemoveChecklistItem from req.
+// parseRemoveChecklistItemArgs reads the parameters of RemoveChecklistItem from req.
 func parseRemoveChecklistItemArgs(req *http.Request) (taskID uuid.UUID, itemID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("taskId"))
@@ -6959,7 +6959,7 @@ func parseRemoveChecklistItemArgs(req *http.Request) (taskID uuid.UUID, itemID u
 	return taskID, itemID, nil
 }
 
-// parseScoreChecklistItemArgs reads the path and query parameters of ScoreChecklistItem from req.
+// parseScoreChecklistItemArgs reads the parameters of ScoreChecklistItem from req.
 func parseScoreChecklistItemArgs(req *http.Request) (taskID uuid.UUID, itemID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("taskId"))
@@ -6982,7 +6982,7 @@ func parseScoreChecklistItemArgs(req *http.Request) (taskID uuid.UUID, itemID uu
 	return taskID, itemID, nil
 }
 
-// parseMoveTaskArgs reads the path and query parameters of MoveTask from req.
+// parseMoveTaskArgs reads the parameters of MoveTask from req.
 func parseMoveTaskArgs(req *http.Request) (taskID uuid.UUID, position float64, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("taskId"))
@@ -7005,7 +7005,7 @@ func parseMoveTaskArgs(req *http.Request) (taskID uuid.UUID, position float64, e
 	return taskID, position, nil
 }
 
-// parseTaskNeedsWorkArgs reads the path and query parameters of TaskNeedsWork from req.
+// parseTaskNeedsWorkArgs reads the parameters of TaskNeedsWork from req.
 func parseTaskNeedsWorkArgs(req *http.Request) (taskID uuid.UUID, userID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("taskId"))
@@ -7028,7 +7028,7 @@ func parseTaskNeedsWorkArgs(req *http.Request) (taskID uuid.UUID, userID uuid.UU
 	return taskID, userID, nil
 }
 
-// parseUnassignTaskArgs reads the path and query parameters of UnassignTask from req.
+// parseUnassignTaskArgs reads the parameters of UnassignTask from req.
 func parseUnassignTaskArgs(req *http.Request) (taskID uuid.UUID, assignedUserID uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("taskId"))
@@ -7051,7 +7051,7 @@ func parseUnassignTaskArgs(req *http.Request) (taskID uuid.UUID, assignedUserID 
 	return taskID, assignedUserID, nil
 }
 
-// parseUserAllocateArgs reads the path and query parameters of UserAllocate from req.
+// parseUserAllocateArgs reads the parameters of UserAllocate from req.
 func parseUserAllocateArgs(req *http.Request) (params UserAllocateParams, err error) {
 	query := req.URL.Query()
 
@@ -7061,7 +7061,7 @@ func parseUserAllocateArgs(req *http.Request) (params UserAllocateParams, err er
 	return params, nil
 }
 
-// parseBlockUserArgs reads the path and query parameters of BlockUser from req.
+// parseBlockUserArgs reads the parameters of BlockUser from req.
 func parseBlockUserArgs(req *http.Request) (uuidParam uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("uuid"))
@@ -7075,7 +7075,7 @@ func parseBlockUserArgs(req *http.Request) (uuidParam uuid.UUID, err error) {
 	return uuidParam, nil
 }
 
-// parseUserChangeClassArgs reads the path and query parameters of UserChangeClass from req.
+// parseUserChangeClassArgs reads the parameters of UserChangeClass from req.
 func parseUserChangeClassArgs(req *http.Request) (params UserChangeClassParams, err error) {
 	query := req.URL.Query()
 
@@ -7085,7 +7085,7 @@ func parseUserChangeClassArgs(req *http.Request) (params UserChangeClassParams, 
 	return params, nil
 }
 
-// parseUserFeedArgs reads the path and query parameters of UserFeed from req.
+// parseUserFeedArgs reads the parameters of UserFeed from req.
 func parseUserFeedArgs(req *http.Request) (pet string, food string, params UserFeedParams, err error) {
 	pet = req.PathValue("pet")
 
@@ -7104,7 +7104,7 @@ func parseUserFeedArgs(req *http.Request) (pet string, food string, params UserF
 	return pet, food, params, nil
 }
 
-// parseDeleteMessageArgs reads the path and query parameters of DeleteMessage from req.
+// parseDeleteMessageArgs reads the parameters of DeleteMessage from req.
 func parseDeleteMessageArgs(req *http.Request) (id uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("id"))
@@ -7118,7 +7118,7 @@ func parseDeleteMessageArgs(req *http.Request) (id uuid.UUID, err error) {
 	return id, nil
 }
 
-// parseMovePinnedItemArgs reads the path and query parameters of MovePinnedItem from req.
+// parseMovePinnedItemArgs reads the parameters of MovePinnedItem from req.
 func parseMovePinnedItemArgs(req *http.Request) (typeParam string, path string, position float64, err error) {
 	typeParam = req.PathValue("type")
 
@@ -7136,7 +7136,7 @@ func parseMovePinnedItemArgs(req *http.Request) (typeParam string, path string, 
 	return typeParam, path, position, nil
 }
 
-// parseUserSellArgs reads the path and query parameters of UserSell from req.
+// parseUserSellArgs reads the parameters of UserSell from req.
 func parseUserSellArgs(req *http.Request) (typeParam SellType, key string, params UserSellParams, err error) {
 	typeParam = SellType(req.PathValue("type"))
 
@@ -7155,7 +7155,7 @@ func parseUserSellArgs(req *http.Request) (typeParam SellType, key string, param
 	return typeParam, key, params, nil
 }
 
-// parseUserUnlockArgs reads the path and query parameters of UserUnlock from req.
+// parseUserUnlockArgs reads the parameters of UserUnlock from req.
 func parseUserUnlockArgs(req *http.Request) (params UserUnlockParams, err error) {
 	query := req.URL.Query()
 
@@ -7165,7 +7165,7 @@ func parseUserUnlockArgs(req *http.Request) (params UserUnlockParams, err error)
 	return params, nil
 }
 
-// parseUserUpdateWebhookArgs reads the path and query parameters of UserUpdateWebhook from req.
+// parseUserUpdateWebhookArgs reads the parameters of UserUpdateWebhook from req.
 func parseUserUpdateWebhookArgs(req *http.Request) (id uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("id"))
@@ -7179,7 +7179,7 @@ func parseUserUpdateWebhookArgs(req *http.Request) (id uuid.UUID, err error) {
 	return id, nil
 }
 
-// parseUserDeleteWebhookArgs reads the path and query parameters of UserDeleteWebhook from req.
+// parseUserDeleteWebhookArgs reads the parameters of UserDeleteWebhook from req.
 func parseUserDeleteWebhookArgs(req *http.Request) (id uuid.UUID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("id"))

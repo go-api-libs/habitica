@@ -12,6 +12,7 @@ import (
 	"uuid"
 
 	"github.com/MarkRosemaker/jsonutil"
+	"github.com/go-api-libs/api"
 	"github.com/go-api-libs/types"
 )
 
@@ -43,6 +44,28 @@ var jsonOpts = json.JoinOptions(
 // jsonOptsLenient is jsonOpts accepting members the specification does not know, as debug mode decodes once a strict
 // decoding failed.
 var jsonOptsLenient = json.JoinOptions(jsonOpts, json.RejectUnknownMembers(false))
+
+// jsonOptsRequest is jsonOpts for a request body.
+// It fails on a value of an enum the specification does not list, so that the API never sees one.
+var jsonOptsRequest = json.JoinOptions(jsonOpts, json.WithMarshalers(json.JoinMarshalers(
+	json.MarshalToFunc(func(enc *jsontext.Encoder, v TaskActivity) error {
+		type plain TaskActivity
+		others, _ := json.GetOption(enc.Options(), json.WithMarshalers)
+		return json.MarshalEncode(enc, plain(v), json.WithMarshalers(json.JoinMarshalers(
+			json.MarshalToFunc(jsonutil.TimeMarshalIntUnixMilliFor("date")),
+			others,
+		)))
+	}),
+	json.MarshalToFunc(api.KnownEnum[AddWebhookType]),
+	json.MarshalToFunc(api.KnownEnum[CreateGroupPrivacy]),
+	json.MarshalToFunc(api.KnownEnum[CreateGroupType]),
+	json.MarshalToFunc(api.KnownEnum[CreateUserTasksAttribute]),
+	json.MarshalToFunc(api.KnownEnum[CreateUserTasksType]),
+	json.MarshalToFunc(api.KnownEnum[KeepChallenges]),
+	json.MarshalToFunc(api.KnownEnum[LeaveChallengeKeep]),
+	json.MarshalToFunc(api.KnownEnum[UpdateTaskAttribute]),
+	json.MarshalToFunc(api.KnownEnum[UpdateTaskFrequency]),
+)))
 
 // GetUserParams holds the query parameters for GetUser.
 type GetUserParams struct {
