@@ -35,11 +35,11 @@ var defaultBaseURL = &url.URL{
 type Client struct {
 	// The HTTP client to use for requests.
 	cli *http.Client
-	// The API key
+	// The API token of the user making the request.
 	apiKey string
-	// The user the API key belongs to
+	// The ID of the user making the request.
 	apiUser string
-	// The client parameter
+	// The tool creator's Habitica user ID and the tool's name, in the format UserID-appname.
 	client string
 	// The base URL
 	baseURL *url.URL

@@ -12678,6 +12678,7 @@
       "X-Api-Key": {
         "name": "X-Api-Key",
         "in": "header",
+        "description": "The API token of the user making the request.",
         "required": true,
         "schema": {
           "type": "string",
@@ -12688,6 +12689,7 @@
       "X-Api-User": {
         "name": "X-Api-User",
         "in": "header",
+        "description": "The ID of the user making the request.",
         "required": true,
         "schema": {
           "type": "string",
@@ -12699,6 +12701,7 @@
       "X-Client": {
         "name": "X-Client",
         "in": "header",
+        "description": "The tool creator's Habitica user ID and the tool's name, in the format UserID-appname.",
         "required": true,
         "schema": {
           "description": "We require all third-party API requests to include an \"X-Client\" HTTP header with every API request. This header should contain the tool creator's Habitica UserID and name of the tool in the format \"UserID-appname\". X-Client headers help our team identify tools that may be causing server issues. If your tool is found to be causing problems, you may be rate limited or blocked from making more calls. The team will attempt to contact you if this happens.",
@@ -12942,6 +12945,7 @@
       "food": {
         "name": "food",
         "in": "path",
+        "description": "The key of the food to feed the pet, such as Chocolate.",
         "required": true,
         "schema": {
           "type": "string"
@@ -13007,6 +13011,7 @@
       "groupId2": {
         "name": "groupId",
         "in": "path",
+        "description": "The group segment of the documented path, which Habitica's docs do not describe; the server routes this endpoint without it.",
         "required": true,
         "schema": {
           "type": "string"
@@ -13350,6 +13355,7 @@
       "network": {
         "name": "network",
         "in": "path",
+        "description": "The social network to remove, apple or google.",
         "required": true,
         "schema": {
           "type": "string"
@@ -13368,6 +13374,7 @@
       "notificationId2": {
         "name": "notificationId",
         "in": "path",
+        "description": "The ID of the notification to mark as seen.",
         "required": true,
         "schema": {
           "type": "string",
@@ -13453,6 +13460,7 @@
       "pet": {
         "name": "pet",
         "in": "path",
+        "description": "The key of the pet to feed, such as Armadillo-Shade.",
         "required": true,
         "schema": {
           "type": "string"
@@ -13490,6 +13498,7 @@
       "questKey": {
         "name": "questKey",
         "in": "path",
+        "description": "The key of the quest to invite the group's members to.",
         "required": true,
         "schema": {
           "type": "string"
@@ -13606,6 +13615,7 @@
       "type6": {
         "name": "type",
         "in": "path",
+        "description": "The type segment of the documented path, which Habitica's docs do not describe; the server routes this endpoint without it.",
         "required": true,
         "schema": {
           "type": "string"
