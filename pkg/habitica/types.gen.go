@@ -713,12 +713,12 @@ type DataResponse struct {
 	// Whether the request succeeded.
 	Success bool `json:"success"`
 	// What the endpoint returns.
-	Data *struct{} `json:"data,omitzero"`
+	Data struct{} `json:"data,omitzero"`
 	// A message about the outcome, if any.
 	Message       string        `json:"message,omitzero"`
 	Notifications Notifications `json:"notifications,omitzero"`
 	// The version of the user document.
-	UserV *int `json:"userV,omitzero"`
+	UserV int `json:"userV,omitzero"`
 	// The version of the server.
 	AppVersion string `json:"appVersion,omitzero"`
 }
@@ -750,13 +750,13 @@ func (e Direction) Valid() bool {
 // Drop defines a model
 type Drop struct {
 	Target  string `json:"target,omitzero"`
-	CanDrop *bool  `json:"canDrop,omitzero"`
+	CanDrop bool   `json:"canDrop,omitzero"`
 	Value   int    `json:"value"`
 	Key     string `json:"key"`
 	Type    string `json:"type"`
 	Dialog  string `json:"dialog"`
-	Premium *bool  `json:"premium,omitzero"`
-	Limited *bool  `json:"limited,omitzero"`
+	Premium bool   `json:"premium,omitzero"`
+	Limited bool   `json:"limited,omitzero"`
 }
 
 // What to equip: a mount, a pet, a costume or battle gear.
@@ -962,7 +962,7 @@ type Group struct {
 	Approval         Approval   `json:"approval,omitzero"`
 	AssignedUsers    []struct{} `json:"assignedUsers"`
 	SharedCompletion string     `json:"sharedCompletion,omitzero"`
-	CompletedBy      *struct{}  `json:"completedBy,omitzero"`
+	CompletedBy      struct{}   `json:"completedBy,omitzero"`
 }
 
 // A manager of a group.
@@ -1234,7 +1234,7 @@ func (e Model) Valid() bool {
 type Notification struct {
 	Type NotificationType `json:"type,omitzero"`
 	Data NotificationData `json:"data,omitzero"`
-	Seen *bool            `json:"seen,omitzero"`
+	Seen bool             `json:"seen,omitzero"`
 	ID   uuid.UUID        `json:"id,omitzero"`
 }
 
@@ -1389,7 +1389,7 @@ type PurchasedPlan struct {
 	DateUpdated     time.Time                `json:"dateUpdated"`
 	PerkMonthCount  int                      `json:"perkMonthCount"`
 	CumulativeCount int                      `json:"cumulativeCount"`
-	Deferred        *struct{}                `json:"deferred,omitzero"`
+	Deferred        struct{}                 `json:"deferred,omitzero"`
 }
 
 // PurchasedPlanConsecutive defines a model
@@ -1414,7 +1414,7 @@ type PushDevices []PushDevice
 // Quest defines a model
 type Quest struct {
 	ProgressDelta float64 `json:"progressDelta"`
-	Collection    *int    `json:"collection,omitzero"`
+	Collection    int     `json:"collection,omitzero"`
 }
 
 // Reminder defines a model
@@ -1465,7 +1465,7 @@ type ScoreTaskResponse struct {
 	Success       bool                  `json:"success"`
 	Data          ScoreTaskResponseData `json:"data"`
 	Notifications Notifications         `json:"notifications"`
-	UserV         *int                  `json:"userV,omitzero"`
+	UserV         int                   `json:"userV,omitzero"`
 	AppVersion    string                `json:"appVersion,omitzero"`
 }
 
@@ -1624,16 +1624,16 @@ type Stats struct {
 	Exp         int      `json:"exp"`
 	Mp          float64  `json:"mp"`
 	Hp          float64  `json:"hp"`
-	ToNextLevel *int     `json:"toNextLevel,omitzero"`
-	MaxHealth   *int     `json:"maxHealth,omitzero"`
-	MaxMp       *int     `json:"maxMP,omitzero"`
+	ToNextLevel int      `json:"toNextLevel,omitzero"`
+	MaxHealth   int      `json:"maxHealth,omitzero"`
+	MaxMp       int      `json:"maxMP,omitzero"`
 }
 
 // Tag defines a model
 type Tag struct {
 	Name      string    `json:"name"`
 	ID        uuid.UUID `json:"id"`
-	Challenge *bool     `json:"challenge,omitzero"`
+	Challenge bool      `json:"challenge,omitzero"`
 }
 
 // Tags defines a model
@@ -1684,26 +1684,26 @@ type Task struct {
 	UpdatedAt time.Time   `json:"updatedAt"`
 	History   TaskHistory `json:"history,omitzero"`
 	// Whether a habit can be scored down, as a bad habit.
-	Down *bool `json:"down,omitzero"`
+	Down bool `json:"down,omitzero"`
 	// Whether a habit can be scored up, as a good habit.
-	Up          *bool     `json:"up,omitzero"`
+	Up          bool      `json:"up,omitzero"`
 	ID          uuid.UUID `json:"id"`
-	CounterUp   *int      `json:"counterUp,omitzero"`
-	CounterDown *int      `json:"counterDown,omitzero"`
+	CounterUp   int       `json:"counterUp,omitzero"`
+	CounterDown int       `json:"counterDown,omitzero"`
 	// How often a daily repeats.
 	Frequency  Frequency `json:"frequency,omitzero"`
-	ByHabitica *bool     `json:"byHabitica,omitzero"`
+	ByHabitica bool      `json:"byHabitica,omitzero"`
 	// The days of the week a weekly daily repeats on.
 	Repeat RepeatWeekly `json:"repeat,omitzero"`
 	// How many periods of its frequency pass before a daily is due again.
-	EveryX *int `json:"everyX,omitzero"`
+	EveryX int `json:"everyX,omitzero"`
 	// How many days in a row a daily has been checked off.
-	Streak      *int        `json:"streak,omitzero"`
+	Streak      int         `json:"streak,omitzero"`
 	NextDue     []time.Time `json:"nextDue,omitzero"`
-	YesterDaily *bool       `json:"yesterDaily,omitzero"`
-	Completed   *bool       `json:"completed,omitzero"`
+	YesterDaily bool        `json:"yesterDaily,omitzero"`
+	Completed   bool        `json:"completed,omitzero"`
 	// Whether the checklist is collapsed.
-	CollapseChecklist *bool `json:"collapseChecklist,omitzero"`
+	CollapseChecklist bool `json:"collapseChecklist,omitzero"`
 	// When a daily first becomes due.
 	StartDate time.Time `json:"startDate,omitzero"`
 	// The days of the month a monthly daily is due on.
@@ -1712,22 +1712,22 @@ type Task struct {
 	WeeksOfMonth []struct{} `json:"weeksOfMonth,omitzero"`
 	// The checklist items.
 	Checklist []struct{} `json:"checklist,omitzero"`
-	IsDue     *bool      `json:"isDue,omitzero"`
+	IsDue     bool       `json:"isDue,omitzero"`
 	// The due date of a To Do.
 	Date          time.Time `json:"date,omitzero"`
-	Delta         *float64  `json:"delta,omitzero"`
+	Delta         float64   `json:"delta,omitzero"`
 	UnderscoreTmp Tmp       `json:"_tmp,omitzero"`
-	Hp            *int      `json:"hp,omitzero"`
-	Mp            *float64  `json:"mp,omitzero"`
-	Exp           *float64  `json:"exp,omitzero"`
-	Gp            *float64  `json:"gp,omitzero"`
-	Lvl           *int      `json:"lvl,omitzero"`
+	Hp            int       `json:"hp,omitzero"`
+	Mp            float64   `json:"mp,omitzero"`
+	Exp           float64   `json:"exp,omitzero"`
+	Gp            float64   `json:"gp,omitzero"`
+	Lvl           int       `json:"lvl,omitzero"`
 	Class         string    `json:"class,omitzero"`
-	Points        *int      `json:"points,omitzero"`
-	Str           *int      `json:"str,omitzero"`
-	Con           *int      `json:"con,omitzero"`
-	Int           *int      `json:"int,omitzero"`
-	Per           *int      `json:"per,omitzero"`
+	Points        int       `json:"points,omitzero"`
+	Str           int       `json:"str,omitzero"`
+	Con           int       `json:"con,omitzero"`
+	Int           int       `json:"int,omitzero"`
+	Per           int       `json:"per,omitzero"`
 	Buffs         Buffs     `json:"buffs,omitzero"`
 	Training      Training  `json:"training,omitzero"`
 }
@@ -1744,10 +1744,10 @@ func (v *Task) unknownEnum() bool {
 type TaskActivity struct {
 	Date       time.Time `json:"date"`
 	Value      float64   `json:"value"`
-	ScoredUp   *int      `json:"scoredUp,omitzero"`
-	ScoredDown *int      `json:"scoredDown,omitzero"`
-	IsDue      *bool     `json:"isDue,omitzero"`
-	Completed  *bool     `json:"completed,omitzero"`
+	ScoredUp   int       `json:"scoredUp,omitzero"`
+	ScoredDown int       `json:"scoredDown,omitzero"`
+	IsDue      bool      `json:"isDue,omitzero"`
+	Completed  bool      `json:"completed,omitzero"`
 }
 
 // TaskHistory defines a model
@@ -1779,7 +1779,7 @@ type TaskResponse struct {
 	Success       bool          `json:"success"`
 	Data          Task          `json:"data"`
 	Notifications Notifications `json:"notifications"`
-	UserV         *int          `json:"userV,omitzero"`
+	UserV         int           `json:"userV,omitzero"`
 	AppVersion    string        `json:"appVersion,omitzero"`
 }
 
@@ -1832,7 +1832,7 @@ type TasksResponse struct {
 	Success       bool          `json:"success"`
 	Data          Tasks         `json:"data"`
 	Notifications Notifications `json:"notifications"`
-	UserV         *int          `json:"userV,omitzero"`
+	UserV         int           `json:"userV,omitzero"`
 	AppVersion    string        `json:"appVersion,omitzero"`
 }
 
@@ -1847,8 +1847,8 @@ func (v *TasksResponse) unknownEnum() bool {
 type Tmp struct {
 	Quest       Quest      `json:"quest"`
 	Drop        Drop       `json:"drop"`
-	StreakBonus *float64   `json:"streakBonus,omitzero"`
-	Crit        *float64   `json:"crit,omitzero"`
+	StreakBonus float64    `json:"streakBonus,omitzero"`
+	Crit        float64    `json:"crit,omitzero"`
 	LeveledUp   []struct{} `json:"leveledUp,omitzero"`
 }
 
@@ -1986,16 +1986,16 @@ func (e UpdateTaskFrequency) Valid() bool {
 
 // User defines a model
 type User struct {
-	Success                *bool               `json:"success,omitzero"`
+	Success                bool                `json:"success,omitzero"`
 	Data                   UserData            `json:"data,omitzero"`
 	Notifications          Notifications       `json:"notifications"`
-	UserV                  *int                `json:"userV,omitzero"`
+	UserV                  int                 `json:"userV,omitzero"`
 	AppVersion             string              `json:"appVersion,omitzero"`
 	Auth                   Auth                `json:"auth,omitzero"`
 	Achievements           Achievements        `json:"achievements,omitzero"`
-	Backer                 *struct{}           `json:"backer,omitzero"`
-	Contributor            *struct{}           `json:"contributor,omitzero"`
-	Permissions            *struct{}           `json:"permissions,omitzero"`
+	Backer                 struct{}            `json:"backer,omitzero"`
+	Contributor            struct{}            `json:"contributor,omitzero"`
+	Permissions            struct{}            `json:"permissions,omitzero"`
 	Purchased              Purchased           `json:"purchased,omitzero"`
 	Flags                  Flags               `json:"flags,omitzero"`
 	History                UserDataHistory     `json:"history,omitzero"`
@@ -2009,22 +2009,22 @@ type User struct {
 	TasksOrder             TasksOrder          `json:"tasksOrder,omitzero"`
 	UnderscoreID           uuid.UUID           `json:"_id,omitzero"`
 	UnderscoreABtest       string              `json:"_ABtest,omitzero"`
-	LoginIncentives        *int                `json:"loginIncentives,omitzero"`
+	LoginIncentives        int                 `json:"loginIncentives,omitzero"`
 	Webhooks               []struct{}          `json:"webhooks,omitzero"`
 	PushDevices            PushDevices         `json:"pushDevices,omitzero"`
-	Extra                  *struct{}           `json:"extra,omitzero"`
+	Extra                  struct{}            `json:"extra,omitzero"`
 	Tags                   Tags                `json:"tags,omitzero"`
 	Guilds                 []uuid.UUID         `json:"guilds,omitzero"`
 	Challenges             []uuid.UUID         `json:"challenges,omitzero"`
-	NewMessages            *struct{}           `json:"newMessages,omitzero"`
+	NewMessages            struct{}            `json:"newMessages,omitzero"`
 	LastCron               time.Time           `json:"lastCron,omitzero"`
-	Balance                *int                `json:"balance,omitzero"`
-	UnderscoreV            *int                `json:"_v,omitzero"`
+	Balance                int                 `json:"balance,omitzero"`
+	UnderscoreV            int                 `json:"_v,omitzero"`
 	APIToken               uuid.UUID           `json:"apiToken,omitzero"`
 	Migration              string              `json:"migration,omitzero"`
 	PinnedItems            PinnedItems         `json:"pinnedItems,omitzero"`
 	UnpinnedItems          []struct{}          `json:"unpinnedItems,omitzero"`
-	InvitesSent            *int                `json:"invitesSent,omitzero"`
+	InvitesSent            int                 `json:"invitesSent,omitzero"`
 	PinnedItemsOrder       []struct{}          `json:"pinnedItemsOrder,omitzero"`
 	UnderscoreSubSignature string              `json:"_subSignature,omitzero"`
 	ID                     uuid.UUID           `json:"id,omitzero"`
