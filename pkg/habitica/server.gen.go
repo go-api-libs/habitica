@@ -55,7 +55,7 @@ type Service interface {
 	GenerateCoupons(ctx context.Context, event Event, params GenerateCouponsParams) (*DataResponse, error)
 	ValidateCoupon(ctx context.Context, code string) (*DataResponse, error)
 	GetGroupPlans(ctx context.Context) (*DataResponse, error)
-	GroupMoveTask(ctx context.Context, groupID string, taskID uuid.UUID, position float64) (*DataResponse, error)
+	GroupMoveTask(ctx context.Context, taskID uuid.UUID, position float64) (*DataResponse, error)
 	GetGroups(ctx context.Context, params GetGroupsParams) (*DataResponse, error)
 	CreateGroup(ctx context.Context, body CreateGroup) (*DataResponse, error)
 	CreateGroupPlan(ctx context.Context) (*DataResponse, error)
@@ -155,7 +155,7 @@ type Service interface {
 	MarkPmsRead(ctx context.Context) (*DataResponse, error)
 	ClearMessages(ctx context.Context) (*DataResponse, error)
 	DeleteMessage(ctx context.Context, id uuid.UUID) (*DataResponse, error)
-	MovePinnedItem(ctx context.Context, typeParam string, path string, position float64) (*DataResponse, error)
+	MovePinnedItem(ctx context.Context, path string, position float64) (*DataResponse, error)
 	UserOpenMysteryItem(ctx context.Context) (*DataResponse, error)
 	UserPurchaseHourglass(ctx context.Context, typeParam HourglassPurchaseType, key string, body UserPurchase) (*DataResponse, error)
 	UserPurchase(ctx context.Context, typeParam PurchaseType, key string, body UserPurchase) (*DataResponse, error)
@@ -1497,14 +1497,14 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 	}
 
 	{
-		path := fmt.Sprintf("%s%s", pathPrefix, "/group/{groupId}/tasks/{taskId}/move/to/{position}")
+		path := fmt.Sprintf("%s%s", pathPrefix, "/group-tasks/{taskId}/move/to/{position}")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "GroupMoveTask"))
 
 		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
-			groupID, taskID, position, err := parseGroupMoveTaskArgs(r)
+			taskID, position, err := parseGroupMoveTaskArgs(r)
 			if err != nil {
 				msg := err.Error()
 				l.DebugContext(ctx, "Bad Request", slog.String("msg", msg))
@@ -1512,7 +1512,7 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 				return
 			}
 
-			res, err := svc.GroupMoveTask(ctx, groupID, taskID, position)
+			res, err := svc.GroupMoveTask(ctx, taskID, position)
 			if err != nil {
 				writeError(ctx, l, w, err)
 				return
@@ -4962,14 +4962,14 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 	}
 
 	{
-		path := fmt.Sprintf("%s%s", pathPrefix, "/user/move-pinned-item/{type}/{path}/move/to/{position}")
+		path := fmt.Sprintf("%s%s", pathPrefix, "/user/move-pinned-item/{path}/move/to/{position}")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "MovePinnedItem"))
 
 		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
-			typeParam, path, position, err := parseMovePinnedItemArgs(r)
+			path, position, err := parseMovePinnedItemArgs(r)
 			if err != nil {
 				msg := err.Error()
 				l.DebugContext(ctx, "Bad Request", slog.String("msg", msg))
@@ -4977,7 +4977,7 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 				return
 			}
 
-			res, err := svc.MovePinnedItem(ctx, typeParam, path, position)
+			res, err := svc.MovePinnedItem(ctx, path, position)
 			if err != nil {
 				writeError(ctx, l, w, err)
 				return
@@ -6160,13 +6160,11 @@ func parseGenerateCouponsArgs(req *http.Request) (event Event, params GenerateCo
 }
 
 // parseGroupMoveTaskArgs reads the parameters of GroupMoveTask from req.
-func parseGroupMoveTaskArgs(req *http.Request) (groupID string, taskID uuid.UUID, position float64, err error) {
-	groupID = req.PathValue("groupId")
-
+func parseGroupMoveTaskArgs(req *http.Request) (taskID uuid.UUID, position float64, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("taskId"))
 		if err != nil {
-			return groupID, taskID, position, fmt.Errorf("invalid taskId: %w", err)
+			return taskID, position, fmt.Errorf("invalid taskId: %w", err)
 		}
 
 		taskID = v
@@ -6175,13 +6173,13 @@ func parseGroupMoveTaskArgs(req *http.Request) (groupID string, taskID uuid.UUID
 	{
 		v, err := strconv.ParseFloat(req.PathValue("position"), 64)
 		if err != nil {
-			return groupID, taskID, position, fmt.Errorf("invalid position: %w", err)
+			return taskID, position, fmt.Errorf("invalid position: %w", err)
 		}
 
 		position = v
 	}
 
-	return groupID, taskID, position, nil
+	return taskID, position, nil
 }
 
 // parseGetGroupsArgs reads the parameters of GetGroups from req.
@@ -7119,21 +7117,19 @@ func parseDeleteMessageArgs(req *http.Request) (id uuid.UUID, err error) {
 }
 
 // parseMovePinnedItemArgs reads the parameters of MovePinnedItem from req.
-func parseMovePinnedItemArgs(req *http.Request) (typeParam string, path string, position float64, err error) {
-	typeParam = req.PathValue("type")
-
+func parseMovePinnedItemArgs(req *http.Request) (path string, position float64, err error) {
 	path = req.PathValue("path")
 
 	{
 		v, err := strconv.ParseFloat(req.PathValue("position"), 64)
 		if err != nil {
-			return typeParam, path, position, fmt.Errorf("invalid position: %w", err)
+			return path, position, fmt.Errorf("invalid position: %w", err)
 		}
 
 		position = v
 	}
 
-	return typeParam, path, position, nil
+	return path, position, nil
 }
 
 // parseUserSellArgs reads the parameters of UserSell from req.
