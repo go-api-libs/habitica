@@ -2898,9 +2898,9 @@ func (c *Client) GetGroupPlans(ctx context.Context) (*DataResponse, error) {
 
 // Moves a group task to a specified position
 //
-//	POST /group/{groupId}/tasks/{taskId}/move/to/{position}
-func (c *Client) GroupMoveTask(ctx context.Context, groupID string, taskID uuid.UUID, position float64) (*DataResponse, error) {
-	u := c.baseURL.JoinPath("group", escapePathSegment(groupID), "tasks", taskID.String(), "move", "to", strconv.FormatFloat(position, 'f', -1, 64))
+//	POST /group-tasks/{taskId}/move/to/{position}
+func (c *Client) GroupMoveTask(ctx context.Context, taskID uuid.UUID, position float64) (*DataResponse, error) {
+	u := c.baseURL.JoinPath("group-tasks", taskID.String(), "move", "to", strconv.FormatFloat(position, 'f', -1, 64))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},
@@ -10044,9 +10044,9 @@ func (c *Client) DeleteMessage(ctx context.Context, id uuid.UUID) (*DataResponse
 
 // Move a pinned item in the rewards column to a new position after being sorted
 //
-//	POST /user/move-pinned-item/{type}/{path}/move/to/{position}
-func (c *Client) MovePinnedItem(ctx context.Context, typeParam string, path string, position float64) (*DataResponse, error) {
-	u := c.baseURL.JoinPath("user", "move-pinned-item", escapePathSegment(typeParam), escapePathSegment(path), "move", "to", strconv.FormatFloat(position, 'f', -1, 64))
+//	POST /user/move-pinned-item/{path}/move/to/{position}
+func (c *Client) MovePinnedItem(ctx context.Context, path string, position float64) (*DataResponse, error) {
+	u := c.baseURL.JoinPath("user", "move-pinned-item", escapePathSegment(path), "move", "to", strconv.FormatFloat(position, 'f', -1, 64))
 	req := (&http.Request{
 		Header: http.Header{
 			"X-Api-Key":  []string{c.apiKey},

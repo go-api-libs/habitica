@@ -302,7 +302,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GroupMoveTask", func(t *testing.T) {
-		_, err := c.GroupMoveTask(t.Context(), "sample", uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), 1.5)
+		_, err := c.GroupMoveTask(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), 1.5)
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -1002,7 +1002,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("MovePinnedItem", func(t *testing.T) {
-		_, err := c.MovePinnedItem(t.Context(), "sample", "sample", 1.5)
+		_, err := c.MovePinnedItem(t.Context(), "sample", 1.5)
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -1300,7 +1300,7 @@ func (answering) GetGroupPlans(context.Context) (*DataResponse, error) {
 	return new(DataResponse), nil
 }
 
-func (answering) GroupMoveTask(context.Context, string, uuid.UUID, float64) (*DataResponse, error) {
+func (answering) GroupMoveTask(context.Context, uuid.UUID, float64) (*DataResponse, error) {
 	return new(DataResponse), nil
 }
 
@@ -1700,7 +1700,7 @@ func (answering) DeleteMessage(context.Context, uuid.UUID) (*DataResponse, error
 	return new(DataResponse), nil
 }
 
-func (answering) MovePinnedItem(context.Context, string, string, float64) (*DataResponse, error) {
+func (answering) MovePinnedItem(context.Context, string, float64) (*DataResponse, error) {
 	return new(DataResponse), nil
 }
 
@@ -2032,7 +2032,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GroupMoveTask", func(t *testing.T) {
-		if _, err := c.GroupMoveTask(t.Context(), "sample", uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), 1.5); err != nil {
+		if _, err := c.GroupMoveTask(t.Context(), uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), 1.5); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2632,7 +2632,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("MovePinnedItem", func(t *testing.T) {
-		if _, err := c.MovePinnedItem(t.Context(), "sample", "sample", 1.5); err != nil {
+		if _, err := c.MovePinnedItem(t.Context(), "sample", 1.5); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -3036,7 +3036,7 @@ func TestFake_BadRequest(t *testing.T) {
 
 	t.Run("GroupMoveTask/taskId", func(t *testing.T) {
 		rec := httptest.NewRecorder()
-		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/group/sample/tasks/x/move/to/1.5", nil))
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/group-tasks/x/move/to/1.5", nil))
 
 		if rec.Code != http.StatusBadRequest {
 			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
@@ -3045,7 +3045,7 @@ func TestFake_BadRequest(t *testing.T) {
 
 	t.Run("GroupMoveTask/position", func(t *testing.T) {
 		rec := httptest.NewRecorder()
-		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/group/sample/tasks/6344e926-01ed-4659-81e8-ea3174a9c351/move/to/x", nil))
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/group-tasks/6344e926-01ed-4659-81e8-ea3174a9c351/move/to/x", nil))
 
 		if rec.Code != http.StatusBadRequest {
 			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
@@ -3657,7 +3657,7 @@ func TestFake_BadRequest(t *testing.T) {
 
 	t.Run("MovePinnedItem/position", func(t *testing.T) {
 		rec := httptest.NewRecorder()
-		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/user/move-pinned-item/sample/sample/move/to/x", nil))
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v3/user/move-pinned-item/sample/move/to/x", nil))
 
 		if rec.Code != http.StatusBadRequest {
 			t.Fatalf("got %d, want 400 Bad Request", rec.Code)

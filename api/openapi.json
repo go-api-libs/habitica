@@ -979,11 +979,8 @@
         }
       }
     },
-    "/group/{groupId}/tasks/{taskId}/move/to/{position}": {
+    "/group-tasks/{taskId}/move/to/{position}": {
       "parameters": [
-        {
-          "$ref": "#/components/parameters/groupId2"
-        },
         {
           "$ref": "#/components/parameters/taskId"
         },
@@ -3840,11 +3837,8 @@
         }
       }
     },
-    "/user/move-pinned-item/{type}/{path}/move/to/{position}": {
+    "/user/move-pinned-item/{path}/move/to/{position}": {
       "parameters": [
-        {
-          "$ref": "#/components/parameters/type6"
-        },
         {
           "$ref": "#/components/parameters/path"
         },
@@ -13008,15 +13002,6 @@
           "type": "string"
         }
       },
-      "groupId2": {
-        "name": "groupId",
-        "in": "path",
-        "description": "The group segment of the documented path, which Habitica's docs do not describe; the server routes this endpoint without it.",
-        "required": true,
-        "schema": {
-          "type": "string"
-        }
-      },
       "groupId26": {
         "name": "groupId",
         "in": "path",
@@ -13610,15 +13595,6 @@
         "required": true,
         "schema": {
           "$ref": "#/components/schemas/EquipType"
-        }
-      },
-      "type6": {
-        "name": "type",
-        "in": "path",
-        "description": "The type segment of the documented path, which Habitica's docs do not describe; the server routes this endpoint without it.",
-        "required": true,
-        "schema": {
-          "type": "string"
         }
       },
       "type7": {

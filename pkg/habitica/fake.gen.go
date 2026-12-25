@@ -203,7 +203,7 @@ func (UnimplementedService) GetGroupPlans(context.Context) (*DataResponse, error
 }
 
 // GroupMoveTask answers 501 Not Implemented.
-func (UnimplementedService) GroupMoveTask(context.Context, string, uuid.UUID, float64) (*DataResponse, error) {
+func (UnimplementedService) GroupMoveTask(context.Context, uuid.UUID, float64) (*DataResponse, error) {
 	return nil, unimplemented("GroupMoveTask")
 }
 
@@ -703,7 +703,7 @@ func (UnimplementedService) DeleteMessage(context.Context, uuid.UUID) (*DataResp
 }
 
 // MovePinnedItem answers 501 Not Implemented.
-func (UnimplementedService) MovePinnedItem(context.Context, string, string, float64) (*DataResponse, error) {
+func (UnimplementedService) MovePinnedItem(context.Context, string, float64) (*DataResponse, error) {
 	return nil, unimplemented("MovePinnedItem")
 }
 
