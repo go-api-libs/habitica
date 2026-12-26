@@ -321,6 +321,9 @@ type AddChecklistItem struct {
 	Text string `json:"text"`
 }
 
+// An array of checklist items. For example, [{"text":"buy tools", "completed":true}, {"text":"build shed", "completed":false}]
+type AddChecklistItems []AddChecklistItem
+
 // AddWebhook defines a model
 type AddWebhook struct {
 	// If the webhook should be enabled
@@ -494,6 +497,21 @@ type Challenge struct {
 	ID     uuid.UUID `json:"id,omitzero"`
 }
 
+// An item of a task's checklist.
+type ChecklistItem struct {
+	// The ID of the item.
+	ID uuid.UUID `json:"id"`
+	// The text of the item.
+	Text string `json:"text"`
+	// Whether the item is checked off.
+	Completed bool `json:"completed"`
+	// The ID of the challenge's item this one is a copy of.
+	LinkID string `json:"linkId,omitzero"`
+}
+
+// The checklist items.
+type ChecklistItems []ChecklistItem
+
 // CreateChallenge defines a model
 type CreateChallenge struct {
 	// An object representing the challenge to be created
@@ -521,7 +539,7 @@ type CreateChallengeTasks struct {
 	// Determines if a checklist will be displayed
 	CollapseChecklist *bool `json:"collapseChecklist,omitzero"`
 	// Due date to be shown in task list. Only valid for type "todo."
-	Date *struct{} `json:"date,omitzero"`
+	Date time.Time `json:"date,omitzero"`
 	// Array of integers. Only valid for type "daily"
 	DaysOfMonth []int `json:"daysOfMonth"`
 	// Only valid for type "habit" If true, enables the "-" under "Directions/Action" for "Bad habits"
@@ -539,7 +557,7 @@ type CreateChallengeTasks struct {
 	// List of objects for days of the week, Days that are true will be repeated upon. Only valid for type "daily". Any days not specified will be marked as true. Days are: su, m, t, w, th, f, s. Value of frequency must be "weekly". For example, to skip repeats on Mon and Fri: "repeat":{"f":false,"m":false}
 	Repeat string `json:"repeat,omitzero"`
 	// Date when the task will first become available. Only valid for type "daily"
-	StartDate *struct{} `json:"startDate,omitzero"`
+	StartDate time.Time `json:"startDate,omitzero"`
 	// Number of days that the task has consecutively been checked off. Only valid for type "daily"
 	Streak *float64 `json:"streak,omitzero"`
 	// The text to be displayed for the task
@@ -606,11 +624,11 @@ type CreateUserTasks struct {
 	// User's attribute to use, options are: "str", "int", "per", "con"
 	Attribute CreateUserTasksAttribute `json:"attribute,omitzero"`
 	// An array of checklist items. For example, [{"text":"buy tools", "completed":true}, {"text":"build shed", "completed":false}]
-	Checklist []struct{} `json:"checklist,omitzero"`
+	Checklist AddChecklistItems `json:"checklist,omitzero"`
 	// Determines if a checklist will be displayed
 	CollapseChecklist *bool `json:"collapseChecklist,omitzero"`
 	// Due date to be shown in task list. Only valid for type "todo."
-	Date *struct{} `json:"date,omitzero"`
+	Date time.Time `json:"date,omitzero"`
 	// Array of integers. Only valid for type "daily"
 	DaysOfMonth []int `json:"daysOfMonth"`
 	// Only valid for type "habit" If true, enables the "-" under "Directions/Action" for "Bad habits"
@@ -628,7 +646,7 @@ type CreateUserTasks struct {
 	// List of objects for days of the week, Days that are true will be repeated upon. Only valid for type "daily". Any days not specified will be marked as true. Days are: su, m, t, w, th, f, s. Value of frequency must be "weekly". For example, to skip repeats on Mon and Fri: "repeat":{"f":false,"m":false}
 	Repeat string `json:"repeat,omitzero"`
 	// Date when the task will first become available. Only valid for type "daily"
-	StartDate *struct{} `json:"startDate,omitzero"`
+	StartDate time.Time `json:"startDate,omitzero"`
 	// Number of days that the task has consecutively been checked off. Only valid for type "daily"
 	Streak *float64 `json:"streak,omitzero"`
 	// Array of UUIDs of tags
@@ -758,6 +776,17 @@ type Drop struct {
 	Premium bool   `json:"premium,omitzero"`
 	Limited bool   `json:"limited,omitzero"`
 }
+
+// An invitation by email.
+type EmailInvite struct {
+	// The email address of the user being invited.
+	Email types.Email `json:"email"`
+	// The name of the user being invited.
+	Name string `json:"name,omitzero"`
+}
+
+// An array of objects, each representing one email address to invite.
+type EmailInvites []EmailInvite
 
 // What to equip: a mount, a pet, a costume or battle gear.
 type EquipType string
@@ -1017,14 +1046,12 @@ func (e Interaction) Valid() bool {
 
 // InviteToGroup defines a model
 type InviteToGroup struct {
-	// The email address of the user being invited.
-	Email string `json:"email"`
 	// An array of objects, each representing one email address to invite.
-	Emails []struct{} `json:"emails,omitzero"`
-	// The name of the user being invited.
-	Name string `json:"name,omitzero"`
+	Emails EmailInvites `json:"emails,omitzero"`
 	// An array of uuids to invite
-	Uuids []struct{} `json:"uuids,omitzero"`
+	Uuids []uuid.UUID `json:"uuids,omitzero"`
+	// The usernames of the users to invite.
+	Usernames []string `json:"usernames,omitzero"`
 }
 
 // Whether or not to remain in the challenges of the group being left.
@@ -1709,10 +1736,10 @@ type Task struct {
 	// The days of the month a monthly daily is due on.
 	DaysOfMonth []int `json:"daysOfMonth,omitzero"`
 	// The weeks of the month a monthly daily is due in.
-	WeeksOfMonth []struct{} `json:"weeksOfMonth,omitzero"`
+	WeeksOfMonth []int `json:"weeksOfMonth,omitzero"`
 	// The checklist items.
-	Checklist []struct{} `json:"checklist,omitzero"`
-	IsDue     bool       `json:"isDue,omitzero"`
+	Checklist ChecklistItems `json:"checklist,omitzero"`
+	IsDue     bool           `json:"isDue,omitzero"`
 	// The due date of a To Do.
 	Date          time.Time `json:"date,omitzero"`
 	Delta         float64   `json:"delta,omitzero"`
@@ -1913,7 +1940,7 @@ type UpdateTask struct {
 	// Determines if a checklist will be displayed
 	CollapseChecklist *bool `json:"collapseChecklist,omitzero"`
 	// Due date to be shown in task list. Only valid for type "todo."
-	Date *struct{} `json:"date,omitzero"`
+	Date time.Time `json:"date,omitzero"`
 	// Array of integers. Only valid for type "daily"
 	DaysOfMonth []int `json:"daysOfMonth"`
 	// Only valid for type "habit" If true, enables the "-" under "Directions/Action" for "Bad habits".
@@ -1931,7 +1958,7 @@ type UpdateTask struct {
 	// List of objects for days of the week, Days that are true will be repeated upon. Only valid for type "daily". Any days not specified will be marked as true. Days are: su, m, t, w, th, f, s. Value of frequency must be "weekly". For example, to skip repeats on Mon and Fri: "repeat":{"f":false,"m":false}
 	Repeat RepeatWeekly `json:"repeat,omitzero"`
 	// Date when the task will first become available. Only valid for type "daily".
-	StartDate *struct{} `json:"startDate,omitzero"`
+	StartDate time.Time `json:"startDate,omitzero"`
 	// Number of days that the task has consecutively been checked off. Only valid for type "daily",
 	Streak *float64 `json:"streak,omitzero"`
 	// The text to be displayed for the task

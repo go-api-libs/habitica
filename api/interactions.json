@@ -195,8 +195,8 @@
 				"data": {
 					"auth": {
 						"local": {
-							"username": "markrosemaker",
-							"lowerCaseUsername": "markrosemaker",
+							"username": "johndoe",
+							"lowerCaseUsername": "johndoe",
 							"email": "john.doe@example.com",
 							"has_password": true
 						},
@@ -206,7 +206,7 @@
 							"updated": "2026-07-05T22:07:05.119Z"
 						},
 						"google": {
-							"id": "117454340579493668837",
+							"id": "000000000000000000000",
 							"emails": [
 								{
 									"value": "john.doe@example.com",
@@ -1097,7 +1097,7 @@
 						"background": "on_a_strange_planet"
 					},
 					"profile": {
-						"name": "Mark Rösler"
+						"name": "John Doe"
 					},
 					"stats": {
 						"buffs": {
@@ -1140,14 +1140,14 @@
 								"_id": "86363b9c-f1c4-4007-87f9-607d399af305",
 								"sent": true,
 								"flagCount": 0,
-								"user": "Frans Duijts",
+								"user": "John Doe",
 								"backer": {},
 								"contributor": {},
 								"uuid": "00000000-0000-0000-0000-000000000000",
 								"flags": {},
 								"likes": {},
 								"timestamp": "2017-02-20T22:55:15.932Z",
-								"text": "We are fighting against it right now. Check: https://habitica.com/#/options/groups/party",
+								"text": "A message.",
 								"id": "86363b9c-f1c4-4007-87f9-607d399af305",
 								"ownerId": "b0413351-405f-416f-8787-947ec1c85199"
 							},
@@ -1156,28 +1156,28 @@
 								"sent": true,
 								"flagCount": 0,
 								"id": "83be6b88-4fd2-494c-8f9b-0bb22d2ff6cf",
-								"text": "It's a monster. I guess it's a play on the words basilisk and todo-list.",
+								"text": "A message.",
 								"timestamp": "2017-02-20T22:54:36.242Z",
 								"likes": {},
 								"flags": {},
 								"uuid": "00000000-0000-0000-0000-000000000000",
 								"contributor": {},
 								"backer": {},
-								"user": "Frans Duijts",
+								"user": "John Doe",
 								"ownerId": "b0413351-405f-416f-8787-947ec1c85199"
 							},
 							"da886215-c4f4-4649-8be8-da7535a5e3dc": {
 								"_id": "da886215-c4f4-4649-8be8-da7535a5e3dc",
 								"sent": false,
 								"flagCount": 0,
-								"user": "Frans Duijts",
+								"user": "John Doe",
 								"backer": {},
 								"contributor": {},
 								"uuid": "00000000-0000-0000-0000-000000000000",
 								"flags": {},
 								"likes": {},
 								"timestamp": "2017-02-20T09:25:07.917Z",
-								"text": "Hi Marco, thx for the invite. What is the basi-list??? :)",
+								"text": "A message.",
 								"id": "da886215-c4f4-4649-8be8-da7535a5e3dc",
 								"ownerId": "b0413351-405f-416f-8787-947ec1c85199"
 							},
@@ -1186,28 +1186,28 @@
 								"sent": true,
 								"flagCount": 0,
 								"id": "a891481d-84e6-4bb5-9728-3948867ad46e",
-								"text": "Frans, we need you for the quest!",
+								"text": "A message.",
 								"timestamp": "2017-02-20T08:05:35.454Z",
 								"likes": {},
 								"flags": {},
 								"uuid": "00000000-0000-0000-0000-000000000000",
 								"contributor": {},
 								"backer": {},
-								"user": "Frans Duijts",
+								"user": "John Doe",
 								"ownerId": "b0413351-405f-416f-8787-947ec1c85199"
 							},
 							"068fe676-8854-43ff-a0cd-673d7b766f01": {
 								"_id": "068fe676-8854-43ff-a0cd-673d7b766f01",
 								"sent": false,
 								"flagCount": 0,
-								"user": "Marco Rösler",
+								"user": "John Doe",
 								"backer": {},
 								"contributor": {},
 								"uuid": "00000000-0000-0000-0000-000000000000",
 								"flags": {},
 								"likes": {},
 								"timestamp": "2017-01-30T16:57:58.245Z",
-								"text": "Hi",
+								"text": "A message.",
 								"id": "068fe676-8854-43ff-a0cd-673d7b766f01",
 								"ownerId": "b0413351-405f-416f-8787-947ec1c85199"
 							}
@@ -1278,43 +1278,43 @@
 					"webhooks": [],
 					"pushDevices": [
 						{
-							"regId": "ez5UbHEvoYc:APA91bFX1axNEhmBMdkLL948Om_zxO2uEcPJ9UcuIC9yAxmXvnjII3q9aE0Vupmnw8Bz8VhsCs93ewV6TuWVBjcBMXgRY1pjKRdgPy_zds_ovi1eiXuFm7sqxXq1ilG4jGtC5TjKD214",
+							"regId": "**************************************************",
 							"type": "android",
 							"updatedAt": "2026-07-05T12:10:06.709Z",
 							"createdAt": "2017-01-30T08:20:39.251Z"
 						},
 						{
-							"regId": "eDnVNswXHXc:APA91bExoXnUkZ5SAxmaJiR21oL9SzDBqLFOc5pwyUDz3TIeEGGogMXpRZN9vg1JRwNzlHy5VeoVsBvtbMwclxweOeNGwpaLrkBV4s_5FAKf4EY3rfQqF1zHWla3UKGdmoLmidxoEF4L",
+							"regId": "**************************************************",
 							"type": "android",
 							"updatedAt": "2026-07-05T12:10:06.710Z",
 							"createdAt": "2017-07-06T11:59:08.302Z"
 						},
 						{
-							"regId": "fqmBZ0fTFu0:APA91bHHaWKfRtgoH8IEbH72_l5vgMfw9TwBh8x1T9w9lAD-Ticr3G2xBlT4p9gUNz_UcQ4kFh1IQxdHn70IQq3lSVFsSh-fcao_szA0qSIqkW_z3PYNTR9bR6X0oEqo_0VvqFSz5Xh3",
+							"regId": "**************************************************",
 							"type": "android",
 							"updatedAt": "2026-07-05T12:10:06.710Z",
 							"createdAt": "2017-11-05T01:26:36.928Z"
 						},
 						{
-							"regId": "cEVmOHXZq7Q:APA91bEn1SthsKcwoQeBs1UkxU4pTTzs6aP-Lwb8Mp2eukoRj1g_qevcrDNPPiIDcI_-yYLxnn6mRfWcRvgEZUZZdPkVveQj9nXRSdNe0B3i0JGUBHdiCGnVFiZk3eig7ZjPvN-0RHmW",
+							"regId": "**************************************************",
 							"type": "android",
 							"updatedAt": "2026-07-05T12:10:06.710Z",
 							"createdAt": "2017-12-19T08:33:19.249Z"
 						},
 						{
-							"regId": "cKBi5LhAuh4:APA91bGcJYyHj-zyY8eUtKIV9u2aiByEjDbP1VcpOtdNQypU-6RZ-Bk10SIfnmAOAbUeVydzsWx2BaI8kveKo6_aWlpOk0Xpeaue1TTRTM-rytJW3sHRbzroDLb52_qafBSXfxq0r0RD",
+							"regId": "**************************************************",
 							"type": "android",
 							"createdAt": "2018-12-28T07:28:47.855Z",
 							"updatedAt": "2026-07-05T12:10:06.710Z"
 						},
 						{
-							"regId": "d-D-JQceQrk:APA91bGXQOpXXdgIW9dZsC_TGy1OkkkCXjsJJVmsCRSJSyaCwwr7WBcDrtaPJ2jPRiUy_v2puwbdb7l4wzyKE0r9WQz7yR5xXIk2rjcZP2Ju5kg2_3WyL6TK-RP7d0d8KZjygR5F_7qC",
+							"regId": "**************************************************",
 							"type": "android",
 							"createdAt": "2019-03-12T17:58:59.618Z",
 							"updatedAt": "2026-07-05T12:10:06.710Z"
 						},
 						{
-							"regId": "cPOVihjHSGyvwPZ90urJRj:APA91bHmufeDBUW53L26cqiF3-r3AOg6OTuWnanSi_PdwCHI2rO4rj6DdMXc0JPa4AY09UX_JMb_Kq3MT3331XSyAkp0bNvBwb1JJFW9nJnhdxwJdnS9WT01Fp6iuQT0mZgpjYDeYl4R",
+							"regId": "**************************************************",
 							"type": "android",
 							"createdAt": "2021-07-19T08:36:36.249Z",
 							"updatedAt": "2026-07-05T12:10:06.710Z"
@@ -1568,8 +1568,8 @@
 					"user": {
 						"auth": {
 							"local": {
-								"username": "markrosemaker",
-								"lowerCaseUsername": "markrosemaker",
+								"username": "johndoe",
+								"lowerCaseUsername": "johndoe",
 								"email": "john.doe@example.com",
 								"has_password": true
 							},
@@ -1579,7 +1579,7 @@
 								"updated": "2026-08-01T22:23:04.181Z"
 							},
 							"google": {
-								"id": "117454340579493668837",
+								"id": "000000000000000000000",
 								"emails": [
 									{
 										"value": "john.doe@example.com",
@@ -2470,7 +2470,7 @@
 							"background": "on_a_strange_planet"
 						},
 						"profile": {
-							"name": "Mark Rösler"
+							"name": "John Doe"
 						},
 						"stats": {
 							"buffs": {
@@ -2510,14 +2510,14 @@
 									"_id": "86363b9c-f1c4-4007-87f9-607d399af305",
 									"sent": true,
 									"flagCount": 0,
-									"user": "Frans Duijts",
+									"user": "John Doe",
 									"backer": {},
 									"contributor": {},
 									"uuid": "00000000-0000-0000-0000-000000000000",
 									"flags": {},
 									"likes": {},
 									"timestamp": "2017-02-20T22:55:15.932Z",
-									"text": "We are fighting against it right now. Check: https://habitica.com/#/options/groups/party",
+									"text": "A message.",
 									"id": "86363b9c-f1c4-4007-87f9-607d399af305",
 									"ownerId": "8027d396-e2bb-4389-b002-782025424e75"
 								},
@@ -2526,28 +2526,28 @@
 									"sent": true,
 									"flagCount": 0,
 									"id": "83be6b88-4fd2-494c-8f9b-0bb22d2ff6cf",
-									"text": "It's a monster. I guess it's a play on the words basilisk and todo-list.",
+									"text": "A message.",
 									"timestamp": "2017-02-20T22:54:36.242Z",
 									"likes": {},
 									"flags": {},
 									"uuid": "00000000-0000-0000-0000-000000000000",
 									"contributor": {},
 									"backer": {},
-									"user": "Frans Duijts",
+									"user": "John Doe",
 									"ownerId": "8027d396-e2bb-4389-b002-782025424e75"
 								},
 								"da886215-c4f4-4649-8be8-da7535a5e3dc": {
 									"_id": "da886215-c4f4-4649-8be8-da7535a5e3dc",
 									"sent": false,
 									"flagCount": 0,
-									"user": "Frans Duijts",
+									"user": "John Doe",
 									"backer": {},
 									"contributor": {},
 									"uuid": "00000000-0000-0000-0000-000000000000",
 									"flags": {},
 									"likes": {},
 									"timestamp": "2017-02-20T09:25:07.917Z",
-									"text": "Hi Marco, thx for the invite. What is the basi-list??? :)",
+									"text": "A message.",
 									"id": "da886215-c4f4-4649-8be8-da7535a5e3dc",
 									"ownerId": "8027d396-e2bb-4389-b002-782025424e75"
 								},
@@ -2556,28 +2556,28 @@
 									"sent": true,
 									"flagCount": 0,
 									"id": "a891481d-84e6-4bb5-9728-3948867ad46e",
-									"text": "Frans, we need you for the quest!",
+									"text": "A message.",
 									"timestamp": "2017-02-20T08:05:35.454Z",
 									"likes": {},
 									"flags": {},
 									"uuid": "00000000-0000-0000-0000-000000000000",
 									"contributor": {},
 									"backer": {},
-									"user": "Frans Duijts",
+									"user": "John Doe",
 									"ownerId": "8027d396-e2bb-4389-b002-782025424e75"
 								},
 								"068fe676-8854-43ff-a0cd-673d7b766f01": {
 									"_id": "068fe676-8854-43ff-a0cd-673d7b766f01",
 									"sent": false,
 									"flagCount": 0,
-									"user": "Marco Rösler",
+									"user": "John Doe",
 									"backer": {},
 									"contributor": {},
 									"uuid": "00000000-0000-0000-0000-000000000000",
 									"flags": {},
 									"likes": {},
 									"timestamp": "2017-01-30T16:57:58.245Z",
-									"text": "Hi",
+									"text": "A message.",
 									"id": "068fe676-8854-43ff-a0cd-673d7b766f01",
 									"ownerId": "8027d396-e2bb-4389-b002-782025424e75"
 								}
@@ -2648,43 +2648,43 @@
 						"webhooks": [],
 						"pushDevices": [
 							{
-								"regId": "ez5UbHEvoYc:APA91bFX1axNEhmBMdkLL948Om_zxO2uEcPJ9UcuIC9yAxmXvnjII3q9aE0Vupmnw8Bz8VhsCs93ewV6TuWVBjcBMXgRY1pjKRdgPy_zds_ovi1eiXuFm7sqxXq1ilG4jGtC5TjKD214",
+								"regId": "**************************************************",
 								"type": "android",
 								"updatedAt": "2026-08-01T22:23:04.189Z",
 								"createdAt": "2017-01-30T08:20:39.251Z"
 							},
 							{
-								"regId": "eDnVNswXHXc:APA91bExoXnUkZ5SAxmaJiR21oL9SzDBqLFOc5pwyUDz3TIeEGGogMXpRZN9vg1JRwNzlHy5VeoVsBvtbMwclxweOeNGwpaLrkBV4s_5FAKf4EY3rfQqF1zHWla3UKGdmoLmidxoEF4L",
+								"regId": "**************************************************",
 								"type": "android",
 								"updatedAt": "2026-08-01T22:23:04.190Z",
 								"createdAt": "2017-07-06T11:59:08.302Z"
 							},
 							{
-								"regId": "fqmBZ0fTFu0:APA91bHHaWKfRtgoH8IEbH72_l5vgMfw9TwBh8x1T9w9lAD-Ticr3G2xBlT4p9gUNz_UcQ4kFh1IQxdHn70IQq3lSVFsSh-fcao_szA0qSIqkW_z3PYNTR9bR6X0oEqo_0VvqFSz5Xh3",
+								"regId": "**************************************************",
 								"type": "android",
 								"updatedAt": "2026-08-01T22:23:04.190Z",
 								"createdAt": "2017-11-05T01:26:36.928Z"
 							},
 							{
-								"regId": "cEVmOHXZq7Q:APA91bEn1SthsKcwoQeBs1UkxU4pTTzs6aP-Lwb8Mp2eukoRj1g_qevcrDNPPiIDcI_-yYLxnn6mRfWcRvgEZUZZdPkVveQj9nXRSdNe0B3i0JGUBHdiCGnVFiZk3eig7ZjPvN-0RHmW",
+								"regId": "**************************************************",
 								"type": "android",
 								"updatedAt": "2026-08-01T22:23:04.190Z",
 								"createdAt": "2017-12-19T08:33:19.249Z"
 							},
 							{
-								"regId": "cKBi5LhAuh4:APA91bGcJYyHj-zyY8eUtKIV9u2aiByEjDbP1VcpOtdNQypU-6RZ-Bk10SIfnmAOAbUeVydzsWx2BaI8kveKo6_aWlpOk0Xpeaue1TTRTM-rytJW3sHRbzroDLb52_qafBSXfxq0r0RD",
+								"regId": "**************************************************",
 								"type": "android",
 								"createdAt": "2018-12-28T07:28:47.855Z",
 								"updatedAt": "2026-08-01T22:23:04.190Z"
 							},
 							{
-								"regId": "d-D-JQceQrk:APA91bGXQOpXXdgIW9dZsC_TGy1OkkkCXjsJJVmsCRSJSyaCwwr7WBcDrtaPJ2jPRiUy_v2puwbdb7l4wzyKE0r9WQz7yR5xXIk2rjcZP2Ju5kg2_3WyL6TK-RP7d0d8KZjygR5F_7qC",
+								"regId": "**************************************************",
 								"type": "android",
 								"createdAt": "2019-03-12T17:58:59.618Z",
 								"updatedAt": "2026-08-01T22:23:04.190Z"
 							},
 							{
-								"regId": "cPOVihjHSGyvwPZ90urJRj:APA91bHmufeDBUW53L26cqiF3-r3AOg6OTuWnanSi_PdwCHI2rO4rj6DdMXc0JPa4AY09UX_JMb_Kq3MT3331XSyAkp0bNvBwb1JJFW9nJnhdxwJdnS9WT01Fp6iuQT0mZgpjYDeYl4R",
+								"regId": "**************************************************",
 								"type": "android",
 								"createdAt": "2021-07-19T08:36:36.249Z",
 								"updatedAt": "2026-08-01T22:23:04.190Z"
@@ -2749,7 +2749,7 @@
 						"lastCron": "2026-08-01T03:16:28.361Z",
 						"balance": 26,
 						"_v": 16038,
-						"apiToken": "b65ecff6-60dd-4947-a904-c6678b9c6e81",
+						"apiToken": "00000000-0000-0000-0000-000000000000",
 						"migration": "20267namingday",
 						"pinnedItems": [
 							{
@@ -3285,8 +3285,8 @@
 				"data": {
 					"auth": {
 						"local": {
-							"username": "markrosemaker",
-							"lowerCaseUsername": "markrosemaker",
+							"username": "johndoe",
+							"lowerCaseUsername": "johndoe",
 							"email": "john.doe@example.com",
 							"has_password": true
 						},
@@ -3296,7 +3296,7 @@
 							"updated": "2026-10-27T22:13:00.296Z"
 						},
 						"google": {
-							"id": "117454340579493668837",
+							"id": "000000000000000000000",
 							"emails": [
 								{
 									"value": "john.doe@example.com",
@@ -4188,7 +4188,7 @@
 						"background": "on_a_strange_planet"
 					},
 					"profile": {
-						"name": "Mark Rösler"
+						"name": "John Doe"
 					},
 					"stats": {
 						"buffs": {
@@ -4231,14 +4231,14 @@
 								"_id": "86363b9c-f1c4-4007-87f9-607d399af305",
 								"sent": true,
 								"flagCount": 0,
-								"user": "Frans Duijts",
+								"user": "John Doe",
 								"backer": {},
 								"contributor": {},
 								"uuid": "00000000-0000-0000-0000-000000000000",
 								"flags": {},
 								"likes": {},
 								"timestamp": "2017-02-20T22:55:15.932Z",
-								"text": "We are fighting against it right now. Check: https://habitica.com/#/options/groups/party",
+								"text": "A message.",
 								"id": "86363b9c-f1c4-4007-87f9-607d399af305",
 								"ownerId": "8027d396-e2bb-4389-b002-782025424e75"
 							},
@@ -4247,28 +4247,28 @@
 								"sent": true,
 								"flagCount": 0,
 								"id": "83be6b88-4fd2-494c-8f9b-0bb22d2ff6cf",
-								"text": "It's a monster. I guess it's a play on the words basilisk and todo-list.",
+								"text": "A message.",
 								"timestamp": "2017-02-20T22:54:36.242Z",
 								"likes": {},
 								"flags": {},
 								"uuid": "00000000-0000-0000-0000-000000000000",
 								"contributor": {},
 								"backer": {},
-								"user": "Frans Duijts",
+								"user": "John Doe",
 								"ownerId": "8027d396-e2bb-4389-b002-782025424e75"
 							},
 							"da886215-c4f4-4649-8be8-da7535a5e3dc": {
 								"_id": "da886215-c4f4-4649-8be8-da7535a5e3dc",
 								"sent": false,
 								"flagCount": 0,
-								"user": "Frans Duijts",
+								"user": "John Doe",
 								"backer": {},
 								"contributor": {},
 								"uuid": "00000000-0000-0000-0000-000000000000",
 								"flags": {},
 								"likes": {},
 								"timestamp": "2017-02-20T09:25:07.917Z",
-								"text": "Hi Marco, thx for the invite. What is the basi-list??? :)",
+								"text": "A message.",
 								"id": "da886215-c4f4-4649-8be8-da7535a5e3dc",
 								"ownerId": "8027d396-e2bb-4389-b002-782025424e75"
 							},
@@ -4277,28 +4277,28 @@
 								"sent": true,
 								"flagCount": 0,
 								"id": "a891481d-84e6-4bb5-9728-3948867ad46e",
-								"text": "Frans, we need you for the quest!",
+								"text": "A message.",
 								"timestamp": "2017-02-20T08:05:35.454Z",
 								"likes": {},
 								"flags": {},
 								"uuid": "00000000-0000-0000-0000-000000000000",
 								"contributor": {},
 								"backer": {},
-								"user": "Frans Duijts",
+								"user": "John Doe",
 								"ownerId": "8027d396-e2bb-4389-b002-782025424e75"
 							},
 							"068fe676-8854-43ff-a0cd-673d7b766f01": {
 								"_id": "068fe676-8854-43ff-a0cd-673d7b766f01",
 								"sent": false,
 								"flagCount": 0,
-								"user": "Marco Rösler",
+								"user": "John Doe",
 								"backer": {},
 								"contributor": {},
 								"uuid": "00000000-0000-0000-0000-000000000000",
 								"flags": {},
 								"likes": {},
 								"timestamp": "2017-01-30T16:57:58.245Z",
-								"text": "Hi",
+								"text": "A message.",
 								"id": "068fe676-8854-43ff-a0cd-673d7b766f01",
 								"ownerId": "8027d396-e2bb-4389-b002-782025424e75"
 							}
@@ -4369,43 +4369,43 @@
 					"webhooks": [],
 					"pushDevices": [
 						{
-							"regId": "ez5UbHEvoYc:APA91bFX1axNEhmBMdkLL948Om_zxO2uEcPJ9UcuIC9yAxmXvnjII3q9aE0Vupmnw8Bz8VhsCs93ewV6TuWVBjcBMXgRY1pjKRdgPy_zds_ovi1eiXuFm7sqxXq1ilG4jGtC5TjKD214",
+							"regId": "**************************************************",
 							"type": "android",
 							"updatedAt": "2026-10-27T09:35:40.524Z",
 							"createdAt": "2017-01-30T08:20:39.251Z"
 						},
 						{
-							"regId": "eDnVNswXHXc:APA91bExoXnUkZ5SAxmaJiR21oL9SzDBqLFOc5pwyUDz3TIeEGGogMXpRZN9vg1JRwNzlHy5VeoVsBvtbMwclxweOeNGwpaLrkBV4s_5FAKf4EY3rfQqF1zHWla3UKGdmoLmidxoEF4L",
+							"regId": "**************************************************",
 							"type": "android",
 							"updatedAt": "2026-10-27T09:35:40.524Z",
 							"createdAt": "2017-07-06T11:59:08.302Z"
 						},
 						{
-							"regId": "fqmBZ0fTFu0:APA91bHHaWKfRtgoH8IEbH72_l5vgMfw9TwBh8x1T9w9lAD-Ticr3G2xBlT4p9gUNz_UcQ4kFh1IQxdHn70IQq3lSVFsSh-fcao_szA0qSIqkW_z3PYNTR9bR6X0oEqo_0VvqFSz5Xh3",
+							"regId": "**************************************************",
 							"type": "android",
 							"updatedAt": "2026-10-27T09:35:40.524Z",
 							"createdAt": "2017-11-05T01:26:36.928Z"
 						},
 						{
-							"regId": "cEVmOHXZq7Q:APA91bEn1SthsKcwoQeBs1UkxU4pTTzs6aP-Lwb8Mp2eukoRj1g_qevcrDNPPiIDcI_-yYLxnn6mRfWcRvgEZUZZdPkVveQj9nXRSdNe0B3i0JGUBHdiCGnVFiZk3eig7ZjPvN-0RHmW",
+							"regId": "**************************************************",
 							"type": "android",
 							"updatedAt": "2026-10-27T09:35:40.524Z",
 							"createdAt": "2017-12-19T08:33:19.249Z"
 						},
 						{
-							"regId": "cKBi5LhAuh4:APA91bGcJYyHj-zyY8eUtKIV9u2aiByEjDbP1VcpOtdNQypU-6RZ-Bk10SIfnmAOAbUeVydzsWx2BaI8kveKo6_aWlpOk0Xpeaue1TTRTM-rytJW3sHRbzroDLb52_qafBSXfxq0r0RD",
+							"regId": "**************************************************",
 							"type": "android",
 							"createdAt": "2018-12-28T07:28:47.855Z",
 							"updatedAt": "2026-10-27T09:35:40.525Z"
 						},
 						{
-							"regId": "d-D-JQceQrk:APA91bGXQOpXXdgIW9dZsC_TGy1OkkkCXjsJJVmsCRSJSyaCwwr7WBcDrtaPJ2jPRiUy_v2puwbdb7l4wzyKE0r9WQz7yR5xXIk2rjcZP2Ju5kg2_3WyL6TK-RP7d0d8KZjygR5F_7qC",
+							"regId": "**************************************************",
 							"type": "android",
 							"createdAt": "2019-03-12T17:58:59.618Z",
 							"updatedAt": "2026-10-27T09:35:40.525Z"
 						},
 						{
-							"regId": "cPOVihjHSGyvwPZ90urJRj:APA91bHmufeDBUW53L26cqiF3-r3AOg6OTuWnanSi_PdwCHI2rO4rj6DdMXc0JPa4AY09UX_JMb_Kq3MT3331XSyAkp0bNvBwb1JJFW9nJnhdxwJdnS9WT01Fp6iuQT0mZgpjYDeYl4R",
+							"regId": "**************************************************",
 							"type": "android",
 							"createdAt": "2021-07-19T08:36:36.249Z",
 							"updatedAt": "2026-10-27T09:35:40.525Z"
