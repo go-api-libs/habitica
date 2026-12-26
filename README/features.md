@@ -1,0 +1,4 @@
+- **Every call Habitica documents**, those for its staff included.
+- **Errors**: an error Habitica answers with is a `*habitica.Error`, with its kind and message.
+- **A fake for tests**: package `habiticatest` starts a server that answers as your test says, and a client that calls it.
+- **Debug mode**: `habitica.WithDebugFile` records what the client cannot decode, see below.

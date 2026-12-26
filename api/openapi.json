@@ -4605,6 +4605,13 @@
           "text"
         ]
       },
+      "AddChecklistItems": {
+        "description": "An array of checklist items. For example, [{\"text\":\"buy tools\", \"completed\":true}, {\"text\":\"build shed\", \"completed\":false}]",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/AddChecklistItem"
+        }
+      },
       "AddWebhook": {
         "type": "object",
         "properties": {
@@ -4730,7 +4737,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "example": "117454340579493668837"
+            "example": "000000000000000000000"
           },
           "emails": {
             "$ref": "#/components/schemas/AuthGoogleEmails"
@@ -4770,11 +4777,11 @@
         "properties": {
           "username": {
             "type": "string",
-            "example": "markrosemaker"
+            "example": "johndoe"
           },
           "lowerCaseUsername": {
             "type": "string",
-            "example": "markrosemaker"
+            "example": "johndoe"
           },
           "email": {
             "type": "string",
@@ -4970,6 +4977,41 @@
           }
         }
       },
+      "ChecklistItem": {
+        "description": "An item of a task's checklist.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "The ID of the item.",
+            "type": "string",
+            "format": "uuid"
+          },
+          "text": {
+            "description": "The text of the item.",
+            "type": "string"
+          },
+          "completed": {
+            "description": "Whether the item is checked off.",
+            "type": "boolean"
+          },
+          "linkId": {
+            "description": "The ID of the challenge's item this one is a copy of.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "completed"
+        ]
+      },
+      "ChecklistItems": {
+        "description": "The checklist items.",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ChecklistItem"
+        }
+      },
       "CreateChallenge": {
         "type": "object",
         "properties": {
@@ -5024,7 +5066,9 @@
             "type": "boolean"
           },
           "date": {
-            "description": "Due date to be shown in task list. Only valid for type \"todo.\""
+            "description": "Due date to be shown in task list. Only valid for type \"todo.\"",
+            "type": "string",
+            "format": "date-time"
           },
           "daysOfMonth": {
             "description": "Array of integers. Only valid for type \"daily\"",
@@ -5064,7 +5108,9 @@
             "type": "string"
           },
           "startDate": {
-            "description": "Date when the task will first become available. Only valid for type \"daily\""
+            "description": "Date when the task will first become available. Only valid for type \"daily\"",
+            "type": "string",
+            "format": "date-time"
           },
           "streak": {
             "description": "Number of days that the task has consecutively been checked off. Only valid for type \"daily\"",
@@ -5146,16 +5192,16 @@
             "$ref": "#/components/schemas/CreateUserTasksAttribute"
           },
           "checklist": {
-            "description": "An array of checklist items. For example, [{\"text\":\"buy tools\", \"completed\":true}, {\"text\":\"build shed\", \"completed\":false}]",
-            "type": "array",
-            "items": {}
+            "$ref": "#/components/schemas/AddChecklistItems"
           },
           "collapseChecklist": {
             "description": "Determines if a checklist will be displayed",
             "type": "boolean"
           },
           "date": {
-            "description": "Due date to be shown in task list. Only valid for type \"todo.\""
+            "description": "Due date to be shown in task list. Only valid for type \"todo.\"",
+            "type": "string",
+            "format": "date-time"
           },
           "daysOfMonth": {
             "description": "Array of integers. Only valid for type \"daily\"",
@@ -5195,7 +5241,9 @@
             "type": "string"
           },
           "startDate": {
-            "description": "Date when the task will first become available. Only valid for type \"daily\""
+            "description": "Date when the task will first become available. Only valid for type \"daily\"",
+            "type": "string",
+            "format": "date-time"
           },
           "streak": {
             "description": "Number of days that the task has consecutively been checked off. Only valid for type \"daily\"",
@@ -5404,6 +5452,31 @@
           "type",
           "dialog"
         ]
+      },
+      "EmailInvite": {
+        "description": "An invitation by email.",
+        "type": "object",
+        "properties": {
+          "email": {
+            "description": "The email address of the user being invited.",
+            "type": "string",
+            "format": "email"
+          },
+          "name": {
+            "description": "The name of the user being invited.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "EmailInvites": {
+        "description": "An array of objects, each representing one email address to invite.",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/EmailInvite"
+        }
       },
       "EquipType": {
         "description": "What to equip: a mount, a pet, a costume or battle gear.",
@@ -5948,28 +6021,25 @@
       "InviteToGroup": {
         "type": "object",
         "properties": {
-          "email": {
-            "description": "The email address of the user being invited.",
-            "type": "string"
-          },
           "emails": {
-            "description": "An array of objects, each representing one email address to invite.",
-            "type": "array",
-            "items": {}
-          },
-          "name": {
-            "description": "The name of the user being invited.",
-            "type": "string"
+            "$ref": "#/components/schemas/EmailInvites"
           },
           "uuids": {
             "description": "An array of uuids to invite",
             "type": "array",
-            "items": {}
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "usernames": {
+            "description": "The usernames of the users to invite.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
-        },
-        "required": [
-          "email"
-        ]
+        }
       },
       "KeepChallenges": {
         "description": "Whether or not to remain in the challenges of the group being left.",
@@ -6092,7 +6162,7 @@
           },
           "user": {
             "type": "string",
-            "example": "Marco Rösler"
+            "example": "John Doe"
           },
           "backer": {
             "type": "object"
@@ -6118,7 +6188,7 @@
           },
           "text": {
             "type": "string",
-            "example": "Hi"
+            "example": "A message."
           },
           "id": {
             "type": "string",
@@ -6170,7 +6240,7 @@
           },
           "text": {
             "type": "string",
-            "example": "It's a monster. I guess it's a play on the words basilisk and todo-list."
+            "example": "A message."
           },
           "timestamp": {
             "type": "string",
@@ -6186,7 +6256,7 @@
           "uuid": {
             "type": "string",
             "format": "uuid",
-            "example": "0d95ece5-ec87-423c-84c5-6720f918f67e"
+            "example": "00000000-0000-0000-0000-000000000000"
           },
           "contributor": {
             "type": "object"
@@ -6196,7 +6266,7 @@
           },
           "user": {
             "type": "string",
-            "example": "Frans Duijts"
+            "example": "John Doe"
           },
           "ownerId": {
             "type": "string",
@@ -6609,7 +6679,7 @@
         "properties": {
           "regId": {
             "type": "string",
-            "example": "ez5UbHEvoYc:APA91bFX1axNEhmBMdkLL948Om_zxO2uEcPJ9UcuIC9yAxmXvnjII3q9aE0Vupmnw8Bz8VhsCs93ewV6TuWVBjcBMXgRY1pjKRdgPy_zds_ovi1eiXuFm7sqxXq1ilG4jGtC5TjKD214"
+            "example": "**************************************************"
           },
           "type": {
             "type": "string",
@@ -7293,15 +7363,11 @@
             "description": "The weeks of the month a monthly daily is due in.",
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "integer"
             }
           },
           "checklist": {
-            "description": "The checklist items.",
-            "type": "array",
-            "items": {
-              "type": "object"
-            }
+            "$ref": "#/components/schemas/ChecklistItems"
           },
           "isDue": {
             "type": "boolean",
@@ -7743,7 +7809,9 @@
             "type": "boolean"
           },
           "date": {
-            "description": "Due date to be shown in task list. Only valid for type \"todo.\""
+            "description": "Due date to be shown in task list. Only valid for type \"todo.\"",
+            "type": "string",
+            "format": "date-time"
           },
           "daysOfMonth": {
             "description": "Array of integers. Only valid for type \"daily\"",
@@ -7783,7 +7851,9 @@
             "$ref": "#/components/schemas/RepeatWeekly"
           },
           "startDate": {
-            "description": "Date when the task will first become available. Only valid for type \"daily\"."
+            "description": "Date when the task will first become available. Only valid for type \"daily\".",
+            "type": "string",
+            "format": "date-time"
           },
           "streak": {
             "description": "Number of days that the task has consecutively been checked off. Only valid for type \"daily\",",
@@ -7966,7 +8036,7 @@
           "apiToken": {
             "type": "string",
             "format": "uuid",
-            "example": "b65ecff6-60dd-4947-a904-c6678b9c6e81"
+            "example": "00000000-0000-0000-0000-000000000000"
           },
           "migration": {
             "type": "string",
@@ -10996,7 +11066,7 @@
           "name": {
             "description": "The name of the tag to be added.",
             "type": "string",
-            "example": "Mark Rösler"
+            "example": "John Doe"
           }
         },
         "required": [

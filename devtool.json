@@ -1,6 +1,8 @@
 {
+	"description": "Go client for the Habitica V3 API: tasks, tags, the user, skills, challenges, groups and quests, with a fake for tests.",
 	"coverage": 87.4,
 	"devtoolVersion": "v0.0.0-20261225215823-b794d4ecdbfb",
+	"reviewed": "2026-12-26T11:05:58Z",
 	"kind": "apilib",
 	"tools": {
 		"golangci-lint": "v2.16.0",
