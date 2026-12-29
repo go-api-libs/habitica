@@ -138,13 +138,13 @@ type GetGroupsParams struct {
 	// Public guilds support pagination. When true guilds are returned in groups of 30.
 	Paginate Paginate
 	// When pagination is enabled for public guilds this parameter can be used to specify the page number (the initial page is number 0 and not required).
-	Page float64
+	Page *float64
 }
 
 // GetChatParams holds the query parameters for GetChat.
 type GetChatParams struct {
 	// The number of messages to fetch (max 400).
-	Limit float64
+	Limit *float64
 	// Fetch messages older than this message ID.
 	Before string
 }
@@ -198,7 +198,7 @@ type RemoveGroupMemberParams struct {
 // GetPatronsParams holds the query parameters for GetPatrons.
 type GetPatronsParams struct {
 	// The result page.
-	Page float64
+	Page *float64
 }
 
 // GetInboxMessagesParams holds the query parameters for GetInboxMessages.
@@ -212,7 +212,7 @@ type GetInboxMessagesParams struct {
 // GetLookingForPartyParams holds the query parameters for GetLookingForParty.
 type GetLookingForPartyParams struct {
 	// Page number, defaults to 0
-	Page float64
+	Page *float64
 }
 
 // GetChallengeTasksParams holds the query parameters for GetChallengeTasks.
@@ -254,13 +254,13 @@ type UserChangeClassParams struct {
 // UserFeedParams holds the query parameters for UserFeed.
 type UserFeedParams struct {
 	// The amount of food to feed. Note: Pet can eat 50 units. Preferred food offers 5 units per food, other food 2 units.
-	Amount float64
+	Amount *float64
 }
 
 // UserSellParams holds the query parameters for UserSell.
 type UserSellParams struct {
 	// The amount to sell
-	Amount float64
+	Amount *float64
 }
 
 // UserUnlockParams holds the query parameters for UserUnlock.

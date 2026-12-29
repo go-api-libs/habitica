@@ -37415,7 +37415,7 @@ func TestClient_Params(t *testing.T) {
 		_, _ = c.GetGroups(t.Context(), GetGroupsParams{
 			Type:     "type",
 			Paginate: PaginateFalse,
-			Page:     4.5,
+			Page:     new(4.5),
 		})
 
 		if got == nil {
@@ -37451,7 +37451,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.GetChat(t.Context(), "", &GetChatParams{
-			Limit:  2.5,
+			Limit:  new(2.5),
 			Before: "before",
 		})
 
@@ -37617,7 +37617,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.GetPatrons(t.Context(), &GetPatronsParams{
-			Page: 2.5,
+			Page: new(2.5),
 		})
 
 		if got == nil {
@@ -37677,7 +37677,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.GetLookingForParty(t.Context(), &GetLookingForPartyParams{
-			Page: 2.5,
+			Page: new(2.5),
 		})
 
 		if got == nil {
@@ -37887,7 +37887,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.UserFeed(t.Context(), "", "", &UserFeedParams{
-			Amount: 2.5,
+			Amount: new(2.5),
 		})
 
 		if got == nil {
@@ -37917,7 +37917,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.UserSell(t.Context(), "", "", &UserSellParams{
-			Amount: 2.5,
+			Amount: new(2.5),
 		})
 
 		if got == nil {

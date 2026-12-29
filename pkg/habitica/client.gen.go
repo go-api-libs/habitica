@@ -2964,8 +2964,8 @@ func (c *Client) GetGroups(ctx context.Context, params GetGroupsParams) (*DataRe
 		q["paginate"] = []string{string(params.Paginate)}
 	}
 
-	if params.Page != 0 {
-		q["page"] = []string{strconv.FormatFloat(params.Page, 'f', -1, 64)}
+	if params.Page != nil {
+		q["page"] = []string{strconv.FormatFloat(*params.Page, 'f', -1, 64)}
 	}
 
 	u.RawQuery = q.Encode()
@@ -3415,8 +3415,8 @@ func (c *Client) GetChat(ctx context.Context, groupID string, params *GetChatPar
 	if params != nil {
 		q := make(url.Values, 2)
 
-		if params.Limit != 0 {
-			q["limit"] = []string{strconv.FormatFloat(params.Limit, 'f', -1, 64)}
+		if params.Limit != nil {
+			q["limit"] = []string{strconv.FormatFloat(*params.Limit, 'f', -1, 64)}
 		}
 
 		if params.Before != "" {
@@ -5477,8 +5477,8 @@ func (c *Client) GetPatrons(ctx context.Context, params *GetPatronsParams) (*Dat
 	if params != nil {
 		q := make(url.Values, 1)
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatFloat(params.Page, 'f', -1, 64)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatFloat(*params.Page, 'f', -1, 64)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -5626,8 +5626,8 @@ func (c *Client) GetLookingForParty(ctx context.Context, params *GetLookingForPa
 	if params != nil {
 		q := make(url.Values, 1)
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatFloat(params.Page, 'f', -1, 64)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatFloat(*params.Page, 'f', -1, 64)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -9618,8 +9618,8 @@ func (c *Client) UserFeed(ctx context.Context, pet string, food string, params *
 	if params != nil {
 		q := make(url.Values, 1)
 
-		if params.Amount != 0 {
-			q["amount"] = []string{strconv.FormatFloat(params.Amount, 'f', -1, 64)}
+		if params.Amount != nil {
+			q["amount"] = []string{strconv.FormatFloat(*params.Amount, 'f', -1, 64)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -10930,8 +10930,8 @@ func (c *Client) UserSell(ctx context.Context, typeParam SellType, key string, p
 	if params != nil {
 		q := make(url.Values, 1)
 
-		if params.Amount != 0 {
-			q["amount"] = []string{strconv.FormatFloat(params.Amount, 'f', -1, 64)}
+		if params.Amount != nil {
+			q["amount"] = []string{strconv.FormatFloat(*params.Amount, 'f', -1, 64)}
 		}
 
 		u.RawQuery = q.Encode()

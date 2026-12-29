@@ -6200,7 +6200,7 @@ func parseGetGroupsArgs(req *http.Request) (params GetGroupsParams, err error) {
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = v
+		params.Page = new(v)
 	}
 	return params, nil
 }
@@ -6231,7 +6231,7 @@ func parseGetChatArgs(req *http.Request) (groupID string, params GetChatParams, 
 			return groupID, params, fmt.Errorf("invalid limit: %w", err)
 		}
 
-		params.Limit = v
+		params.Limit = new(v)
 	}
 
 	if s := query.Get("before"); s != "" {
@@ -6593,7 +6593,7 @@ func parseGetPatronsArgs(req *http.Request) (params GetPatronsParams, err error)
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = v
+		params.Page = new(v)
 	}
 	return params, nil
 }
@@ -6632,7 +6632,7 @@ func parseGetLookingForPartyArgs(req *http.Request) (params GetLookingForPartyPa
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = v
+		params.Page = new(v)
 	}
 	return params, nil
 }
@@ -7097,7 +7097,7 @@ func parseUserFeedArgs(req *http.Request) (pet string, food string, params UserF
 			return pet, food, params, fmt.Errorf("invalid amount: %w", err)
 		}
 
-		params.Amount = v
+		params.Amount = new(v)
 	}
 	return pet, food, params, nil
 }
@@ -7146,7 +7146,7 @@ func parseUserSellArgs(req *http.Request) (typeParam SellType, key string, param
 			return typeParam, key, params, fmt.Errorf("invalid amount: %w", err)
 		}
 
-		params.Amount = v
+		params.Amount = new(v)
 	}
 	return typeParam, key, params, nil
 }

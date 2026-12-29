@@ -309,7 +309,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetGroups", func(t *testing.T) {
-		_, err := c.GetGroups(t.Context(), GetGroupsParams{Type: "sample", Paginate: PaginateTrue, Page: 1.5})
+		_, err := c.GetGroups(t.Context(), GetGroupsParams{Type: "sample", Paginate: PaginateTrue, Page: new(1.5)})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -351,7 +351,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetChat", func(t *testing.T) {
-		_, err := c.GetChat(t.Context(), "sample", &GetChatParams{Limit: 1.5, Before: "sample"})
+		_, err := c.GetChat(t.Context(), "sample", &GetChatParams{Limit: new(1.5), Before: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -533,7 +533,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetPatrons", func(t *testing.T) {
-		_, err := c.GetPatrons(t.Context(), &GetPatronsParams{Page: 1.5})
+		_, err := c.GetPatrons(t.Context(), &GetPatronsParams{Page: new(1.5)})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -547,7 +547,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetLookingForParty", func(t *testing.T) {
-		_, err := c.GetLookingForParty(t.Context(), &GetLookingForPartyParams{Page: 1.5})
+		_, err := c.GetLookingForParty(t.Context(), &GetLookingForPartyParams{Page: new(1.5)})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -953,7 +953,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("UserFeed", func(t *testing.T) {
-		_, err := c.UserFeed(t.Context(), "sample", "sample", &UserFeedParams{Amount: 1.5})
+		_, err := c.UserFeed(t.Context(), "sample", "sample", &UserFeedParams{Amount: new(1.5)})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -1086,7 +1086,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("UserSell", func(t *testing.T) {
-		_, err := c.UserSell(t.Context(), SellTypeEggs, "sample", &UserSellParams{Amount: 1.5})
+		_, err := c.UserSell(t.Context(), SellTypeEggs, "sample", &UserSellParams{Amount: new(1.5)})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -2038,7 +2038,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GetGroups", func(t *testing.T) {
-		if _, err := c.GetGroups(t.Context(), GetGroupsParams{Type: "sample", Paginate: PaginateTrue, Page: 1.5}); err != nil {
+		if _, err := c.GetGroups(t.Context(), GetGroupsParams{Type: "sample", Paginate: PaginateTrue, Page: new(1.5)}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2074,7 +2074,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GetChat", func(t *testing.T) {
-		if _, err := c.GetChat(t.Context(), "sample", &GetChatParams{Limit: 1.5, Before: "sample"}); err != nil {
+		if _, err := c.GetChat(t.Context(), "sample", &GetChatParams{Limit: new(1.5), Before: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2230,7 +2230,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GetPatrons", func(t *testing.T) {
-		if _, err := c.GetPatrons(t.Context(), &GetPatronsParams{Page: 1.5}); err != nil {
+		if _, err := c.GetPatrons(t.Context(), &GetPatronsParams{Page: new(1.5)}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2242,7 +2242,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GetLookingForParty", func(t *testing.T) {
-		if _, err := c.GetLookingForParty(t.Context(), &GetLookingForPartyParams{Page: 1.5}); err != nil {
+		if _, err := c.GetLookingForParty(t.Context(), &GetLookingForPartyParams{Page: new(1.5)}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2590,7 +2590,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("UserFeed", func(t *testing.T) {
-		if _, err := c.UserFeed(t.Context(), "sample", "sample", &UserFeedParams{Amount: 1.5}); err != nil {
+		if _, err := c.UserFeed(t.Context(), "sample", "sample", &UserFeedParams{Amount: new(1.5)}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2704,7 +2704,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("UserSell", func(t *testing.T) {
-		if _, err := c.UserSell(t.Context(), SellTypeEggs, "sample", &UserSellParams{Amount: 1.5}); err != nil {
+		if _, err := c.UserSell(t.Context(), SellTypeEggs, "sample", &UserSellParams{Amount: new(1.5)}); err != nil {
 			t.Fatal(err)
 		}
 	})
