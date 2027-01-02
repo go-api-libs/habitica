@@ -37973,6 +37973,8 @@ func TestClient_Interactions(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	c.strict = true // a recording may hold nothing the specification does not know
+
 	if out, err := c.ListTasks(ctx, &ListTasksParams{}); err != nil {
 		t.Fatalf("ListTasks: %v", err)
 	} else {
